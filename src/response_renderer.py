@@ -1,0 +1,138 @@
+
+import streamlit as st
+
+from src.graph_renderer import render_graph
+
+
+def render_retrieval_trace(response):
+
+    retrieval = response["retrieval"]
+
+    with st.expander("Retrieval Trace"):
+
+        if retrieval.get("is_mock"):
+            st.caption("Mock retrieval — not connected to Neo4j")
+
+        st.write("**Detected Intent:**")
+        st.write(response["intent"])
+
+        st.write("**Extracted Entities:**")
+        st.json(response["entities"])
+
+        st.divider()
+
+        st.subheader("Cypher Query")
+
+        st.code(
+            retrieval["cypher"],
+            language="cypher"
+        )
+
+        st.subheader("Query Parameters")
+        st.json(retrieval["parameters"])
+
+        st.subheader("Raw Results")
+        st.json(retrieval["results"])
+
+        # Display graph only when nodes exist
+        if retrieval["nodes"]:
+
+            st.divider()
+
+            render_graph(
+                retrieval["nodes"],
+                retrieval["edges"]
+            )
+
+        elif retrieval["results"]:
+
+            st.subheader("Retrieved Values")
+            st.dataframe(retrieval["results"])
+
+
+
+def render_response(response):
+
+    status = response["status"]
+
+    # General error
+    if status == "error":
+
+        st.error(response["message"])
+        return
+
+    # Clarification, refusal or prediction
+    if status != "success":
+
+        st.write(response["message"])
+
+        if status == "empty_results":
+            render_retrieval_trace(response)
+
+        return
+
+    # Side-by-side model responses
+    columns = st.columns(2)
+
+    for column, result in zip(
+        columns,
+        response["answers"]
+    ):
+
+        with column:
+
+            st.subheader(result["model"])
+
+            if result.get("status") == "error":
+
+                st.error(result["answer"])
+
+            else:
+
+                st.write(result["answer"])
+
+                latency = result.get("latency")
+                input_tokens = result.get("input_tokens")
+                output_tokens = result.get("output_tokens")
+
+                st.divider()
+
+                metric1, metric2, metric3 = st.columns(3)
+
+                with metric1:
+
+                    st.metric(
+                        "Latency",
+                        f"{latency:.3f}s"
+                        if latency is not None
+                        else "N/A"
+                    )
+
+                with metric2:
+
+                    st.metric(
+                        "Input Tokens",
+                        input_tokens
+                        if input_tokens is not None
+                        else "N/A"
+                    )
+
+                with metric3:
+
+                    st.metric(
+                        "Output Tokens",
+                        output_tokens
+                        if output_tokens is not None
+                        else "N/A"
+                    )
+
+    if all(
+        result.get("status") == "error"
+        for result in response["answers"]
+    ):
+
+        st.warning(
+            "All selected models are currently unavailable."
+        )
+
+    render_retrieval_trace(response)
