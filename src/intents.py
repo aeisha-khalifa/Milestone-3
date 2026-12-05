@@ -352,8 +352,8 @@ class RuleClassifier:
 # 3. Embedding-similarity classifier
 # ======================================================================================
 DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"   # small (80 MB), fast on CPU, good for short questions
-MIN_SCORE = 0.45   # best similarity below this -> ask to rephrase      (tune on a dev set, NOT the test set)
-MARGIN = 0.04      # best minus second-best intent below this -> ask to rephrase
+MIN_SCORE = 0.375
+MARGIN = 0.02    # best minus second-best intent below this -> ask to rephrase
 FOLLOW_UP_MAX_WORDS = 5   # "and ..." / "what about ..." messages up to this length are follow-ups ...
 STRONG_SCORE = 0.60       # ... unless they match an intent this strongly
 
@@ -389,8 +389,12 @@ class EmbeddingClassifier:
         return self.example_labels[i], self.example_texts[i], float(sims[i])
 
     def classify(self, message: str, entities: dict | None = None) -> dict:
+        return self.decide(message, self.similarity_scores(message), entities)
+
+    def decide(self, message: str, scores: dict[str, float], entities: dict | None = None) -> dict:
+        """The decision step alone, on precomputed similarity scores (lets the evaluation tune
+        MIN_SCORE / MARGIN without re-embedding every question)."""
         text = normalize(message)
-        scores = self.similarity_scores(message)
         ranked = sorted(scores, key=scores.get, reverse=True)
         best, second = scores[ranked[0]], scores[ranked[1]]
 
