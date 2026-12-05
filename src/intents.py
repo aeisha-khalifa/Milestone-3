@@ -193,7 +193,7 @@ assert set(EXAMPLES) == set(LABELS), "EXAMPLES must cover exactly templates.INTE
 _W = r"\b"   # word boundary shorthand
 _GENERIC_RESULTS = [
     (r"\bpoints?\b", 1), (r"\b(wins?|won|victor(y|ies))\b", 1), (r"\bpodiums?\b", 1),
-    (r"\b(results?|perform\w*|season)\b", 1), (r"\bscor\w*", 1),
+    (r"\b(results?|perform\w*|season)\b", 1), (r"\bscor\w*", 1), (r"\bhow (did|does|has|have) .*\b(do|done|go|gone|get on)\b", 1),
 ]
 RULES: dict[str, list[tuple[str, int]]] = {
     "driver_performance": _GENERIC_RESULTS + [
@@ -213,7 +213,7 @@ RULES: dict[str, list[tuple[str, int]]] = {
         (r"\b(ahead of|in front of)\b|\bfinish(ed)? ahead\b", 3),
         (r"\bteam ?-?mates?\b|\bsame (team|car)\b|\bpartners?\b", 2),
         (r"\bbeat\w*\b", 2), (r"\bcompar\w*", 2),
-        (r"\bwho (has|had|scored|got|won) more\b|\bbetter record\b|\bwho was (better|faster|stronger)\b|\bmore (career )?(wins|podiums|points)\b", 2),
+        (r"\bwho (has|had|scored|got|won) more\b|\bbetter record\b|\bwho (was|is) (the )?(better|faster|stronger)\b|\bbetter (driver|racer)\b|\bmore (career )?(wins|podiums|points)\b", 2),
     ],
     "race_circuit_facts": [
         (r"\bwho won the\b|\bwinners? of\b|\btook (the )?victory\b", 3), (r"\bwinners?\b", 2),
@@ -432,8 +432,13 @@ if __name__ == "__main__":
     import sys
     method = sys.argv[1] if len(sys.argv) > 1 else "rules"
     clf = get_classifier(method)
-    print(f"Intent classifier ({method}). Empty line to quit.")
+    try:   # classify like the app does: entities first, then the intent (falls back to text only)
+        from src.entities import extract, hint_entities
+    except Exception:
+        extract = None
+    print(f"Intent classifier ({method}){' with entities' if extract else ''}. Empty line to quit.")
     while (msg := input("> ").strip()):
-        r = clf.classify(msg)
+        hints = hint_entities(extract(msg)) if extract else None
+        r = clf.classify(msg, hints)
         top = ", ".join(f"{k}={r['scores'][k]}" for k in r["candidates"]) if r["candidates"] else ""
         print(f"  {r['status']:<9} {r['label']}   [{top}]")
