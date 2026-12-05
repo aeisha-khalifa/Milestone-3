@@ -34,7 +34,26 @@ per intent (correct / total):
    podium_prediction        5/6
    out_of_scope             2/8
    follow_up                3/4
-mean time per question: 20.7 ms
+mean time per question: 7.4 ms
+
+== hybrid ==
+accuracy (all 74 rows)              : 60/74 = 81.1%
+accuracy (10 intents, 70 rows)       : 56/70 = 80.0%
+asked to rephrase ('unsure')         : 4/74 = 5.4%
+follow-ups detected                  : 4/4
+per intent (correct / total):
+   driver_performance       5/7
+   constructor_performance  6/7
+   head_to_head             7/7
+   race_circuit_facts       6/7
+   qualifying_grid          7/7
+   pit_stops_strategy       7/7
+   season_history           4/7
+   retirements_status       5/7
+   podium_prediction        6/6
+   out_of_scope             3/8
+   follow_up                4/4
+mean time per question: 1.5 ms
 
 Errors (gold -> predicted):
    [rules] Total victories for Kimi Raikkonen across his career?   driver_performance -> head_to_head
@@ -87,3 +106,17 @@ Errors (gold -> predicted):
    [embedding] Who won the Champions League last year?   out_of_scope -> season_history
    [embedding] What is Leclerc's helmet design?   out_of_scope -> retirements_status
    [embedding] What about Ferrari?   follow_up -> unsure
+   [hybrid] Total victories for Kimi Raikkonen across his career?   driver_performance -> head_to_head
+   [hybrid] How well does Alonso usually finish in Monaco?   driver_performance -> unsure
+   [hybrid] What proportion of races did Haas cars finish between 2016 and 2020?   constructor_performance -> season_history
+   [hybrid] Top three finishers of the 2023 Las Vegas Grand Prix   race_circuit_facts -> podium_prediction
+   [hybrid] Who topped the points table in 2009?   season_history -> driver_performance
+   [hybrid] Who were the drivers on the grid in 2014?   season_history -> qualifying_grid
+   [hybrid] Did any drivers switch teams between 2016 and 2017?   season_history -> constructor_performance
+   [hybrid] What usually ended Alonso's races early?   retirements_status -> unsure
+   [hybrid] How often did Ferrari's engines let them down between 2005 and 2010?   retirements_status -> unsure
+   [hybrid] How tall is Lando Norris?   out_of_scope -> unsure
+   [hybrid] Who will be champion in 2027?   out_of_scope -> season_history
+   [hybrid] How much is a ticket to the Abu Dhabi Grand Prix?   out_of_scope -> race_circuit_facts
+   [hybrid] Who won the Champions League last year?   out_of_scope -> season_history
+   [hybrid] What is Leclerc's helmet design?   out_of_scope -> retirements_status

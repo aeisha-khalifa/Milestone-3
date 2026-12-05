@@ -4,13 +4,15 @@ Run from the project root:
     python -m evaluation.eval_intents                   # evaluate both classifiers on the TEST set
     python -m evaluation.eval_intents --tune            # tune MIN_SCORE / MARGIN on the DEV set (never the test set)
     python -m evaluation.eval_intents --rules-only      # skip the embedding model
+    python -m evaluation.eval_intents --dataset evaluation/intent_devset.csv   # any other labelled CSV
 
 How a prediction is scored
   * Entities are extracted first (entities.extract) and passed to the classifier, exactly as in the app.
   * status "ok"        -> the predicted label
   * status "follow_up" -> "follow_up"   (gold "follow_up" rows test follow-up detection)
   * status "unsure"    -> "unsure"      (the app asks the user to rephrase; counted as NOT correct)
-Outputs (evaluation/results/): confusion_<method>.png, confusion_<method>.csv, predictions.csv, summary.txt
+Three methods: rules, embedding, and hybrid (rules first; the embedding only when the rules are unsure).
+Outputs (evaluation/results/, or results_<dataset>/ for another CSV): confusion_<method>.png, confusion_<method>.csv, predictions.csv, summary.txt
 """
 from __future__ import annotations
 
@@ -20,7 +22,7 @@ import os
 import time
 
 from src.entities import extract, hint_entities
-from src.intents import (LABELS, MARGIN, MIN_SCORE, EmbeddingClassifier, RuleClassifier)
+from src.intents import (LABELS, MARGIN, MIN_SCORE, EmbeddingClassifier, HybridClassifier, RuleClassifier)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEST_SET = os.path.join(HERE, "intent_testset.csv")
@@ -157,7 +159,10 @@ def main() -> None:
         tune(EmbeddingClassifier(), rows, hints)
         return
 
+    global OUT_DIR
     path = args.dataset or TEST_SET
+    if args.dataset:      # keep test-set results separate from any other dataset's
+        OUT_DIR = os.path.join(HERE, "results_" + os.path.splitext(os.path.basename(path))[0])
     rows = load(path)
     for p in check_counts(rows):
         print("WARNING:", p)
@@ -170,6 +175,7 @@ def main() -> None:
     methods = {"rules": RuleClassifier()}
     if not args.rules_only:
         methods["embedding"] = EmbeddingClassifier()
+        methods["hybrid"] = HybridClassifier(methods["rules"], methods["embedding"])   # same models, reused
 
     preds, extra, lines = {}, {}, []
     for name, clf in methods.items():

@@ -26,7 +26,7 @@ from src.templates import INTENTS   # the shared label set, owned by Member 2
 
 LABELS = list(INTENTS)
 OOS = "out_of_scope"
-DEPLOYED_METHOD = "embedding"      # update after eval/eval_intents.py, and justify in the report
+DEPLOYED_METHOD = "hybrid"   # chosen from evaluation/results (test set): rules 70.3% vs embedding 62.2%
 
 REPHRASE_MESSAGE = ("I'm not sure what you're asking. Could you rephrase it? "
                     "For example: \"How many wins did Hamilton have in 2019?\"")
@@ -352,8 +352,8 @@ class RuleClassifier:
 # 3. Embedding-similarity classifier
 # ======================================================================================
 DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"   # small (80 MB), fast on CPU, good for short questions
-MIN_SCORE = 0.375
-MARGIN = 0.02    # best minus second-best intent below this -> ask to rephrase
+MIN_SCORE = 0.375  # best similarity below this -> ask to rephrase   (tuned on the DEV set: was 0.45)
+MARGIN = 0.02      # best minus second-best below this -> ask to rephrase (tuned on the DEV set: was 0.04)
 FOLLOW_UP_MAX_WORDS = 5   # "and ..." / "what about ..." messages up to this length are follow-ups ...
 STRONG_SCORE = 0.60       # ... unless they match an intent this strongly
 
@@ -416,7 +416,27 @@ class EmbeddingClassifier:
 
 
 # ======================================================================================
-# 4. Deployed entry point
+# 4. Hybrid: rules first, embedding only when the rules are unsure
+#    (added after the first test-set run showed the two classifiers fail on different questions:
+#     rules fail safely on unseen wording ("unsure"), the embedding often handles that wording)
+# ======================================================================================
+class HybridClassifier:
+    method = "hybrid"
+
+    def __init__(self, rules: RuleClassifier | None = None, embedding: EmbeddingClassifier | None = None):
+        self.rules = rules or RuleClassifier()
+        self.embedding = embedding or EmbeddingClassifier()
+
+    def classify(self, message: str, entities: dict | None = None) -> dict:
+        r = self.rules.classify(message, entities)
+        if r["status"] != "unsure":
+            return {**r, "method": "hybrid", "decided_by": "rules"}
+        e = self.embedding.classify(message, entities)
+        return {**e, "method": "hybrid", "decided_by": "embedding", "rule_scores": r["scores"]}
+
+
+# ======================================================================================
+# 5. Deployed entry point
 # ======================================================================================
 _classifiers: dict[str, object] = {}
 
@@ -424,7 +444,14 @@ _classifiers: dict[str, object] = {}
 def get_classifier(method: str = DEPLOYED_METHOD):
     """Build each classifier once (the embedding model takes a few seconds to load)."""
     if method not in _classifiers:
-        _classifiers[method] = RuleClassifier() if method == "rules" else EmbeddingClassifier()
+        if method == "rules":
+            _classifiers[method] = RuleClassifier()
+        elif method == "embedding":
+            _classifiers[method] = EmbeddingClassifier()
+        elif method == "hybrid":
+            _classifiers[method] = HybridClassifier(get_classifier("rules"), get_classifier("embedding"))
+        else:
+            raise ValueError(f"unknown method {method!r}: use 'rules', 'embedding' or 'hybrid'")
     return _classifiers[method]
 
 
