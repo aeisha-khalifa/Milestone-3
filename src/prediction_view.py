@@ -23,6 +23,20 @@ MIN_YEAR = 1950
 MAX_YEAR = 2100
 
 
+DRIVER_ALIASES = {
+    "Lewis Hamilton": "Hamilton",
+    "Lando Norris": "Norris",
+    "Charles Leclerc": "Leclerc",
+    "Max Verstappen": "Verstappen"
+}
+
+CIRCUIT_ALIASES = {
+    "Silverstone Circuit": "Silverstone",
+    "Autodromo Nazionale di Monza": "Monza",
+    "Miami International Autodrome": "Miami"
+}
+
+
 def render_prediction_view():
 
     st.header("🏆 Podium Prediction")
@@ -38,29 +52,33 @@ def render_prediction_view():
 
     default_driver = prefill.get("driver")
     default_circuit = prefill.get("circuit")
-    default_year = prefill.get("year", 2026)
+    default_year = prefill.get("year")
+
+    # Normalize names from Member 1
+
+    default_driver = DRIVER_ALIASES.get(
+        default_driver,
+        default_driver
+    )
+
+    default_circuit = CIRCUIT_ALIASES.get(
+        default_circuit,
+        default_circuit
+    )
 
     # Validate extracted entities
 
     if default_driver not in DRIVERS:
-
         default_driver = None
 
     if default_circuit not in CIRCUITS:
-
         default_circuit = None
 
     if (
         not isinstance(default_year, int)
         or not MIN_YEAR <= default_year <= MAX_YEAR
     ):
-
-        st.warning(
-            "The extracted year is outside "
-            "the supported range. Please select a year."
-        )
-
-        default_year = 2026
+        default_year = None
 
     # Apply extracted values before creating widgets
 
@@ -76,6 +94,16 @@ def render_prediction_view():
             "Prediction fields loaded from "
             "your chat request."
         )
+
+        if (
+            default_driver is None
+            or default_circuit is None
+            or default_year is None
+        ):
+            st.warning(
+                "Some prediction fields are missing "
+                "or unsupported. Please complete them."
+            )
 
     # Prediction form
 
@@ -107,7 +135,8 @@ def render_prediction_view():
                 "Year",
                 min_value=MIN_YEAR,
                 max_value=MAX_YEAR,
-                value=2026,
+                value=None,
+                placeholder="Enter a year",
                 step=1,
                 key="prediction_year"
             )
@@ -132,6 +161,12 @@ def render_prediction_view():
 
             return
 
+        if year is None:
+
+            st.error("Please enter a year.")
+
+            return
+
         if not MIN_YEAR <= year <= MAX_YEAR:
 
             st.error("Please enter a valid year.")
@@ -140,7 +175,7 @@ def render_prediction_view():
 
         with st.spinner("Generating prediction..."):
 
-            result =  safe_predict_podium(
+            result = safe_predict_podium(
                 driver,
                 circuit,
                 int(year)
@@ -170,7 +205,7 @@ def render_prediction_view():
         if result.get("is_mock"):
 
             st.caption(
-                "Mock prediction — ML model not connected"
+                "Mock prediction - ML model not connected"
             )
 
         st.write(

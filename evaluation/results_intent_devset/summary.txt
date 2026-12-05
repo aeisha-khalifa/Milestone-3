@@ -1,0 +1,74 @@
+== rules ==
+accuracy (all 22 rows)              : 17/22 = 77.3%
+accuracy (10 intents, 20 rows)       : 15/20 = 75.0%
+asked to rephrase ('unsure')         : 5/22 = 22.7%
+follow-ups detected                  : 2/2
+per intent (correct / total):
+   driver_performance       2/2
+   constructor_performance  1/2
+   head_to_head             2/2
+   race_circuit_facts       1/2
+   qualifying_grid          1/2
+   pit_stops_strategy       2/2
+   season_history           2/2
+   retirements_status       1/2
+   podium_prediction        2/2
+   out_of_scope             1/2
+   follow_up                2/2
+mean time per question: 0.1 ms
+
+== embedding ==
+accuracy (all 22 rows)              : 14/22 = 63.6%
+accuracy (10 intents, 20 rows)       : 12/20 = 60.0%
+asked to rephrase ('unsure')         : 2/22 = 9.1%
+follow-ups detected                  : 2/2
+per intent (correct / total):
+   driver_performance       1/2
+   constructor_performance  2/2
+   head_to_head             2/2
+   race_circuit_facts       1/2
+   qualifying_grid          1/2
+   pit_stops_strategy       1/2
+   season_history           2/2
+   retirements_status       0/2
+   podium_prediction        2/2
+   out_of_scope             0/2
+   follow_up                2/2
+mean time per question: 9.6 ms
+
+== hybrid ==
+accuracy (all 22 rows)              : 19/22 = 86.4%
+accuracy (10 intents, 20 rows)       : 17/20 = 85.0%
+asked to rephrase ('unsure')         : 1/22 = 4.5%
+follow-ups detected                  : 2/2
+per intent (correct / total):
+   driver_performance       2/2
+   constructor_performance  2/2
+   head_to_head             2/2
+   race_circuit_facts       1/2
+   qualifying_grid          2/2
+   pit_stops_strategy       2/2
+   season_history           2/2
+   retirements_status       1/2
+   podium_prediction        2/2
+   out_of_scope             1/2
+   follow_up                2/2
+mean time per question: 1.8 ms
+
+Errors (gold -> predicted):
+   [rules] How often did Mercedes cars reach the finish between 2014 and 2018?   constructor_performance -> unsure
+   [rules] Where can I find the Baku circuit?   race_circuit_facts -> unsure
+   [rules] Who climbed through the field most at the 2021 Russian Grand Prix?   qualifying_grid -> unsure
+   [rules] Who dropped out of the 2016 Spanish Grand Prix?   retirements_status -> unsure
+   [rules] What car does Max Verstappen drive at home?   out_of_scope -> unsure
+   [embedding] How many races did Nico Rosberg win in 2015?   driver_performance -> head_to_head
+   [embedding] Where can I find the Baku circuit?   race_circuit_facts -> podium_prediction
+   [embedding] How many poles did Leclerc score in 2019?   qualifying_grid -> driver_performance
+   [embedding] How many stops did Perez make in 2021?   pit_stops_strategy -> season_history
+   [embedding] How did Leclerc's races usually end when he didn't finish?   retirements_status -> podium_prediction
+   [embedding] Who dropped out of the 2016 Spanish Grand Prix?   retirements_status -> pit_stops_strategy
+   [embedding] What car does Max Verstappen drive at home?   out_of_scope -> unsure
+   [embedding] Who invented the internet?   out_of_scope -> unsure
+   [hybrid] Where can I find the Baku circuit?   race_circuit_facts -> podium_prediction
+   [hybrid] Who dropped out of the 2016 Spanish Grand Prix?   retirements_status -> pit_stops_strategy
+   [hybrid] What car does Max Verstappen drive at home?   out_of_scope -> unsure

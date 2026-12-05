@@ -1,5 +1,6 @@
 
 import streamlit as st
+from src.preprocess import preprocess, apply_cache
 
 from src.mock_backend import (
     extract_entities,
@@ -209,67 +210,181 @@ def handle_clarification(question, models):
     )
 
 
+
 def process_question(question, models):
 
-    intent = classify_intent(question)
+    pre = preprocess(question)
 
-    # Out-of-scope question
-    if intent == "out_of_scope":
+    request, cache = apply_cache(
+        pre,
+        st.session_state.cache
+    )
+
+    st.session_state.cache = cache
+
+    st.session_state.last_intent = cache["intent"]
+
+    st.session_state.entity_cache = {
+        key: value
+        for key, value in cache["entities"].items()
+        if value is not None
+    }
+
+    logger.info(
+        "Preprocessing completed | Intent: %s | Route: %s | Timing: %s",
+        request["intent"],
+        request["route"],
+        request["timing_ms"]
+    )
+
+    return route_request(request, pre, models)
+
+
+def route_request(request, pre, models):
+
+    route = request["route"]
+
+    # ==============================
+    # OUT OF SCOPE / REPHRASE
+    # ==============================
+
+    if route in ("out_of_scope", "rephrase"):
+
+        st.session_state.pending_clarification = None
 
         return {
-            "status": "out_of_scope",
-            "message": (
-                "I do not have the knowledge "
-                "to answer this question."
-            )
+            "status": route,
+            "message": request["user_message"]
         }
 
-    # Pending clarification
-    if st.session_state.pending_clarification is not None:
+    # ==============================
+    # CLARIFICATION
+    # ==============================
 
-        return handle_clarification(question, models)
-
-    # Extract entities
-    new_entities = extract_entities(question)
-
-    # Reuse previous intent
-    if intent is None:
-        intent = st.session_state.last_intent
-
-    if intent is None:
-
-        return clarification_response(
-            "Could you rephrase your Formula 1 question?"
-        )
-
-    # Merge cached and new entities
-    entities = st.session_state.entity_cache.copy()
-    entities.update(new_entities)
-
-    # Detect ambiguity
-    ambiguous = detect_ambiguity(question)
-
-    if ambiguous:
-
-        entities.pop("driver", None)
+    if route == "clarify":
 
         st.session_state.pending_clarification = {
-            "question": question,
-            "intent": intent,
-            "entities": entities,
-            "missing_slot": "driver",
-            "options": ambiguous
+            "pre": pre,
+            "request": request,
+            "models": models,
+            "chosen": {}
         }
 
-        return clarification_response(
-            "Do you mean "
-            + " or ".join(ambiguous)
-            + "?"
-        )
+        return {
+            "status": "clarification",
+            "message": request["user_message"],
+            "candidates": request["ambiguous"][0]["candidates"]
+        }
 
-    return complete_request(
-        question,
-        intent,
-        entities,
-        models
+    st.session_state.pending_clarification = None
+
+    # ==============================
+    # PODIUM PREDICTION
+    # ==============================
+
+    if route == "predict":
+
+        return {
+            "status": "prediction",
+            "intent": request["intent"],
+            "entities": {
+                **request["entities"],
+                "driver": request["names"].get("driver_id"),
+                "circuit": request["names"].get("circuit_id")
+            }
+        }
+
+    # ==============================
+    # RETRIEVAL (TEMPORARY TEST)
+    # ==============================
+
+    
+    return {
+        "status": "preprocessing_test",
+        "message": "Preprocessing completed successfully.",
+        "intent": request["intent"],
+        "entities": request["entities"],
+        "preprocessing": {
+            "route": request["route"],
+            "intent": request["intent"],
+            "entities": request["entities"],
+            "names": request["names"],
+            "classification": request["classification"],
+            "filled_from_cache": request["filled_from_cache"],
+            "timing_ms": request["timing_ms"],
+            "notes": request["notes"]
+        }
+    }
+
+
+
+def resolve_clarification(candidate_id):
+
+    pending = st.session_state.pending_clarification
+
+    if pending is None:
+        return {
+            "status": "error",
+            "message": "No pending clarification."
+        }
+
+    pre = pending["pre"].copy()
+    pre["names"] = pre["names"].copy()
+
+    models = pending["models"]
+
+    ambiguity = pending["request"]["ambiguous"][0]
+    slot = ambiguity["slot"]
+
+    # Find the selected candidate
+    candidate = next(
+        (
+            c for c in ambiguity["candidates"]
+            if c["id"] == candidate_id
+        ),
+        None
     )
+
+    if candidate is None:
+        return {
+            "status": "error",
+            "message": "Invalid clarification option."
+        }
+
+    # Preserve the readable entity name
+    name = candidate["label"].split(" (")[0]
+    pre["names"][slot] = name
+
+    chosen = pending.get("chosen", {}).copy()
+    chosen[slot] = candidate_id
+
+    request, cache = apply_cache(
+        pre,
+        st.session_state.cache,
+        chosen=chosen
+    )
+
+    st.session_state.cache = cache
+    st.session_state.last_intent = cache["intent"]
+
+    st.session_state.entity_cache = {
+        key: value
+        for key, value in cache["entities"].items()
+        if value is not None
+    }
+
+    response = route_request(request, pre, models)
+
+    if st.session_state.pending_clarification is not None:
+        st.session_state.pending_clarification["chosen"] = chosen
+
+    logger.info(
+        "Clarification resolved | Slot: %s | ID: %s | Name: %s",
+        slot,
+        candidate_id,
+        name
+    )
+
+    return response
+
+

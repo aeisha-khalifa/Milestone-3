@@ -1,11 +1,14 @@
 
 import streamlit as st
 
+from src.preprocess import empty_cache
+
 
 def initialize_session():
 
     defaults = {
         "messages": [],
+        "cache": empty_cache(),
         "entity_cache": {},
         "last_intent": None,
         "pending_clarification": None,
@@ -25,6 +28,7 @@ def initialize_session():
 def clear_session():
 
     st.session_state.messages = []
+    st.session_state.cache = empty_cache()
     st.session_state.entity_cache = {}
     st.session_state.last_intent = None
     st.session_state.pending_clarification = None
