@@ -177,7 +177,34 @@ rephrase 4 times instead of 16; follow-ups 4/4. Accepted cost: 4 more confidentl
 confident mistakes matter more than coverage. The rules still decide every question they recognise (fast,
 deterministic, entity-aware); the embedding is only a fallback.
 
-## 11. Remaining limitations (for the report)
+## 11. Integration: `src/preprocess.py` (hand-over to Member 4)
+- `preprocess(message)` = `extract()` then `classify()` (deployed method), returning one `route`:
+  `retrieve` (8 retrieval intents → Member 2's `retrieval.retrieve`) · `predict` (prediction view, pre-filled) ·
+  `clarify` (ambiguous name; candidates as buttons) · `out_of_scope` (refusal, no trace) · `rephrase` (unsure) ·
+  `follow_up`. Also returns everything the log / trace needs: intent, scores, entities, names, notes, timings.
+- `apply_cache(pre, cache, chosen=None)`: reference implementation of the session cache rules (cache owned by M4):
+  follow-ups keep the cached intent and replace only the slots the message names (a new season replaces the whole
+  cached season / range); pronouns take that slot from the cache; out-of-scope / rephrase / clarify leave the cache
+  unchanged; `chosen={"driver_id": 30}` resolves a clarification without re-parsing the user's answer (issue 11);
+  a follow-up with no earlier question asks what the user wants.
+- Verified conversation (rules, real data):
+
+| Message | Route / intent | Entities | From cache |
+|---|---|---|---|
+| How many wins did Hamilton have at Silverstone before 2020? | retrieve / driver_performance | Hamilton, Silverstone, before 2020 | |
+| And in 2020? | retrieve / driver_performance | Hamilton, Silverstone, 2020 | driver, circuit |
+| What about Norris? | retrieve / driver_performance | Norris, Silverstone, 2020 | circuit, season |
+| What is the weather in Cairo? | out_of_scope | (none) | cache unchanged |
+| 2021? | retrieve / driver_performance | Norris, Silverstone, 2021 | driver, circuit |
+| How many points did he score in 2019? | retrieve / driver_performance | Norris, 2019 | driver ("he") |
+| How many wins did Schumacher have? | clarify | asks Michael / Ralf / Mick | |
+| (user picks Michael) | retrieve / driver_performance | Michael Schumacher | |
+| And at Spa? | retrieve / driver_performance | Michael Schumacher, Spa | driver |
+| Predict Leclerc at the 2024 Monaco Grand Prix | predict / podium_prediction | Leclerc, Monaco GP, 2024 | |
+| Who is the best driver ever? | rephrase | | |
+| And in 2020? (new session) | rephrase ("no earlier question") | | |
+
+## 12. Remaining limitations (for the report)
 - **Out-of-scope detection is the weakest intent for every method** (≤ 3/8): F1-flavoured questions outside the
   graph ("helmet design", "ticket price", "who will be champion in 2027") look like in-domain questions. Further
   work: more out-of-scope cues and examples, tuned on the dev set; or a check that the extracted entities and the
@@ -188,7 +215,7 @@ deterministic, entity-aware); the embedding is only a fallback.
 - The dev set is small (22 questions, ≈ 4.5% each), so the tuned thresholds are approximate.
 - Ambiguous common surnames ("Verstappen", "Senna") always ask when no season is given (by design).
 
-## 12. Open items with the team
+## 13. Open items with the team
 - `podium_prediction` has no template, so no `MissingParameter`: the prediction view must check driver + race.
 - Clarifications: show candidates as buttons carrying the ID (issue 11).
 - `DOMINANCE = 10` means "Verstappen" / "Senna" with no year ask which one (brief-compliant). Lower to 2-3 if the
