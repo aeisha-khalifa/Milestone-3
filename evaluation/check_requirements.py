@@ -81,6 +81,16 @@ def check_named_columns(t):
     return errs
 
 
+# Templates that return at most ONE row by construction (every grouping key is fixed by an ID filter),
+# so an ORDER BY would be meaningless. Every other template must sort fully: Cypher guarantees no row
+# order without ORDER BY, so a missing one makes results differ between engines and between runs.
+SINGLE_ROW = {"driver_season_summary", "driver_career_summary", "driver_results_at_circuit",
+              "constructor_season_summary", "constructor_reliability", "head_to_head_all_races",
+              "circuit_race_history", "circuit_location", "circuit_front_row_conversion",
+              "driver_pole_positions", "driver_q3_appearances", "driver_pit_stop_average",
+              "season_drivers", "team_changes_between_seasons", "constructor_mechanical_rate"}
+
+
 def main():
     problems = []
 
@@ -112,6 +122,10 @@ def main():
         if WRITE_CLAUSES.search(cy): fail(f"{t.name}: contains a write/admin clause")
         if not re.search(r"\bLIMIT\s+\d+\s*$", cy) and not AGGREGATES.search(cy):
             fail(f"{t.name}: ends with neither LIMIT nor an aggregation")
+        if t.name not in SINGLE_ROW and "ORDER BY" not in cy:
+            fail(f"{t.name}: can return several rows but has no ORDER BY (row order would be undefined)")
+        if t.name in SINGLE_ROW and "ORDER BY" in cy:
+            fail(f"{t.name}: listed as single-row but has ORDER BY; update SINGLE_ROW")
         for e in check_schema(t): fail(f"{t.name}: {e}")
         for e in check_named_columns(t): fail(f"{t.name}: {e}")
         if not t.scope.strip(): fail(f"{t.name}: no scope text")

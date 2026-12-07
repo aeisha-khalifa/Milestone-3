@@ -1,0 +1,660 @@
+[
+ {
+  "id": "QA01",
+  "question": "How many points did Max Verstappen score in 2021?",
+  "kind": "answer",
+  "intent": "driver_performance",
+  "entities": {
+   "driver_id": 830,
+   "year": 2021
+  },
+  "template": "driver_season_summary"
+ },
+ {
+  "id": "QA02",
+  "question": "What is Fernando Alonso's total number of career wins?",
+  "kind": "answer",
+  "intent": "driver_performance",
+  "entities": {
+   "driver_id": 4
+  },
+  "template": "driver_career_summary"
+ },
+ {
+  "id": "QA03",
+  "question": "What is Lewis Hamilton's average finishing position at Monaco?",
+  "kind": "answer",
+  "intent": "driver_performance",
+  "entities": {
+   "driver_id": 1,
+   "circuit_id": 6
+  },
+  "template": "driver_results_at_circuit"
+ },
+ {
+  "id": "QA04",
+  "question": "Which circuits has Lewis Hamilton won at most often since 2015?",
+  "kind": "answer",
+  "intent": "driver_performance",
+  "entities": {
+   "driver_id": 1,
+   "year_from": 2015
+  },
+  "template": "driver_best_circuits"
+ },
+ {
+  "id": "QA05",
+  "question": "How many races did McLaren win in 2012?",
+  "kind": "answer",
+  "intent": "constructor_performance",
+  "entities": {
+   "constructor_id": 1,
+   "year": 2012
+  },
+  "template": "constructor_season_summary"
+ },
+ {
+  "id": "QA06",
+  "question": "How dependable was Ferrari between 2005 and 2010?",
+  "kind": "answer",
+  "intent": "constructor_performance",
+  "entities": {
+   "constructor_id": 6,
+   "year_from": 2005,
+   "year_to": 2010
+  },
+  "template": "constructor_reliability"
+ },
+ {
+  "id": "QA07",
+  "question": "In which year did Williams score the most points?",
+  "kind": "answer",
+  "intent": "constructor_performance",
+  "entities": {
+   "constructor_id": 3
+  },
+  "template": "constructor_best_seasons"
+ },
+ {
+  "id": "QA08",
+  "question": "Who scored the most points for Red Bull between 2015 and 2020?",
+  "kind": "answer",
+  "intent": "constructor_performance",
+  "entities": {
+   "constructor_id": 9,
+   "year_from": 2015,
+   "year_to": 2020
+  },
+  "template": "constructor_top_drivers"
+ },
+ {
+  "id": "QA09",
+  "question": "Did Lewis Hamilton finish ahead of Fernando Alonso more often?",
+  "kind": "answer",
+  "intent": "head_to_head",
+  "entities": {
+   "driver_id": 1,
+   "driver_id_2": 4
+  },
+  "template": "head_to_head_all_races"
+ },
+ {
+  "id": "QA10",
+  "question": "Who was ahead more often at Ferrari, Sebastian Vettel or Kimi Räikkönen?",
+  "kind": "answer",
+  "intent": "head_to_head",
+  "entities": {
+   "driver_id": 20,
+   "driver_id_2": 8,
+   "constructor_id": 6
+  },
+  "template": "teammate_head_to_head"
+ },
+ {
+  "id": "QA11",
+  "question": "Who scored more points in 2010, Fernando Alonso or Sebastian Vettel?",
+  "kind": "answer",
+  "intent": "head_to_head",
+  "entities": {
+   "driver_id": 4,
+   "driver_id_2": 20,
+   "year": 2010
+  },
+  "template": "season_driver_comparison"
+ },
+ {
+  "id": "QA12",
+  "question": "Who has more career podiums, Ayrton Senna or Alain Prost?",
+  "kind": "answer",
+  "intent": "head_to_head",
+  "entities": {
+   "driver_id": 102,
+   "driver_id_2": 117
+  },
+  "template": "career_comparison"
+ },
+ {
+  "id": "QA13",
+  "question": "Who finished on the podium at the 2008 Brazilian Grand Prix?",
+  "kind": "answer",
+  "intent": "race_circuit_facts",
+  "entities": {
+   "year": 2008,
+   "gp_name": "Brazilian Grand Prix"
+  },
+  "template": "race_podium"
+ },
+ {
+  "id": "QA14",
+  "question": "How many races have been held at Spa-Francorchamps?",
+  "kind": "answer",
+  "intent": "race_circuit_facts",
+  "entities": {
+   "circuit_id": 13
+  },
+  "template": "circuit_race_history"
+ },
+ {
+  "id": "QA15",
+  "question": "In which country is the Hungaroring?",
+  "kind": "answer",
+  "intent": "race_circuit_facts",
+  "entities": {
+   "circuit_id": 11
+  },
+  "template": "circuit_location"
+ },
+ {
+  "id": "QA16",
+  "question": "Who has the most wins at Interlagos?",
+  "kind": "answer",
+  "intent": "race_circuit_facts",
+  "entities": {
+   "circuit_id": 18
+  },
+  "template": "circuit_top_winners"
+ },
+ {
+  "id": "QA17",
+  "question": "Who gained the most places from the grid at the 2019 Brazilian Grand Prix?",
+  "kind": "answer",
+  "intent": "qualifying_grid",
+  "entities": {
+   "year": 2019,
+   "gp_name": "Brazilian Grand Prix"
+  },
+  "template": "race_biggest_gainers"
+ },
+ {
+  "id": "QA18",
+  "question": "How many pole positions did Sebastian Vettel take in 2011?",
+  "kind": "answer",
+  "intent": "qualifying_grid",
+  "entities": {
+   "driver_id": 20,
+   "year": 2011
+  },
+  "template": "driver_pole_positions"
+ },
+ {
+  "id": "QA19",
+  "question": "How often does a front-row starter finish on the podium at Monza?",
+  "kind": "answer",
+  "intent": "qualifying_grid",
+  "entities": {
+   "circuit_id": 14
+  },
+  "template": "circuit_front_row_conversion"
+ },
+ {
+  "id": "QA20",
+  "question": "How many Q3 appearances did Daniel Ricciardo make in 2016?",
+  "kind": "answer",
+  "intent": "qualifying_grid",
+  "entities": {
+   "driver_id": 817,
+   "year": 2016
+  },
+  "template": "driver_q3_appearances"
+ },
+ {
+  "id": "QA21",
+  "question": "What was the quickest pit stop at the 2022 Monaco Grand Prix?",
+  "kind": "answer",
+  "intent": "pit_stops_strategy",
+  "entities": {
+   "year": 2022,
+   "gp_name": "Monaco Grand Prix"
+  },
+  "template": "race_fastest_pit_stops"
+ },
+ {
+  "id": "QA22",
+  "question": "How many stops did drivers make at the 2019 Italian Grand Prix?",
+  "kind": "answer",
+  "intent": "pit_stops_strategy",
+  "entities": {
+   "year": 2019,
+   "gp_name": "Italian Grand Prix"
+  },
+  "template": "race_pit_stop_summary"
+ },
+ {
+  "id": "QA23",
+  "question": "What was Charles Leclerc's typical pit stop time in 2022?",
+  "kind": "answer",
+  "intent": "pit_stops_strategy",
+  "entities": {
+   "driver_id": 844,
+   "year": 2022
+  },
+  "template": "driver_pit_stop_average"
+ },
+ {
+  "id": "QA24",
+  "question": "Show me the fastest pit stops of the 2019 season",
+  "kind": "answer",
+  "intent": "pit_stops_strategy",
+  "entities": {
+   "year": 2019
+  },
+  "template": "season_fastest_pit_stops"
+ },
+ {
+  "id": "QA25",
+  "question": "Who led the standings in 1999?",
+  "kind": "answer",
+  "intent": "season_history",
+  "entities": {
+   "year": 1999
+  },
+  "template": "season_points_leaders"
+ },
+ {
+  "id": "QA26",
+  "question": "Which drivers raced in 1980?",
+  "kind": "answer",
+  "intent": "season_history",
+  "entities": {
+   "year": 1980
+  },
+  "template": "season_drivers"
+ },
+ {
+  "id": "QA27",
+  "question": "Which drivers switched teams between 2021 and 2022?",
+  "kind": "answer",
+  "intent": "season_history",
+  "entities": {
+   "year_from": 2021,
+   "year_to": 2022
+  },
+  "template": "team_changes_between_seasons"
+ },
+ {
+  "id": "QA28",
+  "question": "Which teams did Jenson Button drive for?",
+  "kind": "answer",
+  "intent": "season_history",
+  "entities": {
+   "driver_id": 18
+  },
+  "template": "driver_team_history"
+ },
+ {
+  "id": "QA29",
+  "question": "What are the usual reasons Fernando Alonso failed to finish?",
+  "kind": "answer",
+  "intent": "retirements_status",
+  "entities": {
+   "driver_id": 4
+  },
+  "template": "driver_retirement_reasons"
+ },
+ {
+  "id": "QA30",
+  "question": "How often did Ferrari suffer a mechanical failure between 2015 and 2019?",
+  "kind": "answer",
+  "intent": "retirements_status",
+  "entities": {
+   "constructor_id": 6,
+   "year_from": 2015,
+   "year_to": 2019
+  },
+  "template": "constructor_mechanical_rate"
+ },
+ {
+  "id": "QA31",
+  "question": "What were the main reasons for not finishing in 2016?",
+  "kind": "answer",
+  "intent": "retirements_status",
+  "entities": {
+   "year": 2016
+  },
+  "template": "season_retirement_reasons"
+ },
+ {
+  "id": "QA32",
+  "question": "Who failed to finish the 2018 Azerbaijan Grand Prix?",
+  "kind": "answer",
+  "intent": "retirements_status",
+  "entities": {
+   "year": 2018,
+   "gp_name": "Azerbaijan Grand Prix"
+  },
+  "template": "race_retirements"
+ },
+ {
+  "id": "QA33",
+  "question": "And in 2020?",
+  "kind": "follow_up",
+  "intent": "driver_performance",
+  "entities": {
+   "driver_id": 844,
+   "year": 2020
+  },
+  "template": "driver_season_summary",
+  "cache_before": {
+   "intent": "driver_performance",
+   "driver_id": 844,
+   "year": 2022
+  },
+  "new_slots": {
+   "year": 2020
+  }
+ },
+ {
+  "id": "QA34",
+  "question": "What about Lando Norris?",
+  "kind": "follow_up",
+  "intent": "driver_performance",
+  "entities": {
+   "driver_id": 846,
+   "year": 2022
+  },
+  "template": "driver_season_summary",
+  "cache_before": {
+   "intent": "driver_performance",
+   "driver_id": 844,
+   "year": 2022
+  },
+  "new_slots": {
+   "driver_id": 846
+  }
+ },
+ {
+  "id": "QA35",
+  "question": "How many points did he score in 2019?",
+  "kind": "follow_up",
+  "intent": "driver_performance",
+  "entities": {
+   "driver_id": 1,
+   "year": 2019
+  },
+  "template": "driver_season_summary",
+  "cache_before": {
+   "intent": "driver_performance",
+   "driver_id": 1
+  },
+  "new_slots": {
+   "year": 2019
+  }
+ },
+ {
+  "id": "QA36",
+  "question": "2021?",
+  "kind": "follow_up",
+  "intent": "driver_performance",
+  "entities": {
+   "driver_id": 830,
+   "year": 2021
+  },
+  "template": "driver_season_summary",
+  "cache_before": {
+   "intent": "driver_performance",
+   "driver_id": 830,
+   "year": 2020
+  },
+  "new_slots": {
+   "year": 2021
+  }
+ },
+ {
+  "id": "QA37",
+  "question": "And for McLaren?",
+  "kind": "follow_up",
+  "intent": "constructor_performance",
+  "entities": {
+   "constructor_id": 1,
+   "year": 2019
+  },
+  "template": "constructor_season_summary",
+  "cache_before": {
+   "intent": "constructor_performance",
+   "constructor_id": 6,
+   "year": 2019
+  },
+  "new_slots": {
+   "constructor_id": 1
+  }
+ },
+ {
+  "id": "QA38",
+  "question": "What's the weather like in Cairo today?",
+  "kind": "out_of_scope",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null,
+  "cache_before": {
+   "intent": "driver_performance",
+   "driver_id": 844,
+   "year": 2022
+  },
+  "cache_unchanged": true
+ },
+ {
+  "id": "QA39",
+  "question": "And in 2021?",
+  "kind": "follow_up",
+  "intent": "driver_performance",
+  "entities": {
+   "driver_id": 844,
+   "year": 2021
+  },
+  "template": "driver_season_summary",
+  "cache_before": {
+   "intent": "driver_performance",
+   "driver_id": 844,
+   "year": 2022
+  },
+  "new_slots": {
+   "year": 2021
+  },
+  "notes": "Asked right after QA38: an out-of-domain turn must not clear the cache."
+ },
+ {
+  "id": "QA40",
+  "question": "How many wins did Schumacher have in 2004?",
+  "kind": "clarify_ambiguous",
+  "intent": "driver_performance",
+  "entities": {
+   "year": 2004
+  },
+  "template": null,
+  "ambiguous": {
+   "type": "driver",
+   "surname": "Schumacher"
+  }
+ },
+ {
+  "id": "QA41",
+  "question": "How many podiums did Verstappen get in 2016?",
+  "kind": "clarify_ambiguous",
+  "intent": "driver_performance",
+  "entities": {
+   "year": 2016
+  },
+  "template": null,
+  "ambiguous": {
+   "type": "driver",
+   "surname": "Verstappen"
+  },
+  "notes": "Jos and Max Verstappen are both in the data."
+ },
+ {
+  "id": "QA42",
+  "question": "Who won at Silverstone in 2020?",
+  "kind": "clarify_ambiguous",
+  "intent": "race_circuit_facts",
+  "entities": {
+   "year": 2020,
+   "circuit_id": 9
+  },
+  "template": null,
+  "ambiguous": {
+   "type": "race",
+   "year": 2020,
+   "circuit_id": 9
+  },
+  "notes": "Two races at Silverstone in 2020."
+ },
+ {
+  "id": "QA43",
+  "question": "How many podiums did he get in 2022?",
+  "kind": "clarify_missing",
+  "intent": "driver_performance",
+  "entities": {
+   "year": 2022
+  },
+  "template": null,
+  "expect_missing": [
+   "driver_id"
+  ],
+  "cache_before": {}
+ },
+ {
+  "id": "QA44",
+  "question": "Who won the race in 2019?",
+  "kind": "clarify_missing",
+  "intent": "race_circuit_facts",
+  "entities": {
+   "year": 2019
+  },
+  "template": null,
+  "expect_missing": [
+   "gp_name or circuit_id"
+  ],
+  "cache_before": {}
+ },
+ {
+  "id": "QA45",
+  "question": "Who will win the 2026 championship?",
+  "kind": "out_of_scope",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null
+ },
+ {
+  "id": "QA46",
+  "question": "How many laps did Lewis Hamilton lead at Silverstone in 2019?",
+  "kind": "out_of_scope",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null,
+  "notes": "Lap-by-lap data is not in the knowledge graph."
+ },
+ {
+  "id": "QA47",
+  "question": "What is the capital of France?",
+  "kind": "out_of_scope",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null
+ },
+ {
+  "id": "QA48",
+  "question": "How much does Max Verstappen earn?",
+  "kind": "out_of_scope",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null
+ },
+ {
+  "id": "QA49",
+  "question": "What was Lewis Hamilton's position in the standings after round 5 of 2018?",
+  "kind": "out_of_scope",
+  "intent": "out_of_scope",
+  "entities": {},
+  "template": null,
+  "notes": "Standings tables are not in the knowledge graph."
+ },
+ {
+  "id": "QA50",
+  "question": "What was the fastest pit stop at the 2005 Monaco Grand Prix?",
+  "kind": "no_data",
+  "intent": "pit_stops_strategy",
+  "entities": {
+   "year": 2005,
+   "gp_name": "Monaco Grand Prix"
+  },
+  "template": "race_fastest_pit_stops",
+  "notes": "Pit-stop data starts in 2011."
+ },
+ {
+  "id": "QA51",
+  "question": "Who won the 2030 Monaco Grand Prix?",
+  "kind": "no_data",
+  "intent": "race_circuit_facts",
+  "entities": {
+   "year": 2030,
+   "gp_name": "Monaco Grand Prix"
+  },
+  "template": "race_podium"
+ },
+ {
+  "id": "QA52",
+  "question": "How many races did Lewis Hamilton and Michael Schumacher share as teammates?",
+  "kind": "no_data",
+  "intent": "head_to_head",
+  "entities": {
+   "driver_id": 1,
+   "driver_id_2": 30
+  },
+  "template": "teammate_head_to_head"
+ },
+ {
+  "id": "QA53",
+  "question": "Show the fastest pit stops of the 2003 season",
+  "kind": "no_data",
+  "intent": "pit_stops_strategy",
+  "entities": {
+   "year": 2003
+  },
+  "template": "season_fastest_pit_stops"
+ },
+ {
+  "id": "QA54",
+  "question": "Predict Lando Norris at the 2024 Miami Grand Prix",
+  "kind": "predict",
+  "intent": "podium_prediction",
+  "entities": {
+   "driver_id": 846,
+   "year": 2024,
+   "gp_name": "Miami Grand Prix"
+  },
+  "template": null
+ },
+ {
+  "id": "QA55",
+  "question": "Will Max Verstappen finish on the podium at Monza in 2023 if he starts from P2?",
+  "kind": "predict",
+  "intent": "podium_prediction",
+  "entities": {
+   "driver_id": 830,
+   "year": 2023,
+   "circuit_id": 14,
+   "grid": 2
+  },
+  "template": null
+ }
+]

@@ -1,0 +1,2284 @@
+[
+ {
+  "case": "predicted podium, and it happened (true positive)",
+  "driver": "Max Verstappen",
+  "race": "2023 Abu Dhabi Grand Prix",
+  "driver_id": 830,
+  "race_id": 1120,
+  "features": {
+   "q1_gap_pct": 0.0,
+   "q2_gap_pct": 0.0,
+   "q3_gap_pct": 0.0,
+   "q_gap_pct": 0.0,
+   "quali_pos_imp": 1,
+   "has_quali": 1,
+   "grid_pos": 1,
+   "grid_zero": 0,
+   "drv_form3": 1.0,
+   "drv_form5": 1.0,
+   "cons_form3": 1.36,
+   "cons_form5": 1.3196923076923077,
+   "circuitId": 24,
+   "age": 26.154688569472963
+  },
+  "probability": 0.8372626073689347,
+  "predicted": "podium",
+  "actual_position": 1,
+  "actual_podium": true,
+  "top_up": [
+   {
+    "feature": "drv_form5",
+    "label": "driver's recent form (last 5 races)",
+    "value": "1.00 of the winner's points",
+    "points": 19.6
+   },
+   {
+    "feature": "grid_pos",
+    "label": "starting grid position",
+    "value": "P1",
+    "points": 17.4
+   },
+   {
+    "feature": "quali_pos_imp",
+    "label": "qualifying position",
+    "value": "P1",
+    "points": 13.4
+   }
+  ],
+  "top_down": [
+   {
+    "feature": "q_gap_pct",
+    "label": "overall qualifying gap to pole",
+    "value": "0.00 % slower than the fastest",
+    "points": -0.8
+   },
+   {
+    "feature": "has_quali",
+    "label": "whether a qualifying result exists",
+    "value": "yes",
+    "points": -0.7
+   }
+  ],
+  "facts_with_data": [
+   "The driver's record at this circuit before this race",
+   "The driver's season so far, before this race",
+   "The driver's career before this race",
+   "The team's reliability over the last three seasons, before this race"
+  ],
+  "facts_without_data": [],
+  "lime_top": [
+   [
+    "grid_pos <= 6.00",
+    0.09961362437036993
+   ],
+   [
+    "quali_pos_imp <= 6.00",
+    0.09024593706146068
+   ],
+   [
+    "grid_zero=0",
+    0.08651665950026136
+   ]
+  ],
+  "context": {
+   "driver": "Max Verstappen",
+   "race": "2023 Abu Dhabi Grand Prix",
+   "race_date": "2023-11-26",
+   "probability_percent": 83.7,
+   "threshold_percent": 35.1,
+   "predicted": "podium",
+   "average_percent": 12.5,
+   "actual_position": 1,
+   "actual_podium": true,
+   "feature_values": [
+    {
+     "feature": "q1_gap_pct",
+     "label": "gap to the fastest Q1 lap",
+     "value": "0.00 % slower than the fastest"
+    },
+    {
+     "feature": "q2_gap_pct",
+     "label": "gap to the fastest Q2 lap",
+     "value": "0.00 % slower than the fastest"
+    },
+    {
+     "feature": "q3_gap_pct",
+     "label": "gap to the fastest Q3 lap",
+     "value": "0.00 % slower than the fastest"
+    },
+    {
+     "feature": "q_gap_pct",
+     "label": "overall qualifying gap to pole",
+     "value": "0.00 % slower than the fastest"
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P1"
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes"
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P1"
+    },
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "no"
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "1.00 of the winner's points"
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "1.00 of the winner's points"
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "1.36 of the winner's points"
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "value": "1.32 of the winner's points"
+    },
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Yas Marina Circuit"
+    },
+    {
+     "feature": "age",
+     "label": "driver's age",
+     "value": "26.2 years"
+    }
+   ],
+   "pushed_up": [
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "1.00 of the winner's points",
+     "points": 19.6
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P1",
+     "points": 17.4
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P1",
+     "points": 13.4
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "q_gap_pct",
+     "label": "overall qualifying gap to pole",
+     "value": "0.00 % slower than the fastest",
+     "points": -0.8
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes",
+     "points": -0.7
+    }
+   ],
+   "global_importance": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "mean_abs_shap": 0.05137826148685742,
+     "rank": 1
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "mean_abs_shap": 0.0407274179437394,
+     "rank": 2
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "mean_abs_shap": 0.04045395134783525,
+     "rank": 3
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "mean_abs_shap": 0.01972071767134205,
+     "rank": 4
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "mean_abs_shap": 0.015224786519037187,
+     "rank": 5
+    }
+   ],
+   "facts": [
+    {
+     "title": "The driver's record at this circuit before this race",
+     "rows": [
+      {
+       "driver": "Max Verstappen",
+       "circuit": "Yas Marina Circuit",
+       "wins": 3,
+       "podiums": 5,
+       "avg_finish": 4.13,
+       "races_started": 8
+      }
+     ],
+     "scope": "Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's season so far, before this race",
+     "rows": [
+      {
+       "driver": "Max Verstappen",
+       "season": 2023,
+       "points": 504.0,
+       "wins": 18,
+       "podiums": 20,
+       "races_started": 21
+      }
+     ],
+     "scope": "Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's career before this race",
+     "rows": [
+      {
+       "driver": "Max Verstappen",
+       "first_season": 2015,
+       "last_season": 2023,
+       "points": 2487.5,
+       "wins": 53,
+       "podiums": 97,
+       "races_started": 184
+      }
+     ],
+     "scope": "Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The team's reliability over the last three seasons, before this race",
+     "rows": [
+      {
+       "constructor": "Red Bull",
+       "entries": 130,
+       "classified": 117,
+       "reliability": 0.9
+      }
+     ],
+     "scope": "Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only."
+    }
+   ],
+   "facts_without_data": [],
+   "facts_note": null
+  },
+  "prompt": "PERSONA\nYou are a Formula 1 race analyst who explains a statistical model's podium estimate to a fan who does not know machine learning. You are careful, plain-spoken and never overstate what the model knows.\n\nCONTEXT\n{\n \"driver\": \"Max Verstappen\",\n \"race\": \"2023 Abu Dhabi Grand Prix\",\n \"race_date\": \"2023-11-26\",\n \"probability_percent\": 83.7,\n \"threshold_percent\": 35.1,\n \"predicted\": \"podium\",\n \"average_percent\": 12.5,\n \"actual_position\": 1,\n \"actual_podium\": true,\n \"feature_values\": [\n  {\n   \"feature\": \"q1_gap_pct\",\n   \"label\": \"gap to the fastest Q1 lap\",\n   \"value\": \"0.00 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q2_gap_pct\",\n   \"label\": \"gap to the fastest Q2 lap\",\n   \"value\": \"0.00 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q3_gap_pct\",\n   \"label\": \"gap to the fastest Q3 lap\",\n   \"value\": \"0.00 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q_gap_pct\",\n   \"label\": \"overall qualifying gap to pole\",\n   \"value\": \"0.00 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P1\"\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P1\"\n  },\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"no\"\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"1.00 of the winner's points\"\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"1.00 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"1.36 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"value\": \"1.32 of the winner's points\"\n  },\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Yas Marina Circuit\"\n  },\n  {\n   \"feature\": \"age\",\n   \"label\": \"driver's age\",\n   \"value\": \"26.2 years\"\n  }\n ],\n \"pushed_up\": [\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"1.00 of the winner's points\",\n   \"points\": 19.6\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P1\",\n   \"points\": 17.4\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P1\",\n   \"points\": 13.4\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"q_gap_pct\",\n   \"label\": \"overall qualifying gap to pole\",\n   \"value\": \"0.00 % slower than the fastest\",\n   \"points\": -0.8\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\",\n   \"points\": -0.7\n  }\n ],\n \"global_importance\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"mean_abs_shap\": 0.05137826148685742,\n   \"rank\": 1\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"mean_abs_shap\": 0.0407274179437394,\n   \"rank\": 2\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.04045395134783525,\n   \"rank\": 3\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"mean_abs_shap\": 0.01972071767134205,\n   \"rank\": 4\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.015224786519037187,\n   \"rank\": 5\n  }\n ],\n \"facts\": [\n  {\n   \"title\": \"The driver's record at this circuit before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Max Verstappen\",\n     \"circuit\": \"Yas Marina Circuit\",\n     \"wins\": 3,\n     \"podiums\": 5,\n     \"avg_finish\": 4.13,\n     \"races_started\": 8\n    }\n   ],\n   \"scope\": \"Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's season so far, before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Max Verstappen\",\n     \"season\": 2023,\n     \"points\": 504.0,\n     \"wins\": 18,\n     \"podiums\": 20,\n     \"races_started\": 21\n    }\n   ],\n   \"scope\": \"Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's career before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Max Verstappen\",\n     \"first_season\": 2015,\n     \"last_season\": 2023,\n     \"points\": 2487.5,\n     \"wins\": 53,\n     \"podiums\": 97,\n     \"races_started\": 184\n    }\n   ],\n   \"scope\": \"Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The team's reliability over the last three seasons, before this race\",\n   \"rows\": [\n    {\n     \"constructor\": \"Red Bull\",\n     \"entries\": 130,\n     \"classified\": 117,\n     \"reliability\": 0.9\n    }\n   ],\n   \"scope\": \"Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.\"\n  }\n ],\n \"facts_without_data\": [],\n \"facts_note\": null\n}\n\nTASK\nExplain the estimate in a short paragraph or two, using ONLY the context above.\n- State the podium probability and whether it is above or below the model's decision threshold.\n- Say which features pushed the probability UP and which pushed it DOWN, and by roughly how many percentage points (use the numbers given, rounded sensibly).\n- Describe features in everyday Formula 1 words (starting position, qualifying pace, recent form), not as variable names.\n- A feature's contribution only shows what the model relies on for this estimate. NEVER say a feature caused, made or led to a podium or a miss.\n- Mention a knowledge-graph fact only if it is listed, quote its numbers exactly, and say what period it covers. If no facts are listed, do not invent any.\n- If the actual result is given, mention it once, plainly. Do not invent any feature, value, name or number that is not in the context.\n- Say that this is a statistical estimate, not a prediction of what will happen.",
+  "fallback_explanation": "The model puts Max Verstappen's podium chance at the 2023 Abu Dhabi Grand Prix at 83.7 %, which is above its 35.1 % cut-off, so it calls this 'podium'. For comparison, the average estimate on its reference sample is 12.5 %. The estimate went up mainly on: driver's recent form (last 5 races) (1.00 of the winner's points), about 19.6 percentage points higher; starting grid position (P1), about 17.4 percentage points higher; qualifying position (P1), about 13.4 percentage points higher. The estimate went down on: overall qualifying gap to pole (0.00 % slower than the fastest), about 0.8 percentage points lower; whether a qualifying result exists (yes), about 0.7 percentage points lower. These contributions show what the model relies on for this estimate; they do not show what decides a podium. It is a statistical estimate, not a forecast. The driver's record at this circuit before this race: driver Max Verstappen, circuit Yas Marina Circuit, wins 3, podiums 5, avg finish 4.13, races started 8. (Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's season so far, before this race: driver Max Verstappen, season 2023, points 504.0, wins 18, podiums 20, races started 21. (Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's career before this race: driver Max Verstappen, first season 2015, last season 2023, points 2487.5, wins 53, podiums 97, races started 184. (Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race.) The team's reliability over the last three seasons, before this race: constructor Red Bull, entries 130, classified 117, reliability 0.9. (Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.) In the actual race the driver finished P1 (a podium)."
+ },
+ {
+  "case": "predicted podium, but it did not happen (false positive)",
+  "driver": "Charles Leclerc",
+  "race": "2022 Spanish Grand Prix",
+  "driver_id": 844,
+  "race_id": 1079,
+  "features": {
+   "q1_gap_pct": 0.0,
+   "q2_gap_pct": 0.9467425743824084,
+   "q3_gap_pct": 0.0,
+   "q_gap_pct": 0.0,
+   "quali_pos_imp": 1,
+   "has_quali": 1,
+   "grid_pos": 1,
+   "grid_zero": 0,
+   "drv_form3": 0.6666666666666666,
+   "drv_form5": 0.752,
+   "cons_form3": 0.8589743589743589,
+   "cons_form5": 1.1258461538461537,
+   "circuitId": 4,
+   "age": 24.5968514715948
+  },
+  "probability": 0.781669675699878,
+  "predicted": "podium",
+  "actual_position": 20,
+  "actual_podium": false,
+  "top_up": [
+   {
+    "feature": "grid_pos",
+    "label": "starting grid position",
+    "value": "P1",
+    "points": 16.4
+   },
+   {
+    "feature": "drv_form5",
+    "label": "driver's recent form (last 5 races)",
+    "value": "0.75 of the winner's points",
+    "points": 16.2
+   },
+   {
+    "feature": "quali_pos_imp",
+    "label": "qualifying position",
+    "value": "P1",
+    "points": 14.0
+   }
+  ],
+  "top_down": [
+   {
+    "feature": "age",
+    "label": "driver's age",
+    "value": "24.6 years",
+    "points": -1.3
+   },
+   {
+    "feature": "has_quali",
+    "label": "whether a qualifying result exists",
+    "value": "yes",
+    "points": -0.7
+   }
+  ],
+  "facts_with_data": [
+   "The driver's record at this circuit before this race",
+   "The driver's season so far, before this race",
+   "The driver's career before this race",
+   "The team's reliability over the last three seasons, before this race"
+  ],
+  "facts_without_data": [],
+  "lime_top": [
+   [
+    "grid_pos <= 6.00",
+    0.09947533557274117
+   ],
+   [
+    "quali_pos_imp <= 6.00",
+    0.09024096566935007
+   ],
+   [
+    "grid_zero=0",
+    0.08650277914522798
+   ]
+  ],
+  "context": {
+   "driver": "Charles Leclerc",
+   "race": "2022 Spanish Grand Prix",
+   "race_date": "2022-05-22",
+   "probability_percent": 78.2,
+   "threshold_percent": 35.1,
+   "predicted": "podium",
+   "average_percent": 12.5,
+   "actual_position": 20,
+   "actual_podium": false,
+   "feature_values": [
+    {
+     "feature": "q1_gap_pct",
+     "label": "gap to the fastest Q1 lap",
+     "value": "0.00 % slower than the fastest"
+    },
+    {
+     "feature": "q2_gap_pct",
+     "label": "gap to the fastest Q2 lap",
+     "value": "0.95 % slower than the fastest"
+    },
+    {
+     "feature": "q3_gap_pct",
+     "label": "gap to the fastest Q3 lap",
+     "value": "0.00 % slower than the fastest"
+    },
+    {
+     "feature": "q_gap_pct",
+     "label": "overall qualifying gap to pole",
+     "value": "0.00 % slower than the fastest"
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P1"
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes"
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P1"
+    },
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "no"
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "0.67 of the winner's points"
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.75 of the winner's points"
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "0.86 of the winner's points"
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "value": "1.13 of the winner's points"
+    },
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Circuit de Barcelona-Catalunya"
+    },
+    {
+     "feature": "age",
+     "label": "driver's age",
+     "value": "24.6 years"
+    }
+   ],
+   "pushed_up": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P1",
+     "points": 16.4
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.75 of the winner's points",
+     "points": 16.2
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P1",
+     "points": 14.0
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "age",
+     "label": "driver's age",
+     "value": "24.6 years",
+     "points": -1.3
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes",
+     "points": -0.7
+    }
+   ],
+   "global_importance": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "mean_abs_shap": 0.05137826148685742,
+     "rank": 1
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "mean_abs_shap": 0.0407274179437394,
+     "rank": 2
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "mean_abs_shap": 0.04045395134783525,
+     "rank": 3
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "mean_abs_shap": 0.01972071767134205,
+     "rank": 4
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "mean_abs_shap": 0.015224786519037187,
+     "rank": 5
+    }
+   ],
+   "facts": [
+    {
+     "title": "The driver's record at this circuit before this race",
+     "rows": [
+      {
+       "driver": "Charles Leclerc",
+       "circuit": "Circuit de Barcelona-Catalunya",
+       "wins": 0,
+       "podiums": 0,
+       "avg_finish": 9.75,
+       "races_started": 4
+      }
+     ],
+     "scope": "Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's season so far, before this race",
+     "rows": [
+      {
+       "driver": "Charles Leclerc",
+       "season": 2022,
+       "points": 97.0,
+       "wins": 2,
+       "podiums": 4,
+       "races_started": 5
+      }
+     ],
+     "scope": "Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's career before this race",
+     "rows": [
+      {
+       "driver": "Charles Leclerc",
+       "first_season": 2018,
+       "last_season": 2022,
+       "points": 657.0,
+       "wins": 4,
+       "podiums": 17,
+       "races_started": 86
+      }
+     ],
+     "scope": "Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The team's reliability over the last three seasons, before this race",
+     "rows": [
+      {
+       "constructor": "Ferrari",
+       "entries": 88,
+       "classified": 78,
+       "reliability": 0.8864
+      }
+     ],
+     "scope": "Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only."
+    }
+   ],
+   "facts_without_data": [],
+   "facts_note": null
+  },
+  "prompt": "PERSONA\nYou are a Formula 1 race analyst who explains a statistical model's podium estimate to a fan who does not know machine learning. You are careful, plain-spoken and never overstate what the model knows.\n\nCONTEXT\n{\n \"driver\": \"Charles Leclerc\",\n \"race\": \"2022 Spanish Grand Prix\",\n \"race_date\": \"2022-05-22\",\n \"probability_percent\": 78.2,\n \"threshold_percent\": 35.1,\n \"predicted\": \"podium\",\n \"average_percent\": 12.5,\n \"actual_position\": 20,\n \"actual_podium\": false,\n \"feature_values\": [\n  {\n   \"feature\": \"q1_gap_pct\",\n   \"label\": \"gap to the fastest Q1 lap\",\n   \"value\": \"0.00 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q2_gap_pct\",\n   \"label\": \"gap to the fastest Q2 lap\",\n   \"value\": \"0.95 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q3_gap_pct\",\n   \"label\": \"gap to the fastest Q3 lap\",\n   \"value\": \"0.00 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q_gap_pct\",\n   \"label\": \"overall qualifying gap to pole\",\n   \"value\": \"0.00 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P1\"\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P1\"\n  },\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"no\"\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"0.67 of the winner's points\"\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.75 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"0.86 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"value\": \"1.13 of the winner's points\"\n  },\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Circuit de Barcelona-Catalunya\"\n  },\n  {\n   \"feature\": \"age\",\n   \"label\": \"driver's age\",\n   \"value\": \"24.6 years\"\n  }\n ],\n \"pushed_up\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P1\",\n   \"points\": 16.4\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.75 of the winner's points\",\n   \"points\": 16.2\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P1\",\n   \"points\": 14.0\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"age\",\n   \"label\": \"driver's age\",\n   \"value\": \"24.6 years\",\n   \"points\": -1.3\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\",\n   \"points\": -0.7\n  }\n ],\n \"global_importance\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"mean_abs_shap\": 0.05137826148685742,\n   \"rank\": 1\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"mean_abs_shap\": 0.0407274179437394,\n   \"rank\": 2\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.04045395134783525,\n   \"rank\": 3\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"mean_abs_shap\": 0.01972071767134205,\n   \"rank\": 4\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.015224786519037187,\n   \"rank\": 5\n  }\n ],\n \"facts\": [\n  {\n   \"title\": \"The driver's record at this circuit before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Charles Leclerc\",\n     \"circuit\": \"Circuit de Barcelona-Catalunya\",\n     \"wins\": 0,\n     \"podiums\": 0,\n     \"avg_finish\": 9.75,\n     \"races_started\": 4\n    }\n   ],\n   \"scope\": \"Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's season so far, before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Charles Leclerc\",\n     \"season\": 2022,\n     \"points\": 97.0,\n     \"wins\": 2,\n     \"podiums\": 4,\n     \"races_started\": 5\n    }\n   ],\n   \"scope\": \"Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's career before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Charles Leclerc\",\n     \"first_season\": 2018,\n     \"last_season\": 2022,\n     \"points\": 657.0,\n     \"wins\": 4,\n     \"podiums\": 17,\n     \"races_started\": 86\n    }\n   ],\n   \"scope\": \"Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The team's reliability over the last three seasons, before this race\",\n   \"rows\": [\n    {\n     \"constructor\": \"Ferrari\",\n     \"entries\": 88,\n     \"classified\": 78,\n     \"reliability\": 0.8864\n    }\n   ],\n   \"scope\": \"Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.\"\n  }\n ],\n \"facts_without_data\": [],\n \"facts_note\": null\n}\n\nTASK\nExplain the estimate in a short paragraph or two, using ONLY the context above.\n- State the podium probability and whether it is above or below the model's decision threshold.\n- Say which features pushed the probability UP and which pushed it DOWN, and by roughly how many percentage points (use the numbers given, rounded sensibly).\n- Describe features in everyday Formula 1 words (starting position, qualifying pace, recent form), not as variable names.\n- A feature's contribution only shows what the model relies on for this estimate. NEVER say a feature caused, made or led to a podium or a miss.\n- Mention a knowledge-graph fact only if it is listed, quote its numbers exactly, and say what period it covers. If no facts are listed, do not invent any.\n- If the actual result is given, mention it once, plainly. Do not invent any feature, value, name or number that is not in the context.\n- Say that this is a statistical estimate, not a prediction of what will happen.",
+  "fallback_explanation": "The model puts Charles Leclerc's podium chance at the 2022 Spanish Grand Prix at 78.2 %, which is above its 35.1 % cut-off, so it calls this 'podium'. For comparison, the average estimate on its reference sample is 12.5 %. The estimate went up mainly on: starting grid position (P1), about 16.4 percentage points higher; driver's recent form (last 5 races) (0.75 of the winner's points), about 16.2 percentage points higher; qualifying position (P1), about 14.0 percentage points higher. The estimate went down on: driver's age (24.6 years), about 1.3 percentage points lower; whether a qualifying result exists (yes), about 0.7 percentage points lower. These contributions show what the model relies on for this estimate; they do not show what decides a podium. It is a statistical estimate, not a forecast. The driver's record at this circuit before this race: driver Charles Leclerc, circuit Circuit de Barcelona-Catalunya, wins 0, podiums 0, avg finish 9.75, races started 4. (Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's season so far, before this race: driver Charles Leclerc, season 2022, points 97.0, wins 2, podiums 4, races started 5. (Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's career before this race: driver Charles Leclerc, first season 2018, last season 2022, points 657.0, wins 4, podiums 17, races started 86. (Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race.) The team's reliability over the last three seasons, before this race: constructor Ferrari, entries 88, classified 78, reliability 0.8864. (Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.) In the actual race the driver finished P20 (no podium)."
+ },
+ {
+  "case": "not predicted, but the driver did finish on the podium (false negative)",
+  "driver": "Pierre Gasly",
+  "race": "2024 São Paulo Grand Prix",
+  "driver_id": 842,
+  "race_id": 1141,
+  "features": {
+   "q1_gap_pct": 1.0144370890852108,
+   "q2_gap_pct": 5.622082881523751,
+   "q3_gap_pct": null,
+   "q_gap_pct": 7.2117978538456935,
+   "quali_pos_imp": 15,
+   "has_quali": 1,
+   "grid_pos": 13,
+   "grid_zero": 0,
+   "drv_form3": 0.013333333333333449,
+   "drv_form5": 0.007999999999999995,
+   "cons_form3": 0.013333333333333352,
+   "cons_form5": 0.008000000000000024,
+   "circuitId": 18,
+   "age": 28.739219712525667
+  },
+  "probability": 0.0003851055461431938,
+  "predicted": "not podium",
+  "actual_position": 3,
+  "actual_podium": true,
+  "top_up": [],
+  "top_down": [
+   {
+    "feature": "grid_pos",
+    "label": "starting grid position",
+    "value": "P13",
+    "points": -3.3
+   },
+   {
+    "feature": "q2_gap_pct",
+    "label": "gap to the fastest Q2 lap",
+    "value": "5.62 % slower than the fastest",
+    "points": -2.9
+   },
+   {
+    "feature": "drv_form5",
+    "label": "driver's recent form (last 5 races)",
+    "value": "0.01 of the winner's points",
+    "points": -2.2
+   }
+  ],
+  "facts_with_data": [
+   "The driver's record at this circuit before this race",
+   "The driver's season so far, before this race",
+   "The driver's career before this race",
+   "The team's reliability over the last three seasons, before this race"
+  ],
+  "facts_without_data": [],
+  "lime_top": [
+   [
+    "grid_zero=0",
+    0.07607860007963359
+   ],
+   [
+    "12.00 < quali_pos_imp <= 17.00",
+    -0.03663274892857898
+   ],
+   [
+    "12.00 < grid_pos <= 17.00",
+    -0.03604595862435835
+   ]
+  ],
+  "context": {
+   "driver": "Pierre Gasly",
+   "race": "2024 São Paulo Grand Prix",
+   "race_date": "2024-11-03",
+   "probability_percent": 0.0,
+   "threshold_percent": 35.1,
+   "predicted": "not podium",
+   "average_percent": 12.5,
+   "actual_position": 3,
+   "actual_podium": true,
+   "feature_values": [
+    {
+     "feature": "q1_gap_pct",
+     "label": "gap to the fastest Q1 lap",
+     "value": "1.01 % slower than the fastest"
+    },
+    {
+     "feature": "q2_gap_pct",
+     "label": "gap to the fastest Q2 lap",
+     "value": "5.62 % slower than the fastest"
+    },
+    {
+     "feature": "q3_gap_pct",
+     "label": "gap to the fastest Q3 lap",
+     "value": "not available"
+    },
+    {
+     "feature": "q_gap_pct",
+     "label": "overall qualifying gap to pole",
+     "value": "7.21 % slower than the fastest"
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P15"
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes"
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P13"
+    },
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "no"
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "0.01 of the winner's points"
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.01 of the winner's points"
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "0.01 of the winner's points"
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "value": "0.01 of the winner's points"
+    },
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Autódromo José Carlos Pace"
+    },
+    {
+     "feature": "age",
+     "label": "driver's age",
+     "value": "28.7 years"
+    }
+   ],
+   "pushed_up": [],
+   "pushed_down": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P13",
+     "points": -3.3
+    },
+    {
+     "feature": "q2_gap_pct",
+     "label": "gap to the fastest Q2 lap",
+     "value": "5.62 % slower than the fastest",
+     "points": -2.9
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.01 of the winner's points",
+     "points": -2.2
+    }
+   ],
+   "global_importance": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "mean_abs_shap": 0.05137826148685742,
+     "rank": 1
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "mean_abs_shap": 0.0407274179437394,
+     "rank": 2
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "mean_abs_shap": 0.04045395134783525,
+     "rank": 3
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "mean_abs_shap": 0.01972071767134205,
+     "rank": 4
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "mean_abs_shap": 0.015224786519037187,
+     "rank": 5
+    }
+   ],
+   "facts": [
+    {
+     "title": "The driver's record at this circuit before this race",
+     "rows": [
+      {
+       "driver": "Pierre Gasly",
+       "circuit": "Autódromo José Carlos Pace",
+       "wins": 0,
+       "podiums": 1,
+       "avg_finish": 9.17,
+       "races_started": 6
+      }
+     ],
+     "scope": "Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's season so far, before this race",
+     "rows": [
+      {
+       "driver": "Pierre Gasly",
+       "season": 2024,
+       "points": 9.0,
+       "wins": 0,
+       "podiums": 0,
+       "races_started": 20
+      }
+     ],
+     "scope": "Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's career before this race",
+     "rows": [
+      {
+       "driver": "Pierre Gasly",
+       "first_season": 2017,
+       "last_season": 2024,
+       "points": 395.0,
+       "wins": 1,
+       "podiums": 4,
+       "races_started": 150
+      }
+     ],
+     "scope": "Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The team's reliability over the last three seasons, before this race",
+     "rows": [
+      {
+       "constructor": "Alpine F1 Team",
+       "entries": 128,
+       "classified": 106,
+       "reliability": 0.8281
+      }
+     ],
+     "scope": "Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only."
+    }
+   ],
+   "facts_without_data": [],
+   "facts_note": null
+  },
+  "prompt": "PERSONA\nYou are a Formula 1 race analyst who explains a statistical model's podium estimate to a fan who does not know machine learning. You are careful, plain-spoken and never overstate what the model knows.\n\nCONTEXT\n{\n \"driver\": \"Pierre Gasly\",\n \"race\": \"2024 São Paulo Grand Prix\",\n \"race_date\": \"2024-11-03\",\n \"probability_percent\": 0.0,\n \"threshold_percent\": 35.1,\n \"predicted\": \"not podium\",\n \"average_percent\": 12.5,\n \"actual_position\": 3,\n \"actual_podium\": true,\n \"feature_values\": [\n  {\n   \"feature\": \"q1_gap_pct\",\n   \"label\": \"gap to the fastest Q1 lap\",\n   \"value\": \"1.01 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q2_gap_pct\",\n   \"label\": \"gap to the fastest Q2 lap\",\n   \"value\": \"5.62 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q3_gap_pct\",\n   \"label\": \"gap to the fastest Q3 lap\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"q_gap_pct\",\n   \"label\": \"overall qualifying gap to pole\",\n   \"value\": \"7.21 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P15\"\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P13\"\n  },\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"no\"\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"0.01 of the winner's points\"\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.01 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"0.01 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"value\": \"0.01 of the winner's points\"\n  },\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Autódromo José Carlos Pace\"\n  },\n  {\n   \"feature\": \"age\",\n   \"label\": \"driver's age\",\n   \"value\": \"28.7 years\"\n  }\n ],\n \"pushed_up\": [],\n \"pushed_down\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P13\",\n   \"points\": -3.3\n  },\n  {\n   \"feature\": \"q2_gap_pct\",\n   \"label\": \"gap to the fastest Q2 lap\",\n   \"value\": \"5.62 % slower than the fastest\",\n   \"points\": -2.9\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.01 of the winner's points\",\n   \"points\": -2.2\n  }\n ],\n \"global_importance\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"mean_abs_shap\": 0.05137826148685742,\n   \"rank\": 1\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"mean_abs_shap\": 0.0407274179437394,\n   \"rank\": 2\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.04045395134783525,\n   \"rank\": 3\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"mean_abs_shap\": 0.01972071767134205,\n   \"rank\": 4\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.015224786519037187,\n   \"rank\": 5\n  }\n ],\n \"facts\": [\n  {\n   \"title\": \"The driver's record at this circuit before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Pierre Gasly\",\n     \"circuit\": \"Autódromo José Carlos Pace\",\n     \"wins\": 0,\n     \"podiums\": 1,\n     \"avg_finish\": 9.17,\n     \"races_started\": 6\n    }\n   ],\n   \"scope\": \"Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's season so far, before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Pierre Gasly\",\n     \"season\": 2024,\n     \"points\": 9.0,\n     \"wins\": 0,\n     \"podiums\": 0,\n     \"races_started\": 20\n    }\n   ],\n   \"scope\": \"Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's career before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Pierre Gasly\",\n     \"first_season\": 2017,\n     \"last_season\": 2024,\n     \"points\": 395.0,\n     \"wins\": 1,\n     \"podiums\": 4,\n     \"races_started\": 150\n    }\n   ],\n   \"scope\": \"Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The team's reliability over the last three seasons, before this race\",\n   \"rows\": [\n    {\n     \"constructor\": \"Alpine F1 Team\",\n     \"entries\": 128,\n     \"classified\": 106,\n     \"reliability\": 0.8281\n    }\n   ],\n   \"scope\": \"Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.\"\n  }\n ],\n \"facts_without_data\": [],\n \"facts_note\": null\n}\n\nTASK\nExplain the estimate in a short paragraph or two, using ONLY the context above.\n- State the podium probability and whether it is above or below the model's decision threshold.\n- Say which features pushed the probability UP and which pushed it DOWN, and by roughly how many percentage points (use the numbers given, rounded sensibly).\n- Describe features in everyday Formula 1 words (starting position, qualifying pace, recent form), not as variable names.\n- A feature's contribution only shows what the model relies on for this estimate. NEVER say a feature caused, made or led to a podium or a miss.\n- Mention a knowledge-graph fact only if it is listed, quote its numbers exactly, and say what period it covers. If no facts are listed, do not invent any.\n- If the actual result is given, mention it once, plainly. Do not invent any feature, value, name or number that is not in the context.\n- Say that this is a statistical estimate, not a prediction of what will happen.",
+  "fallback_explanation": "The model puts Pierre Gasly's podium chance at the 2024 São Paulo Grand Prix at 0.0 %, which is below its 35.1 % cut-off, so it calls this 'not podium'. For comparison, the average estimate on its reference sample is 12.5 %. The estimate went down on: starting grid position (P13), about 3.3 percentage points lower; gap to the fastest Q2 lap (5.62 % slower than the fastest), about 2.9 percentage points lower; driver's recent form (last 5 races) (0.01 of the winner's points), about 2.2 percentage points lower. These contributions show what the model relies on for this estimate; they do not show what decides a podium. It is a statistical estimate, not a forecast. The driver's record at this circuit before this race: driver Pierre Gasly, circuit Autódromo José Carlos Pace, wins 0, podiums 1, avg finish 9.17, races started 6. (Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's season so far, before this race: driver Pierre Gasly, season 2024, points 9.0, wins 0, podiums 0, races started 20. (Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's career before this race: driver Pierre Gasly, first season 2017, last season 2024, points 395.0, wins 1, podiums 4, races started 150. (Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race.) The team's reliability over the last three seasons, before this race: constructor Alpine F1 Team, entries 128, classified 106, reliability 0.8281. (Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.) In the actual race the driver finished P3 (a podium)."
+ },
+ {
+  "case": "predicted non-podium, and it was (true negative)",
+  "driver": "Guanyu Zhou",
+  "race": "2023 Singapore Grand Prix",
+  "driver_id": 855,
+  "race_id": 1113,
+  "features": {
+   "q1_gap_pct": 1.3773086497592266,
+   "q2_gap_pct": null,
+   "q3_gap_pct": null,
+   "q_gap_pct": 2.4993405433922455,
+   "quali_pos_imp": 19,
+   "has_quali": 1,
+   "grid_pos": 19,
+   "grid_zero": 1,
+   "drv_form3": 0.0,
+   "drv_form5": 0.0,
+   "cons_form3": 0.013333333333333001,
+   "cons_form5": 0.008000000000000023,
+   "circuitId": 15,
+   "age": 24.301163586584533
+  },
+  "probability": 4.6271970848806105e-06,
+  "predicted": "not podium",
+  "actual_position": 12,
+  "actual_podium": false,
+  "top_up": [],
+  "top_down": [
+   {
+    "feature": "grid_pos",
+    "label": "starting grid position",
+    "value": "P19",
+    "points": -4.8
+   },
+   {
+    "feature": "grid_zero",
+    "label": "pit-lane start",
+    "value": "yes",
+    "points": -3.8
+   },
+   {
+    "feature": "quali_pos_imp",
+    "label": "qualifying position",
+    "value": "P19",
+    "points": -1.1
+   }
+  ],
+  "facts_with_data": [
+   "The driver's record at this circuit before this race",
+   "The driver's season so far, before this race",
+   "The driver's career before this race",
+   "The team's reliability over the last three seasons, before this race"
+  ],
+  "facts_without_data": [],
+  "lime_top": [
+   [
+    "grid_pos > 17.00",
+    -0.0715564686776536
+   ],
+   [
+    "quali_pos_imp > 17.00",
+    -0.06630407593857791
+   ],
+   [
+    "grid_zero=1",
+    -0.0569369860668063
+   ]
+  ],
+  "context": {
+   "driver": "Guanyu Zhou",
+   "race": "2023 Singapore Grand Prix",
+   "race_date": "2023-09-17",
+   "probability_percent": 0.0,
+   "threshold_percent": 35.1,
+   "predicted": "not podium",
+   "average_percent": 12.5,
+   "actual_position": 12,
+   "actual_podium": false,
+   "feature_values": [
+    {
+     "feature": "q1_gap_pct",
+     "label": "gap to the fastest Q1 lap",
+     "value": "1.38 % slower than the fastest"
+    },
+    {
+     "feature": "q2_gap_pct",
+     "label": "gap to the fastest Q2 lap",
+     "value": "not available"
+    },
+    {
+     "feature": "q3_gap_pct",
+     "label": "gap to the fastest Q3 lap",
+     "value": "not available"
+    },
+    {
+     "feature": "q_gap_pct",
+     "label": "overall qualifying gap to pole",
+     "value": "2.50 % slower than the fastest"
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P19"
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes"
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P19"
+    },
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "yes"
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "0.00 of the winner's points"
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.00 of the winner's points"
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "0.01 of the winner's points"
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "value": "0.01 of the winner's points"
+    },
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Marina Bay Street Circuit"
+    },
+    {
+     "feature": "age",
+     "label": "driver's age",
+     "value": "24.3 years"
+    }
+   ],
+   "pushed_up": [],
+   "pushed_down": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P19",
+     "points": -4.8
+    },
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "yes",
+     "points": -3.8
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P19",
+     "points": -1.1
+    }
+   ],
+   "global_importance": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "mean_abs_shap": 0.05137826148685742,
+     "rank": 1
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "mean_abs_shap": 0.0407274179437394,
+     "rank": 2
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "mean_abs_shap": 0.04045395134783525,
+     "rank": 3
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "mean_abs_shap": 0.01972071767134205,
+     "rank": 4
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "mean_abs_shap": 0.015224786519037187,
+     "rank": 5
+    }
+   ],
+   "facts": [
+    {
+     "title": "The driver's record at this circuit before this race",
+     "rows": [
+      {
+       "driver": "Guanyu Zhou",
+       "circuit": "Marina Bay Street Circuit",
+       "wins": 0,
+       "podiums": 0,
+       "avg_finish": 20.0,
+       "races_started": 1
+      }
+     ],
+     "scope": "Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's season so far, before this race",
+     "rows": [
+      {
+       "driver": "Guanyu Zhou",
+       "season": 2023,
+       "points": 4.0,
+       "wins": 0,
+       "podiums": 0,
+       "races_started": 14
+      }
+     ],
+     "scope": "Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's career before this race",
+     "rows": [
+      {
+       "driver": "Guanyu Zhou",
+       "first_season": 2022,
+       "last_season": 2023,
+       "points": 10.0,
+       "wins": 0,
+       "podiums": 0,
+       "races_started": 36
+      }
+     ],
+     "scope": "Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The team's reliability over the last three seasons, before this race",
+     "rows": [
+      {
+       "constructor": "Alfa Romeo",
+       "entries": 116,
+       "classified": 100,
+       "reliability": 0.8621
+      }
+     ],
+     "scope": "Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only."
+    }
+   ],
+   "facts_without_data": [],
+   "facts_note": null
+  },
+  "prompt": "PERSONA\nYou are a Formula 1 race analyst who explains a statistical model's podium estimate to a fan who does not know machine learning. You are careful, plain-spoken and never overstate what the model knows.\n\nCONTEXT\n{\n \"driver\": \"Guanyu Zhou\",\n \"race\": \"2023 Singapore Grand Prix\",\n \"race_date\": \"2023-09-17\",\n \"probability_percent\": 0.0,\n \"threshold_percent\": 35.1,\n \"predicted\": \"not podium\",\n \"average_percent\": 12.5,\n \"actual_position\": 12,\n \"actual_podium\": false,\n \"feature_values\": [\n  {\n   \"feature\": \"q1_gap_pct\",\n   \"label\": \"gap to the fastest Q1 lap\",\n   \"value\": \"1.38 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q2_gap_pct\",\n   \"label\": \"gap to the fastest Q2 lap\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"q3_gap_pct\",\n   \"label\": \"gap to the fastest Q3 lap\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"q_gap_pct\",\n   \"label\": \"overall qualifying gap to pole\",\n   \"value\": \"2.50 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P19\"\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P19\"\n  },\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"0.00 of the winner's points\"\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.00 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"0.01 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"value\": \"0.01 of the winner's points\"\n  },\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Marina Bay Street Circuit\"\n  },\n  {\n   \"feature\": \"age\",\n   \"label\": \"driver's age\",\n   \"value\": \"24.3 years\"\n  }\n ],\n \"pushed_up\": [],\n \"pushed_down\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P19\",\n   \"points\": -4.8\n  },\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"yes\",\n   \"points\": -3.8\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P19\",\n   \"points\": -1.1\n  }\n ],\n \"global_importance\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"mean_abs_shap\": 0.05137826148685742,\n   \"rank\": 1\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"mean_abs_shap\": 0.0407274179437394,\n   \"rank\": 2\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.04045395134783525,\n   \"rank\": 3\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"mean_abs_shap\": 0.01972071767134205,\n   \"rank\": 4\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.015224786519037187,\n   \"rank\": 5\n  }\n ],\n \"facts\": [\n  {\n   \"title\": \"The driver's record at this circuit before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Guanyu Zhou\",\n     \"circuit\": \"Marina Bay Street Circuit\",\n     \"wins\": 0,\n     \"podiums\": 0,\n     \"avg_finish\": 20.0,\n     \"races_started\": 1\n    }\n   ],\n   \"scope\": \"Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's season so far, before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Guanyu Zhou\",\n     \"season\": 2023,\n     \"points\": 4.0,\n     \"wins\": 0,\n     \"podiums\": 0,\n     \"races_started\": 14\n    }\n   ],\n   \"scope\": \"Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's career before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Guanyu Zhou\",\n     \"first_season\": 2022,\n     \"last_season\": 2023,\n     \"points\": 10.0,\n     \"wins\": 0,\n     \"podiums\": 0,\n     \"races_started\": 36\n    }\n   ],\n   \"scope\": \"Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The team's reliability over the last three seasons, before this race\",\n   \"rows\": [\n    {\n     \"constructor\": \"Alfa Romeo\",\n     \"entries\": 116,\n     \"classified\": 100,\n     \"reliability\": 0.8621\n    }\n   ],\n   \"scope\": \"Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.\"\n  }\n ],\n \"facts_without_data\": [],\n \"facts_note\": null\n}\n\nTASK\nExplain the estimate in a short paragraph or two, using ONLY the context above.\n- State the podium probability and whether it is above or below the model's decision threshold.\n- Say which features pushed the probability UP and which pushed it DOWN, and by roughly how many percentage points (use the numbers given, rounded sensibly).\n- Describe features in everyday Formula 1 words (starting position, qualifying pace, recent form), not as variable names.\n- A feature's contribution only shows what the model relies on for this estimate. NEVER say a feature caused, made or led to a podium or a miss.\n- Mention a knowledge-graph fact only if it is listed, quote its numbers exactly, and say what period it covers. If no facts are listed, do not invent any.\n- If the actual result is given, mention it once, plainly. Do not invent any feature, value, name or number that is not in the context.\n- Say that this is a statistical estimate, not a prediction of what will happen.",
+  "fallback_explanation": "The model puts Guanyu Zhou's podium chance at the 2023 Singapore Grand Prix at 0.0 %, which is below its 35.1 % cut-off, so it calls this 'not podium'. For comparison, the average estimate on its reference sample is 12.5 %. The estimate went down on: starting grid position (P19), about 4.8 percentage points lower; pit-lane start (yes), about 3.8 percentage points lower; qualifying position (P19), about 1.1 percentage points lower. These contributions show what the model relies on for this estimate; they do not show what decides a podium. It is a statistical estimate, not a forecast. The driver's record at this circuit before this race: driver Guanyu Zhou, circuit Marina Bay Street Circuit, wins 0, podiums 0, avg finish 20.0, races started 1. (Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's season so far, before this race: driver Guanyu Zhou, season 2023, points 4.0, wins 0, podiums 0, races started 14. (Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's career before this race: driver Guanyu Zhou, first season 2022, last season 2023, points 10.0, wins 0, podiums 0, races started 36. (Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race.) The team's reliability over the last three seasons, before this race: constructor Alfa Romeo, entries 116, classified 100, reliability 0.8621. (Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.) In the actual race the driver finished P12 (no podium)."
+ },
+ {
+  "case": "borderline: probability closest to the threshold",
+  "driver": "Lewis Hamilton",
+  "race": "2023 Belgian Grand Prix",
+  "driver_id": 1,
+  "race_id": 1110,
+  "features": {
+   "q1_gap_pct": 0.2223161453930729,
+   "q2_gap_pct": 0.7271325335772115,
+   "q3_gap_pct": 0.865609223118074,
+   "q_gap_pct": 0.865609223118074,
+   "quali_pos_imp": 4,
+   "has_quali": 1,
+   "grid_pos": 3,
+   "grid_zero": 0,
+   "drv_form3": 0.39743589743589763,
+   "drv_form5": 0.4969230769230769,
+   "cons_form3": 0.7051282051282053,
+   "cons_form5": 0.796923076923077,
+   "circuitId": 13,
+   "age": 38.55715263518138
+  },
+  "probability": 0.34971913418409006,
+  "predicted": "not podium",
+  "actual_position": 4,
+  "actual_podium": false,
+  "top_up": [
+   {
+    "feature": "grid_pos",
+    "label": "starting grid position",
+    "value": "P3",
+    "points": 14.0
+   },
+   {
+    "feature": "drv_form5",
+    "label": "driver's recent form (last 5 races)",
+    "value": "0.50 of the winner's points",
+    "points": 11.0
+   },
+   {
+    "feature": "quali_pos_imp",
+    "label": "qualifying position",
+    "value": "P4",
+    "points": 4.7
+   }
+  ],
+  "top_down": [
+   {
+    "feature": "circuitId",
+    "label": "circuit",
+    "value": "Circuit de Spa-Francorchamps",
+    "points": -5.5
+   },
+   {
+    "feature": "has_quali",
+    "label": "whether a qualifying result exists",
+    "value": "yes",
+    "points": -4.0
+   },
+   {
+    "feature": "drv_form3",
+    "label": "driver's recent form (last 3 races)",
+    "value": "0.40 of the winner's points",
+    "points": -3.8
+   }
+  ],
+  "facts_with_data": [
+   "The driver's record at this circuit before this race",
+   "The driver's season so far, before this race",
+   "The driver's career before this race",
+   "The team's reliability over the last three seasons, before this race"
+  ],
+  "facts_without_data": [],
+  "lime_top": [
+   [
+    "grid_pos <= 6.00",
+    0.09920037361527372
+   ],
+   [
+    "quali_pos_imp <= 6.00",
+    0.08982655824217975
+   ],
+   [
+    "grid_zero=0",
+    0.08560418359605641
+   ]
+  ],
+  "context": {
+   "driver": "Lewis Hamilton",
+   "race": "2023 Belgian Grand Prix",
+   "race_date": "2023-07-30",
+   "probability_percent": 35.0,
+   "threshold_percent": 35.1,
+   "predicted": "not podium",
+   "average_percent": 12.5,
+   "actual_position": 4,
+   "actual_podium": false,
+   "feature_values": [
+    {
+     "feature": "q1_gap_pct",
+     "label": "gap to the fastest Q1 lap",
+     "value": "0.22 % slower than the fastest"
+    },
+    {
+     "feature": "q2_gap_pct",
+     "label": "gap to the fastest Q2 lap",
+     "value": "0.73 % slower than the fastest"
+    },
+    {
+     "feature": "q3_gap_pct",
+     "label": "gap to the fastest Q3 lap",
+     "value": "0.87 % slower than the fastest"
+    },
+    {
+     "feature": "q_gap_pct",
+     "label": "overall qualifying gap to pole",
+     "value": "0.87 % slower than the fastest"
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P4"
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes"
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P3"
+    },
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "no"
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "0.40 of the winner's points"
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.50 of the winner's points"
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "0.71 of the winner's points"
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "value": "0.80 of the winner's points"
+    },
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Circuit de Spa-Francorchamps"
+    },
+    {
+     "feature": "age",
+     "label": "driver's age",
+     "value": "38.6 years"
+    }
+   ],
+   "pushed_up": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P3",
+     "points": 14.0
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.50 of the winner's points",
+     "points": 11.0
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P4",
+     "points": 4.7
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Circuit de Spa-Francorchamps",
+     "points": -5.5
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes",
+     "points": -4.0
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "0.40 of the winner's points",
+     "points": -3.8
+    }
+   ],
+   "global_importance": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "mean_abs_shap": 0.05137826148685742,
+     "rank": 1
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "mean_abs_shap": 0.0407274179437394,
+     "rank": 2
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "mean_abs_shap": 0.04045395134783525,
+     "rank": 3
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "mean_abs_shap": 0.01972071767134205,
+     "rank": 4
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "mean_abs_shap": 0.015224786519037187,
+     "rank": 5
+    }
+   ],
+   "facts": [
+    {
+     "title": "The driver's record at this circuit before this race",
+     "rows": [
+      {
+       "driver": "Lewis Hamilton",
+       "circuit": "Circuit de Spa-Francorchamps",
+       "wins": 4,
+       "podiums": 10,
+       "avg_finish": 7.94,
+       "races_started": 16
+      }
+     ],
+     "scope": "Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's season so far, before this race",
+     "rows": [
+      {
+       "driver": "Lewis Hamilton",
+       "season": 2023,
+       "points": 131.0,
+       "wins": 0,
+       "podiums": 4,
+       "races_started": 11
+      }
+     ],
+     "scope": "Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's career before this race",
+     "rows": [
+      {
+       "driver": "Lewis Hamilton",
+       "first_season": 2007,
+       "last_season": 2023,
+       "points": 4527.5,
+       "wins": 103,
+       "podiums": 195,
+       "races_started": 321
+      }
+     ],
+     "scope": "Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The team's reliability over the last three seasons, before this race",
+     "rows": [
+      {
+       "constructor": "Mercedes",
+       "entries": 110,
+       "classified": 100,
+       "reliability": 0.9091
+      }
+     ],
+     "scope": "Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only."
+    }
+   ],
+   "facts_without_data": [],
+   "facts_note": null
+  },
+  "prompt": "PERSONA\nYou are a Formula 1 race analyst who explains a statistical model's podium estimate to a fan who does not know machine learning. You are careful, plain-spoken and never overstate what the model knows.\n\nCONTEXT\n{\n \"driver\": \"Lewis Hamilton\",\n \"race\": \"2023 Belgian Grand Prix\",\n \"race_date\": \"2023-07-30\",\n \"probability_percent\": 35.0,\n \"threshold_percent\": 35.1,\n \"predicted\": \"not podium\",\n \"average_percent\": 12.5,\n \"actual_position\": 4,\n \"actual_podium\": false,\n \"feature_values\": [\n  {\n   \"feature\": \"q1_gap_pct\",\n   \"label\": \"gap to the fastest Q1 lap\",\n   \"value\": \"0.22 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q2_gap_pct\",\n   \"label\": \"gap to the fastest Q2 lap\",\n   \"value\": \"0.73 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q3_gap_pct\",\n   \"label\": \"gap to the fastest Q3 lap\",\n   \"value\": \"0.87 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q_gap_pct\",\n   \"label\": \"overall qualifying gap to pole\",\n   \"value\": \"0.87 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P4\"\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P3\"\n  },\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"no\"\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"0.40 of the winner's points\"\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.50 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"0.71 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"value\": \"0.80 of the winner's points\"\n  },\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Circuit de Spa-Francorchamps\"\n  },\n  {\n   \"feature\": \"age\",\n   \"label\": \"driver's age\",\n   \"value\": \"38.6 years\"\n  }\n ],\n \"pushed_up\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P3\",\n   \"points\": 14.0\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.50 of the winner's points\",\n   \"points\": 11.0\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P4\",\n   \"points\": 4.7\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Circuit de Spa-Francorchamps\",\n   \"points\": -5.5\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\",\n   \"points\": -4.0\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"0.40 of the winner's points\",\n   \"points\": -3.8\n  }\n ],\n \"global_importance\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"mean_abs_shap\": 0.05137826148685742,\n   \"rank\": 1\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"mean_abs_shap\": 0.0407274179437394,\n   \"rank\": 2\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.04045395134783525,\n   \"rank\": 3\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"mean_abs_shap\": 0.01972071767134205,\n   \"rank\": 4\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.015224786519037187,\n   \"rank\": 5\n  }\n ],\n \"facts\": [\n  {\n   \"title\": \"The driver's record at this circuit before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Lewis Hamilton\",\n     \"circuit\": \"Circuit de Spa-Francorchamps\",\n     \"wins\": 4,\n     \"podiums\": 10,\n     \"avg_finish\": 7.94,\n     \"races_started\": 16\n    }\n   ],\n   \"scope\": \"Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's season so far, before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Lewis Hamilton\",\n     \"season\": 2023,\n     \"points\": 131.0,\n     \"wins\": 0,\n     \"podiums\": 4,\n     \"races_started\": 11\n    }\n   ],\n   \"scope\": \"Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's career before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Lewis Hamilton\",\n     \"first_season\": 2007,\n     \"last_season\": 2023,\n     \"points\": 4527.5,\n     \"wins\": 103,\n     \"podiums\": 195,\n     \"races_started\": 321\n    }\n   ],\n   \"scope\": \"Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The team's reliability over the last three seasons, before this race\",\n   \"rows\": [\n    {\n     \"constructor\": \"Mercedes\",\n     \"entries\": 110,\n     \"classified\": 100,\n     \"reliability\": 0.9091\n    }\n   ],\n   \"scope\": \"Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.\"\n  }\n ],\n \"facts_without_data\": [],\n \"facts_note\": null\n}\n\nTASK\nExplain the estimate in a short paragraph or two, using ONLY the context above.\n- State the podium probability and whether it is above or below the model's decision threshold.\n- Say which features pushed the probability UP and which pushed it DOWN, and by roughly how many percentage points (use the numbers given, rounded sensibly).\n- Describe features in everyday Formula 1 words (starting position, qualifying pace, recent form), not as variable names.\n- A feature's contribution only shows what the model relies on for this estimate. NEVER say a feature caused, made or led to a podium or a miss.\n- Mention a knowledge-graph fact only if it is listed, quote its numbers exactly, and say what period it covers. If no facts are listed, do not invent any.\n- If the actual result is given, mention it once, plainly. Do not invent any feature, value, name or number that is not in the context.\n- Say that this is a statistical estimate, not a prediction of what will happen.",
+  "fallback_explanation": "The model puts Lewis Hamilton's podium chance at the 2023 Belgian Grand Prix at 35.0 %, which is below its 35.1 % cut-off, so it calls this 'not podium'. For comparison, the average estimate on its reference sample is 12.5 %. The estimate went up mainly on: starting grid position (P3), about 14.0 percentage points higher; driver's recent form (last 5 races) (0.50 of the winner's points), about 11.0 percentage points higher; qualifying position (P4), about 4.7 percentage points higher. The estimate went down on: circuit (Circuit de Spa-Francorchamps), about 5.5 percentage points lower; whether a qualifying result exists (yes), about 4.0 percentage points lower; driver's recent form (last 3 races) (0.40 of the winner's points), about 3.8 percentage points lower. These contributions show what the model relies on for this estimate; they do not show what decides a podium. It is a statistical estimate, not a forecast. The driver's record at this circuit before this race: driver Lewis Hamilton, circuit Circuit de Spa-Francorchamps, wins 4, podiums 10, avg finish 7.94, races started 16. (Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's season so far, before this race: driver Lewis Hamilton, season 2023, points 131.0, wins 0, podiums 4, races started 11. (Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's career before this race: driver Lewis Hamilton, first season 2007, last season 2023, points 4527.5, wins 103, podiums 195, races started 321. (Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race.) The team's reliability over the last three seasons, before this race: constructor Mercedes, entries 110, classified 100, reliability 0.9091. (Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.) In the actual race the driver finished P4 (no podium)."
+ },
+ {
+  "case": "starts from the pit lane (no normal grid slot)",
+  "driver": "Sergio Pérez",
+  "race": "2023 Australian Grand Prix",
+  "driver_id": 815,
+  "race_id": 1100,
+  "features": {
+   "q1_gap_pct": null,
+   "q2_gap_pct": null,
+   "q3_gap_pct": null,
+   "q_gap_pct": null,
+   "quali_pos_imp": 20,
+   "has_quali": 1,
+   "grid_pos": 19,
+   "grid_zero": 1,
+   "drv_form3": 0.7733333333333334,
+   "drv_form5": 0.6301538461538462,
+   "cons_form3": 1.6933333333333334,
+   "cons_form5": 1.4436923076923076,
+   "circuitId": 1,
+   "age": 33.18001368925393
+  },
+  "probability": 0.0046640731742860165,
+  "predicted": "not podium",
+  "actual_position": 5,
+  "actual_podium": false,
+  "top_up": [
+   {
+    "feature": "drv_form5",
+    "label": "driver's recent form (last 5 races)",
+    "value": "0.63 of the winner's points",
+    "points": 2.6
+   },
+   {
+    "feature": "cons_form3",
+    "label": "team's recent form (last 3 races)",
+    "value": "1.69 of the winner's points",
+    "points": 1.7
+   },
+   {
+    "feature": "circuitId",
+    "label": "circuit",
+    "value": "Albert Park Grand Prix Circuit",
+    "points": 0.7
+   }
+  ],
+  "top_down": [
+   {
+    "feature": "grid_zero",
+    "label": "pit-lane start",
+    "value": "yes",
+    "points": -11.2
+   },
+   {
+    "feature": "grid_pos",
+    "label": "starting grid position",
+    "value": "P19",
+    "points": -3.6
+   },
+   {
+    "feature": "quali_pos_imp",
+    "label": "qualifying position",
+    "value": "P20",
+    "points": -1.8
+   }
+  ],
+  "facts_with_data": [
+   "The driver's record at this circuit before this race",
+   "The driver's season so far, before this race",
+   "The driver's career before this race",
+   "The team's reliability over the last three seasons, before this race"
+  ],
+  "facts_without_data": [],
+  "lime_top": [
+   [
+    "grid_zero=1",
+    -0.08375486330688554
+   ],
+   [
+    "drv_form5 > 0.20",
+    0.07776749549165587
+   ],
+   [
+    "grid_pos > 17.00",
+    -0.07416890975863018
+   ]
+  ],
+  "context": {
+   "driver": "Sergio Pérez",
+   "race": "2023 Australian Grand Prix",
+   "race_date": "2023-04-02",
+   "probability_percent": 0.5,
+   "threshold_percent": 35.1,
+   "predicted": "not podium",
+   "average_percent": 12.5,
+   "actual_position": 5,
+   "actual_podium": false,
+   "feature_values": [
+    {
+     "feature": "q1_gap_pct",
+     "label": "gap to the fastest Q1 lap",
+     "value": "not available"
+    },
+    {
+     "feature": "q2_gap_pct",
+     "label": "gap to the fastest Q2 lap",
+     "value": "not available"
+    },
+    {
+     "feature": "q3_gap_pct",
+     "label": "gap to the fastest Q3 lap",
+     "value": "not available"
+    },
+    {
+     "feature": "q_gap_pct",
+     "label": "overall qualifying gap to pole",
+     "value": "not available"
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P20"
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes"
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P19"
+    },
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "yes"
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "0.77 of the winner's points"
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.63 of the winner's points"
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "1.69 of the winner's points"
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "value": "1.44 of the winner's points"
+    },
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Albert Park Grand Prix Circuit"
+    },
+    {
+     "feature": "age",
+     "label": "driver's age",
+     "value": "33.2 years"
+    }
+   ],
+   "pushed_up": [
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.63 of the winner's points",
+     "points": 2.6
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "1.69 of the winner's points",
+     "points": 1.7
+    },
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Albert Park Grand Prix Circuit",
+     "points": 0.7
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "yes",
+     "points": -11.2
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P19",
+     "points": -3.6
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P20",
+     "points": -1.8
+    }
+   ],
+   "global_importance": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "mean_abs_shap": 0.05137826148685742,
+     "rank": 1
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "mean_abs_shap": 0.0407274179437394,
+     "rank": 2
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "mean_abs_shap": 0.04045395134783525,
+     "rank": 3
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "mean_abs_shap": 0.01972071767134205,
+     "rank": 4
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "mean_abs_shap": 0.015224786519037187,
+     "rank": 5
+    }
+   ],
+   "facts": [
+    {
+     "title": "The driver's record at this circuit before this race",
+     "rows": [
+      {
+       "driver": "Sergio Pérez",
+       "circuit": "Albert Park Grand Prix Circuit",
+       "wins": 0,
+       "podiums": 1,
+       "avg_finish": 10.7,
+       "races_started": 10
+      }
+     ],
+     "scope": "Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's season so far, before this race",
+     "rows": [
+      {
+       "driver": "Sergio Pérez",
+       "season": 2023,
+       "points": 43.0,
+       "wins": 1,
+       "podiums": 2,
+       "races_started": 2
+      }
+     ],
+     "scope": "Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's career before this race",
+     "rows": [
+      {
+       "driver": "Sergio Pérez",
+       "first_season": 2011,
+       "last_season": 2023,
+       "points": 1230.0,
+       "wins": 5,
+       "podiums": 28,
+       "races_started": 238
+      }
+     ],
+     "scope": "Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The team's reliability over the last three seasons, before this race",
+     "rows": [
+      {
+       "constructor": "Red Bull",
+       "entries": 92,
+       "classified": 81,
+       "reliability": 0.8804
+      }
+     ],
+     "scope": "Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only."
+    }
+   ],
+   "facts_without_data": [],
+   "facts_note": null
+  },
+  "prompt": "PERSONA\nYou are a Formula 1 race analyst who explains a statistical model's podium estimate to a fan who does not know machine learning. You are careful, plain-spoken and never overstate what the model knows.\n\nCONTEXT\n{\n \"driver\": \"Sergio Pérez\",\n \"race\": \"2023 Australian Grand Prix\",\n \"race_date\": \"2023-04-02\",\n \"probability_percent\": 0.5,\n \"threshold_percent\": 35.1,\n \"predicted\": \"not podium\",\n \"average_percent\": 12.5,\n \"actual_position\": 5,\n \"actual_podium\": false,\n \"feature_values\": [\n  {\n   \"feature\": \"q1_gap_pct\",\n   \"label\": \"gap to the fastest Q1 lap\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"q2_gap_pct\",\n   \"label\": \"gap to the fastest Q2 lap\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"q3_gap_pct\",\n   \"label\": \"gap to the fastest Q3 lap\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"q_gap_pct\",\n   \"label\": \"overall qualifying gap to pole\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P20\"\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P19\"\n  },\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"0.77 of the winner's points\"\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.63 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"1.69 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"value\": \"1.44 of the winner's points\"\n  },\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Albert Park Grand Prix Circuit\"\n  },\n  {\n   \"feature\": \"age\",\n   \"label\": \"driver's age\",\n   \"value\": \"33.2 years\"\n  }\n ],\n \"pushed_up\": [\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.63 of the winner's points\",\n   \"points\": 2.6\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"1.69 of the winner's points\",\n   \"points\": 1.7\n  },\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Albert Park Grand Prix Circuit\",\n   \"points\": 0.7\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"yes\",\n   \"points\": -11.2\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P19\",\n   \"points\": -3.6\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P20\",\n   \"points\": -1.8\n  }\n ],\n \"global_importance\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"mean_abs_shap\": 0.05137826148685742,\n   \"rank\": 1\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"mean_abs_shap\": 0.0407274179437394,\n   \"rank\": 2\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.04045395134783525,\n   \"rank\": 3\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"mean_abs_shap\": 0.01972071767134205,\n   \"rank\": 4\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.015224786519037187,\n   \"rank\": 5\n  }\n ],\n \"facts\": [\n  {\n   \"title\": \"The driver's record at this circuit before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Sergio Pérez\",\n     \"circuit\": \"Albert Park Grand Prix Circuit\",\n     \"wins\": 0,\n     \"podiums\": 1,\n     \"avg_finish\": 10.7,\n     \"races_started\": 10\n    }\n   ],\n   \"scope\": \"Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's season so far, before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Sergio Pérez\",\n     \"season\": 2023,\n     \"points\": 43.0,\n     \"wins\": 1,\n     \"podiums\": 2,\n     \"races_started\": 2\n    }\n   ],\n   \"scope\": \"Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's career before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"Sergio Pérez\",\n     \"first_season\": 2011,\n     \"last_season\": 2023,\n     \"points\": 1230.0,\n     \"wins\": 5,\n     \"podiums\": 28,\n     \"races_started\": 238\n    }\n   ],\n   \"scope\": \"Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The team's reliability over the last three seasons, before this race\",\n   \"rows\": [\n    {\n     \"constructor\": \"Red Bull\",\n     \"entries\": 92,\n     \"classified\": 81,\n     \"reliability\": 0.8804\n    }\n   ],\n   \"scope\": \"Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.\"\n  }\n ],\n \"facts_without_data\": [],\n \"facts_note\": null\n}\n\nTASK\nExplain the estimate in a short paragraph or two, using ONLY the context above.\n- State the podium probability and whether it is above or below the model's decision threshold.\n- Say which features pushed the probability UP and which pushed it DOWN, and by roughly how many percentage points (use the numbers given, rounded sensibly).\n- Describe features in everyday Formula 1 words (starting position, qualifying pace, recent form), not as variable names.\n- A feature's contribution only shows what the model relies on for this estimate. NEVER say a feature caused, made or led to a podium or a miss.\n- Mention a knowledge-graph fact only if it is listed, quote its numbers exactly, and say what period it covers. If no facts are listed, do not invent any.\n- If the actual result is given, mention it once, plainly. Do not invent any feature, value, name or number that is not in the context.\n- Say that this is a statistical estimate, not a prediction of what will happen.",
+  "fallback_explanation": "The model puts Sergio Pérez's podium chance at the 2023 Australian Grand Prix at 0.5 %, which is below its 35.1 % cut-off, so it calls this 'not podium'. For comparison, the average estimate on its reference sample is 12.5 %. The estimate went up mainly on: driver's recent form (last 5 races) (0.63 of the winner's points), about 2.6 percentage points higher; team's recent form (last 3 races) (1.69 of the winner's points), about 1.7 percentage points higher; circuit (Albert Park Grand Prix Circuit), about 0.7 percentage points higher. The estimate went down on: pit-lane start (yes), about 11.2 percentage points lower; starting grid position (P19), about 3.6 percentage points lower; qualifying position (P20), about 1.8 percentage points lower. These contributions show what the model relies on for this estimate; they do not show what decides a podium. It is a statistical estimate, not a forecast. The driver's record at this circuit before this race: driver Sergio Pérez, circuit Albert Park Grand Prix Circuit, wins 0, podiums 1, avg finish 10.7, races started 10. (Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's season so far, before this race: driver Sergio Pérez, season 2023, points 43.0, wins 1, podiums 2, races started 2. (Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's career before this race: driver Sergio Pérez, first season 2011, last season 2023, points 1230.0, wins 5, podiums 28, races started 238. (Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race.) The team's reliability over the last three seasons, before this race: constructor Red Bull, entries 92, classified 81, reliability 0.8804. (Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.) In the actual race the driver finished P5 (no podium)."
+ },
+ {
+  "case": "no earlier race in the data (form features not available)",
+  "driver": "Oliver Bearman",
+  "race": "2024 Saudi Arabian Grand Prix",
+  "driver_id": 860,
+  "race_id": 1122,
+  "features": {
+   "q1_gap_pct": 0.9220718830454647,
+   "q2_gap_pct": 0.6917860347824051,
+   "q3_gap_pct": null,
+   "q_gap_pct": 1.3375708798243866,
+   "quali_pos_imp": 11,
+   "has_quali": 1,
+   "grid_pos": 11,
+   "grid_zero": 0,
+   "drv_form3": null,
+   "drv_form5": null,
+   "cons_form3": 0.9235897435897434,
+   "cons_form5": 0.834153846153846,
+   "circuitId": 77,
+   "age": 18.836413415468858
+  },
+  "probability": 0.10105224271471062,
+  "predicted": "not podium",
+  "actual_position": 7,
+  "actual_podium": false,
+  "top_up": [
+   {
+    "feature": "circuitId",
+    "label": "circuit",
+    "value": "Jeddah Corniche Circuit",
+    "points": 2.3
+   },
+   {
+    "feature": "cons_form3",
+    "label": "team's recent form (last 3 races)",
+    "value": "0.92 of the winner's points",
+    "points": 1.9
+   },
+   {
+    "feature": "cons_form5",
+    "label": "team's recent form (last 5 races)",
+    "value": "0.83 of the winner's points",
+    "points": 1.9
+   }
+  ],
+  "top_down": [
+   {
+    "feature": "grid_pos",
+    "label": "starting grid position",
+    "value": "P11",
+    "points": -3.0
+   },
+   {
+    "feature": "drv_form5",
+    "label": "driver's recent form (last 5 races)",
+    "value": "not available",
+    "points": -2.2
+   },
+   {
+    "feature": "quali_pos_imp",
+    "label": "qualifying position",
+    "value": "P11",
+    "points": -2.1
+   }
+  ],
+  "facts_with_data": [
+   "The team's reliability over the last three seasons, before this race"
+  ],
+  "facts_without_data": [
+   "The driver's record at this circuit before this race",
+   "The driver's season so far, before this race",
+   "The driver's career before this race"
+  ],
+  "lime_top": [
+   [
+    "grid_zero=0",
+    0.0771897991743378
+   ],
+   [
+    "cons_form5 > 0.49",
+    0.03362813851348157
+   ],
+   [
+    "0.00 < drv_form5 <= 0.06",
+    -0.028474974192343586
+   ]
+  ],
+  "context": {
+   "driver": "Oliver Bearman",
+   "race": "2024 Saudi Arabian Grand Prix",
+   "race_date": "2024-03-09",
+   "probability_percent": 10.1,
+   "threshold_percent": 35.1,
+   "predicted": "not podium",
+   "average_percent": 12.5,
+   "actual_position": 7,
+   "actual_podium": false,
+   "feature_values": [
+    {
+     "feature": "q1_gap_pct",
+     "label": "gap to the fastest Q1 lap",
+     "value": "0.92 % slower than the fastest"
+    },
+    {
+     "feature": "q2_gap_pct",
+     "label": "gap to the fastest Q2 lap",
+     "value": "0.69 % slower than the fastest"
+    },
+    {
+     "feature": "q3_gap_pct",
+     "label": "gap to the fastest Q3 lap",
+     "value": "not available"
+    },
+    {
+     "feature": "q_gap_pct",
+     "label": "overall qualifying gap to pole",
+     "value": "1.34 % slower than the fastest"
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P11"
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes"
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P11"
+    },
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "no"
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "not available"
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "not available"
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "0.92 of the winner's points"
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "value": "0.83 of the winner's points"
+    },
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Jeddah Corniche Circuit"
+    },
+    {
+     "feature": "age",
+     "label": "driver's age",
+     "value": "18.8 years"
+    }
+   ],
+   "pushed_up": [
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Jeddah Corniche Circuit",
+     "points": 2.3
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "0.92 of the winner's points",
+     "points": 1.9
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "value": "0.83 of the winner's points",
+     "points": 1.9
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P11",
+     "points": -3.0
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "not available",
+     "points": -2.2
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P11",
+     "points": -2.1
+    }
+   ],
+   "global_importance": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "mean_abs_shap": 0.05137826148685742,
+     "rank": 1
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "mean_abs_shap": 0.0407274179437394,
+     "rank": 2
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "mean_abs_shap": 0.04045395134783525,
+     "rank": 3
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "mean_abs_shap": 0.01972071767134205,
+     "rank": 4
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "mean_abs_shap": 0.015224786519037187,
+     "rank": 5
+    }
+   ],
+   "facts": [
+    {
+     "title": "The team's reliability over the last three seasons, before this race",
+     "rows": [
+      {
+       "constructor": "Ferrari",
+       "entries": 90,
+       "classified": 73,
+       "reliability": 0.8111
+      }
+     ],
+     "scope": "Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only."
+    }
+   ],
+   "facts_without_data": [
+    "The driver's record at this circuit before this race",
+    "The driver's season so far, before this race",
+    "The driver's career before this race"
+   ],
+   "facts_note": null
+  },
+  "prompt": "PERSONA\nYou are a Formula 1 race analyst who explains a statistical model's podium estimate to a fan who does not know machine learning. You are careful, plain-spoken and never overstate what the model knows.\n\nCONTEXT\n{\n \"driver\": \"Oliver Bearman\",\n \"race\": \"2024 Saudi Arabian Grand Prix\",\n \"race_date\": \"2024-03-09\",\n \"probability_percent\": 10.1,\n \"threshold_percent\": 35.1,\n \"predicted\": \"not podium\",\n \"average_percent\": 12.5,\n \"actual_position\": 7,\n \"actual_podium\": false,\n \"feature_values\": [\n  {\n   \"feature\": \"q1_gap_pct\",\n   \"label\": \"gap to the fastest Q1 lap\",\n   \"value\": \"0.92 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q2_gap_pct\",\n   \"label\": \"gap to the fastest Q2 lap\",\n   \"value\": \"0.69 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q3_gap_pct\",\n   \"label\": \"gap to the fastest Q3 lap\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"q_gap_pct\",\n   \"label\": \"overall qualifying gap to pole\",\n   \"value\": \"1.34 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P11\"\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P11\"\n  },\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"no\"\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"not available\"\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"0.92 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"value\": \"0.83 of the winner's points\"\n  },\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Jeddah Corniche Circuit\"\n  },\n  {\n   \"feature\": \"age\",\n   \"label\": \"driver's age\",\n   \"value\": \"18.8 years\"\n  }\n ],\n \"pushed_up\": [\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Jeddah Corniche Circuit\",\n   \"points\": 2.3\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"0.92 of the winner's points\",\n   \"points\": 1.9\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"value\": \"0.83 of the winner's points\",\n   \"points\": 1.9\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P11\",\n   \"points\": -3.0\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"not available\",\n   \"points\": -2.2\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P11\",\n   \"points\": -2.1\n  }\n ],\n \"global_importance\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"mean_abs_shap\": 0.05137826148685742,\n   \"rank\": 1\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"mean_abs_shap\": 0.0407274179437394,\n   \"rank\": 2\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.04045395134783525,\n   \"rank\": 3\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"mean_abs_shap\": 0.01972071767134205,\n   \"rank\": 4\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.015224786519037187,\n   \"rank\": 5\n  }\n ],\n \"facts\": [\n  {\n   \"title\": \"The team's reliability over the last three seasons, before this race\",\n   \"rows\": [\n    {\n     \"constructor\": \"Ferrari\",\n     \"entries\": 90,\n     \"classified\": 73,\n     \"reliability\": 0.8111\n    }\n   ],\n   \"scope\": \"Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.\"\n  }\n ],\n \"facts_without_data\": [\n  \"The driver's record at this circuit before this race\",\n  \"The driver's season so far, before this race\",\n  \"The driver's career before this race\"\n ],\n \"facts_note\": null\n}\n\nTASK\nExplain the estimate in a short paragraph or two, using ONLY the context above.\n- State the podium probability and whether it is above or below the model's decision threshold.\n- Say which features pushed the probability UP and which pushed it DOWN, and by roughly how many percentage points (use the numbers given, rounded sensibly).\n- Describe features in everyday Formula 1 words (starting position, qualifying pace, recent form), not as variable names.\n- A feature's contribution only shows what the model relies on for this estimate. NEVER say a feature caused, made or led to a podium or a miss.\n- Mention a knowledge-graph fact only if it is listed, quote its numbers exactly, and say what period it covers. If no facts are listed, do not invent any.\n- If the actual result is given, mention it once, plainly. Do not invent any feature, value, name or number that is not in the context.\n- Say that this is a statistical estimate, not a prediction of what will happen.",
+  "fallback_explanation": "The model puts Oliver Bearman's podium chance at the 2024 Saudi Arabian Grand Prix at 10.1 %, which is below its 35.1 % cut-off, so it calls this 'not podium'. For comparison, the average estimate on its reference sample is 12.5 %. The estimate went up mainly on: circuit (Jeddah Corniche Circuit), about 2.3 percentage points higher; team's recent form (last 3 races) (0.92 of the winner's points), about 1.9 percentage points higher; team's recent form (last 5 races) (0.83 of the winner's points), about 1.9 percentage points higher. The estimate went down on: starting grid position (P11), about 3.0 percentage points lower; driver's recent form (last 5 races) (not available), about 2.2 percentage points lower; qualifying position (P11), about 2.1 percentage points lower. These contributions show what the model relies on for this estimate; they do not show what decides a podium. It is a statistical estimate, not a forecast. The team's reliability over the last three seasons, before this race: constructor Ferrari, entries 90, classified 73, reliability 0.8111. (Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.) In the actual race the driver finished P7 (no podium)."
+ },
+ {
+  "case": "pole position, strong team",
+  "driver": "George Russell",
+  "race": "2022 São Paulo Grand Prix",
+  "driver_id": 847,
+  "race_id": 1095,
+  "features": {
+   "q1_gap_pct": 1.8069652285722078,
+   "q2_gap_pct": 0.6165262905433017,
+   "q3_gap_pct": 0.5371543376956649,
+   "q_gap_pct": 0.6165262905433017,
+   "quali_pos_imp": 3,
+   "has_quali": 1,
+   "grid_pos": 1,
+   "grid_zero": 0,
+   "drv_form3": 0.37333333333333335,
+   "drv_form5": 0.344,
+   "cons_form3": 0.9866666666666667,
+   "cons_form5": 0.808,
+   "circuitId": 18,
+   "age": 24.7419575633128
+  },
+  "probability": 0.5623422345685087,
+  "predicted": "podium",
+  "actual_position": 1,
+  "actual_podium": true,
+  "top_up": [
+   {
+    "feature": "grid_pos",
+    "label": "starting grid position",
+    "value": "P1",
+    "points": 18.0
+   },
+   {
+    "feature": "quali_pos_imp",
+    "label": "qualifying position",
+    "value": "P3",
+    "points": 8.1
+   },
+   {
+    "feature": "drv_form5",
+    "label": "driver's recent form (last 5 races)",
+    "value": "0.34 of the winner's points",
+    "points": 8.0
+   }
+  ],
+  "top_down": [
+   {
+    "feature": "has_quali",
+    "label": "whether a qualifying result exists",
+    "value": "yes",
+    "points": -3.9
+   },
+   {
+    "feature": "drv_form3",
+    "label": "driver's recent form (last 3 races)",
+    "value": "0.37 of the winner's points",
+    "points": -1.1
+   }
+  ],
+  "facts_with_data": [
+   "The driver's record at this circuit before this race",
+   "The driver's season so far, before this race",
+   "The driver's career before this race",
+   "The team's reliability over the last three seasons, before this race"
+  ],
+  "facts_without_data": [],
+  "lime_top": [
+   [
+    "grid_pos <= 6.00",
+    0.09880953296557257
+   ],
+   [
+    "quali_pos_imp <= 6.00",
+    0.090109783704209
+   ],
+   [
+    "grid_zero=0",
+    0.08691662750980318
+   ]
+  ],
+  "context": {
+   "driver": "George Russell",
+   "race": "2022 São Paulo Grand Prix",
+   "race_date": "2022-11-13",
+   "probability_percent": 56.2,
+   "threshold_percent": 35.1,
+   "predicted": "podium",
+   "average_percent": 12.5,
+   "actual_position": 1,
+   "actual_podium": true,
+   "feature_values": [
+    {
+     "feature": "q1_gap_pct",
+     "label": "gap to the fastest Q1 lap",
+     "value": "1.81 % slower than the fastest"
+    },
+    {
+     "feature": "q2_gap_pct",
+     "label": "gap to the fastest Q2 lap",
+     "value": "0.62 % slower than the fastest"
+    },
+    {
+     "feature": "q3_gap_pct",
+     "label": "gap to the fastest Q3 lap",
+     "value": "0.54 % slower than the fastest"
+    },
+    {
+     "feature": "q_gap_pct",
+     "label": "overall qualifying gap to pole",
+     "value": "0.62 % slower than the fastest"
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P3"
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes"
+    },
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P1"
+    },
+    {
+     "feature": "grid_zero",
+     "label": "pit-lane start",
+     "value": "no"
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "0.37 of the winner's points"
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.34 of the winner's points"
+    },
+    {
+     "feature": "cons_form3",
+     "label": "team's recent form (last 3 races)",
+     "value": "0.99 of the winner's points"
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "value": "0.81 of the winner's points"
+    },
+    {
+     "feature": "circuitId",
+     "label": "circuit",
+     "value": "Autódromo José Carlos Pace"
+    },
+    {
+     "feature": "age",
+     "label": "driver's age",
+     "value": "24.7 years"
+    }
+   ],
+   "pushed_up": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "value": "P1",
+     "points": 18.0
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "value": "P3",
+     "points": 8.1
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "value": "0.34 of the winner's points",
+     "points": 8.0
+    }
+   ],
+   "pushed_down": [
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "value": "yes",
+     "points": -3.9
+    },
+    {
+     "feature": "drv_form3",
+     "label": "driver's recent form (last 3 races)",
+     "value": "0.37 of the winner's points",
+     "points": -1.1
+    }
+   ],
+   "global_importance": [
+    {
+     "feature": "grid_pos",
+     "label": "starting grid position",
+     "mean_abs_shap": 0.05137826148685742,
+     "rank": 1
+    },
+    {
+     "feature": "quali_pos_imp",
+     "label": "qualifying position",
+     "mean_abs_shap": 0.0407274179437394,
+     "rank": 2
+    },
+    {
+     "feature": "drv_form5",
+     "label": "driver's recent form (last 5 races)",
+     "mean_abs_shap": 0.04045395134783525,
+     "rank": 3
+    },
+    {
+     "feature": "has_quali",
+     "label": "whether a qualifying result exists",
+     "mean_abs_shap": 0.01972071767134205,
+     "rank": 4
+    },
+    {
+     "feature": "cons_form5",
+     "label": "team's recent form (last 5 races)",
+     "mean_abs_shap": 0.015224786519037187,
+     "rank": 5
+    }
+   ],
+   "facts": [
+    {
+     "title": "The driver's record at this circuit before this race",
+     "rows": [
+      {
+       "driver": "George Russell",
+       "circuit": "Autódromo José Carlos Pace",
+       "wins": 0,
+       "podiums": 0,
+       "avg_finish": 12.5,
+       "races_started": 2
+      }
+     ],
+     "scope": "Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's season so far, before this race",
+     "rows": [
+      {
+       "driver": "George Russell",
+       "season": 2022,
+       "points": 226.0,
+       "wins": 0,
+       "podiums": 7,
+       "races_started": 20
+      }
+     ],
+     "scope": "Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The driver's career before this race",
+     "rows": [
+      {
+       "driver": "George Russell",
+       "first_season": 2019,
+       "last_season": 2022,
+       "points": 245.0,
+       "wins": 0,
+       "podiums": 8,
+       "races_started": 80
+      }
+     ],
+     "scope": "Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. "
+    },
+    {
+     "title": "The team's reliability over the last three seasons, before this race",
+     "rows": [
+      {
+       "constructor": "Mercedes",
+       "entries": 118,
+       "classified": 110,
+       "reliability": 0.9322
+      }
+     ],
+     "scope": "Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only."
+    }
+   ],
+   "facts_without_data": [],
+   "facts_note": null
+  },
+  "prompt": "PERSONA\nYou are a Formula 1 race analyst who explains a statistical model's podium estimate to a fan who does not know machine learning. You are careful, plain-spoken and never overstate what the model knows.\n\nCONTEXT\n{\n \"driver\": \"George Russell\",\n \"race\": \"2022 São Paulo Grand Prix\",\n \"race_date\": \"2022-11-13\",\n \"probability_percent\": 56.2,\n \"threshold_percent\": 35.1,\n \"predicted\": \"podium\",\n \"average_percent\": 12.5,\n \"actual_position\": 1,\n \"actual_podium\": true,\n \"feature_values\": [\n  {\n   \"feature\": \"q1_gap_pct\",\n   \"label\": \"gap to the fastest Q1 lap\",\n   \"value\": \"1.81 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q2_gap_pct\",\n   \"label\": \"gap to the fastest Q2 lap\",\n   \"value\": \"0.62 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q3_gap_pct\",\n   \"label\": \"gap to the fastest Q3 lap\",\n   \"value\": \"0.54 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"q_gap_pct\",\n   \"label\": \"overall qualifying gap to pole\",\n   \"value\": \"0.62 % slower than the fastest\"\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P3\"\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\"\n  },\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P1\"\n  },\n  {\n   \"feature\": \"grid_zero\",\n   \"label\": \"pit-lane start\",\n   \"value\": \"no\"\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"0.37 of the winner's points\"\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.34 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form3\",\n   \"label\": \"team's recent form (last 3 races)\",\n   \"value\": \"0.99 of the winner's points\"\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"value\": \"0.81 of the winner's points\"\n  },\n  {\n   \"feature\": \"circuitId\",\n   \"label\": \"circuit\",\n   \"value\": \"Autódromo José Carlos Pace\"\n  },\n  {\n   \"feature\": \"age\",\n   \"label\": \"driver's age\",\n   \"value\": \"24.7 years\"\n  }\n ],\n \"pushed_up\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"value\": \"P1\",\n   \"points\": 18.0\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"value\": \"P3\",\n   \"points\": 8.1\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"value\": \"0.34 of the winner's points\",\n   \"points\": 8.0\n  }\n ],\n \"pushed_down\": [\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"value\": \"yes\",\n   \"points\": -3.9\n  },\n  {\n   \"feature\": \"drv_form3\",\n   \"label\": \"driver's recent form (last 3 races)\",\n   \"value\": \"0.37 of the winner's points\",\n   \"points\": -1.1\n  }\n ],\n \"global_importance\": [\n  {\n   \"feature\": \"grid_pos\",\n   \"label\": \"starting grid position\",\n   \"mean_abs_shap\": 0.05137826148685742,\n   \"rank\": 1\n  },\n  {\n   \"feature\": \"quali_pos_imp\",\n   \"label\": \"qualifying position\",\n   \"mean_abs_shap\": 0.0407274179437394,\n   \"rank\": 2\n  },\n  {\n   \"feature\": \"drv_form5\",\n   \"label\": \"driver's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.04045395134783525,\n   \"rank\": 3\n  },\n  {\n   \"feature\": \"has_quali\",\n   \"label\": \"whether a qualifying result exists\",\n   \"mean_abs_shap\": 0.01972071767134205,\n   \"rank\": 4\n  },\n  {\n   \"feature\": \"cons_form5\",\n   \"label\": \"team's recent form (last 5 races)\",\n   \"mean_abs_shap\": 0.015224786519037187,\n   \"rank\": 5\n  }\n ],\n \"facts\": [\n  {\n   \"title\": \"The driver's record at this circuit before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"George Russell\",\n     \"circuit\": \"Autódromo José Carlos Pace\",\n     \"wins\": 0,\n     \"podiums\": 0,\n     \"avg_finish\": 12.5,\n     \"races_started\": 2\n    }\n   ],\n   \"scope\": \"Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's season so far, before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"George Russell\",\n     \"season\": 2022,\n     \"points\": 226.0,\n     \"wins\": 0,\n     \"podiums\": 7,\n     \"races_started\": 20\n    }\n   ],\n   \"scope\": \"Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The driver's career before this race\",\n   \"rows\": [\n    {\n     \"driver\": \"George Russell\",\n     \"first_season\": 2019,\n     \"last_season\": 2022,\n     \"points\": 245.0,\n     \"wins\": 0,\n     \"podiums\": 8,\n     \"races_started\": 80\n    }\n   ],\n   \"scope\": \"Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. \"\n  },\n  {\n   \"title\": \"The team's reliability over the last three seasons, before this race\",\n   \"rows\": [\n    {\n     \"constructor\": \"Mercedes\",\n     \"entries\": 118,\n     \"classified\": 110,\n     \"reliability\": 0.9322\n    }\n   ],\n   \"scope\": \"Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.\"\n  }\n ],\n \"facts_without_data\": [],\n \"facts_note\": null\n}\n\nTASK\nExplain the estimate in a short paragraph or two, using ONLY the context above.\n- State the podium probability and whether it is above or below the model's decision threshold.\n- Say which features pushed the probability UP and which pushed it DOWN, and by roughly how many percentage points (use the numbers given, rounded sensibly).\n- Describe features in everyday Formula 1 words (starting position, qualifying pace, recent form), not as variable names.\n- A feature's contribution only shows what the model relies on for this estimate. NEVER say a feature caused, made or led to a podium or a miss.\n- Mention a knowledge-graph fact only if it is listed, quote its numbers exactly, and say what period it covers. If no facts are listed, do not invent any.\n- If the actual result is given, mention it once, plainly. Do not invent any feature, value, name or number that is not in the context.\n- Say that this is a statistical estimate, not a prediction of what will happen.",
+  "fallback_explanation": "The model puts George Russell's podium chance at the 2022 São Paulo Grand Prix at 56.2 %, which is above its 35.1 % cut-off, so it calls this 'podium'. For comparison, the average estimate on its reference sample is 12.5 %. The estimate went up mainly on: starting grid position (P1), about 18.0 percentage points higher; qualifying position (P3), about 8.1 percentage points higher; driver's recent form (last 5 races) (0.34 of the winner's points), about 8.0 percentage points higher. The estimate went down on: whether a qualifying result exists (yes), about 3.9 percentage points lower; driver's recent form (last 3 races) (0.37 of the winner's points), about 1.1 percentage points lower. These contributions show what the model relies on for this estimate; they do not show what decides a podium. It is a statistical estimate, not a forecast. The driver's record at this circuit before this race: driver George Russell, circuit Autódromo José Carlos Pace, wins 0, podiums 0, avg finish 12.5, races started 2. (Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's season so far, before this race: driver George Russell, season 2022, points 226.0, wins 0, podiums 7, races started 20. (Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race.) The driver's career before this race: driver George Russell, first season 2019, last season 2022, points 245.0, wins 0, podiums 8, races started 80. (Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race.) The team's reliability over the last three seasons, before this race: constructor Mercedes, entries 118, classified 110, reliability 0.9322. (Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.) In the actual race the driver finished P1 (a podium)."
+ }
+]

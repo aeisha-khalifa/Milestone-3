@@ -46,3 +46,19 @@ def drivers_by_surname(surname: str, run_query=None) -> list[dict]:
     """All drivers with this surname (case-insensitive). More than one => the app must ask which one."""
     wanted = surname.strip().lower()
     return [d for d in load_catalog(run_query)["drivers"] if d["surname"].lower() == wanted]
+
+_FIND_RACES = """
+MATCH (ra:Race)-[:AT_CIRCUIT]->(ci:Circuit)
+WHERE ra.year = $year AND ($gp_name IS NULL OR toLower(ra.name) = toLower($gp_name))
+  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id)
+RETURN ra.raceId AS race_id, ra.name AS name, ra.date AS race_date, ci.circuitId AS circuit_id
+ORDER BY ra.round ASC
+LIMIT 5"""
+
+
+def find_races(year: int, gp_name: str | None = None, circuit_id: int | None = None, run_query=None) -> list[dict]:
+    """Races of a season matching a Grand Prix name and/or a circuit. More than one row means the question is
+    ambiguous (e.g. two races at Silverstone in 2020): the app must ask which one. Dates come back as ISO text."""
+    run_query = run_query or db.run_query
+    rows = run_query(_FIND_RACES, {"year": year, "gp_name": gp_name, "circuit_id": circuit_id})
+    return [{**r, "race_date": str(r["race_date"])} for r in rows]

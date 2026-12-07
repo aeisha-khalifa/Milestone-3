@@ -69,6 +69,14 @@ EXTRA_CASES = [
     ("constructor_mechanical_rate", {"constructor_id": 6, "year": 2009}),        # single year -> range
     ("season_retirement_reasons", {"year": 2009}),
     ("race_retirements", {"year": 2022, "circuit_id": 6}),
+    # Section 4: facts must come from races STRICTLY BEFORE the scored race (a date, not just a year).
+    ("driver_season_summary", {"driver_id": 846, "year": 2024, "before_date": "2024-05-05"}),   # before Miami GP
+    ("driver_season_summary", {"driver_id": 846, "year": 2024, "before_date": "2024-05-06"}),   # one day later: Miami now counts
+    ("driver_season_summary", {"driver_id": 846, "year": 2024, "before_date": "2024-01-01"}),   # nothing yet -> empty
+    ("driver_career_summary", {"driver_id": 846, "before_date": "2024-05-05"}),
+    ("driver_results_at_circuit", {"driver_id": 1, "circuit_id": 9, "before_date": "2019-07-14"}),   # day of the 2019 British GP: excluded
+    ("driver_results_at_circuit", {"driver_id": 1, "circuit_id": 9, "before_date": "2019-07-15"}),   # day after: included
+    ("constructor_reliability", {"constructor_id": 1, "year_from": 2022, "before_date": "2024-05-05"}),
 ]
 
 

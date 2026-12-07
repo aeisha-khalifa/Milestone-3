@@ -27,6 +27,7 @@ class Tables:
         races, status = rd("races.csv"), rd("status.csv")
         drivers["driver"] = drivers["forename"] + " " + drivers["surname"]
         races = races.rename(columns={"name": "race"})
+        races["date"] = pd.to_datetime(races["date"])
         self.circuits = circ.rename(columns={"name": "circuit", "location": "location_", "country": "country_"})
         self.races = races
         base = races[["raceId", "year", "round", "race", "circuitId", "date"]]
@@ -48,6 +49,13 @@ def _years(df, p):
         df = df[df["year"] >= p["year_from"]]
     if p.get("year_to") is not None:
         df = df[df["year"] <= p["year_to"]]
+    return df
+
+
+def _before(df, p):
+    """Strictly before a race date (the Section 4 rule: no race on or after the scored race)."""
+    if p.get("before_date") is not None:
+        df = df[df["date"] < pd.Timestamp(p["before_date"])]
     return df
 
 
@@ -76,19 +84,19 @@ def _f(x): return float(x)
 
 # ---------------------------------------------------------------- driver_performance
 def driver_season_summary(T, p):
-    d = _started(T.res[(T.res.driverId == p["driver_id"]) & (T.res.year == p["year"])])
+    d = _before(_started(T.res[(T.res.driverId == p["driver_id"]) & (T.res.year == p["year"])]), p)
     if d.empty: return []
     return [dict(driver=d.driver.iloc[0], season=p["year"], points=_f(d.points.sum()), wins=_wins(d),
                  podiums=_pods(d), races_started=int(d.raceId.nunique()))]
 
 def driver_career_summary(T, p):
-    d = _started(_years(T.res[T.res.driverId == p["driver_id"]], p))
+    d = _before(_started(_years(T.res[T.res.driverId == p["driver_id"]], p)), p)
     if d.empty: return []
     return [dict(driver=d.driver.iloc[0], first_season=int(d.year.min()), last_season=int(d.year.max()),
                  points=_f(d.points.sum()), wins=_wins(d), podiums=_pods(d), races_started=int(d.raceId.nunique()))]
 
 def driver_results_at_circuit(T, p):
-    d = _started(_years(T.res[(T.res.driverId == p["driver_id"]) & (T.res.circuitId == p["circuit_id"])], p))
+    d = _before(_started(_years(T.res[(T.res.driverId == p["driver_id"]) & (T.res.circuitId == p["circuit_id"])], p)), p)
     if d.empty: return []
     return [dict(driver=d.driver.iloc[0], circuit=d.circuit.iloc[0], wins=_wins(d), podiums=_pods(d),
                  avg_finish=half_up(d.positionOrder.mean(), 2), races_started=int(d.raceId.nunique()))]
@@ -108,7 +116,7 @@ def constructor_season_summary(T, p):
                  podiums=_pods(d), races=int(d.raceId.nunique()))]
 
 def constructor_reliability(T, p):
-    d = _years(T.res[T.res.constructorId == p["constructor_id"]], p)
+    d = _before(_years(T.res[T.res.constructorId == p["constructor_id"]], p), p)
     if d.empty: return []
     cls = int(((d.status == "Finished") | d.status.str.startswith("+")).sum())
     return [dict(constructor=d.constructor.iloc[0], entries=len(d), classified=cls, reliability=half_up(cls / len(d), 4))]
