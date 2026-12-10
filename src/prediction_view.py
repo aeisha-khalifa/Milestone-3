@@ -10,7 +10,17 @@ import streamlit as st
 
 from src import predictor
 from src.logger import log_turn
+from src.theme import hero, label
+from src.theme import label as label_
 from src.safe_backend import safe_prefill, safe_run_prediction
+
+
+FEATURE_GROUPS = [
+    ("Race and driver", ["circuitId", "age"]),
+    ("Qualifying", ["has_quali", "quali_pos_imp", "q_gap_pct", "q1_gap_pct", "q2_gap_pct", "q3_gap_pct"]),
+    ("Starting grid", ["grid_pos", "grid_zero"]),
+    ("Recent form", ["drv_form3", "drv_form5", "cons_form3", "cons_form5"])
+]
 
 
 SOURCE_TAGS = {
@@ -220,7 +230,10 @@ def _feature_widget(feature, spec):
 
     source = st.session_state.prediction_sources.get(feature, "default")
 
-    label = f"{spec.label}  ·  {SOURCE_TAGS[source]}"
+    label = spec.label
+
+    if source in ("user", "rule"):
+        label = f"{spec.label}  ·  {SOURCE_TAGS[source]}"
     help_text = f"{spec.help} {spec.why}"
     key = _key(feature)
 
@@ -317,13 +330,23 @@ def _render_form():
 
     with st.form("prediction_form"):
 
-        features = list(predictor.FEATURE_SPEC.items())
-        columns = st.columns(2)
+        grouped = [f for _, group in FEATURE_GROUPS for f in group]
+        groups = FEATURE_GROUPS + [
+            ("Other", [f for f in predictor.FEATURE_SPEC if f not in grouped])
+        ]
 
-        for i, (feature, spec) in enumerate(features):
+        for title, group in groups:
 
-            with columns[i % 2]:
-                _feature_widget(feature, spec)
+            if not group:
+                continue
+
+            label(title)
+            columns = st.columns(2)
+
+            for i, feature in enumerate(group):
+
+                with columns[i % 2]:
+                    _feature_widget(feature, predictor.FEATURE_SPEC[feature])
 
         st.caption(
             "Lap-time gaps and form values may be left empty when "
@@ -384,11 +407,13 @@ def _render_result(result):
     probability = prediction["probability"]
 
     st.divider()
-    st.subheader("Prediction Results")
+    label("Prediction")
 
     context = result.get("context") or {}
 
-    col1, col2, col3, col4 = st.columns(4)
+    card = st.container(border=True)
+
+    col1, col2, col3, col4 = card.columns(4)
 
     with col4:
 
@@ -417,20 +442,27 @@ def _render_result(result):
     with col3:
         st.metric("Decision Threshold", f"{prediction['threshold']:.1%}")
 
-    st.progress(min(max(probability, 0.0), 1.0))
+    card.progress(
+        min(max(probability, 0.0), 1.0),
+        text=f"Podium probability {probability:.1%} (threshold {prediction['threshold']:.1%})"
+    )
 
     explanation = predictor.explanation_context(result)
 
     left, right = st.columns(2)
 
     with left:
-        st.subheader("Explanation")
-        st.caption("Plain reading of the model output (LLM explanation not connected yet).")
-        st.write(predictor.fallback_explanation(explanation))
+        label_("Explanation")
+
+        with st.container(border=True):
+            st.caption("Plain reading of the model output (LLM explanation not connected yet).")
+            st.write(predictor.fallback_explanation(explanation))
 
     with right:
-        st.subheader("SHAP: what moved this estimate")
-        st.pyplot(predictor.shap_figure(result["shap"], prediction))
+        label_("SHAP: what moved this estimate")
+
+        with st.container(border=True):
+            st.pyplot(predictor.shap_figure(result["shap"], prediction))
 
     if result.get("lime"):
 
@@ -457,11 +489,11 @@ def _render_result(result):
 
 def render_prediction_view():
 
-    st.header("🏆 Podium Prediction")
-
-    st.write(
-        "Estimate whether a driver finishes in the top three, "
-        "from the 14 pre-race features of the Milestone 1 model."
+    hero(
+        "Podium Prediction",
+        "Estimate whether a driver finishes in the top three from the 14 pre-race "
+        "features of the saved Milestone 1 model, with SHAP and LIME explanations.",
+        tag="PREDICTION EXPLAINER"
     )
 
     try:

@@ -15,6 +15,7 @@ from src.pipeline import (
 from src.response_renderer import render_response
 from src.prediction_view import render_prediction_view
 from src.logger import logger
+from src.theme import apply_styles, chips, hero, intent_label, label
 
 
 st.set_page_config(
@@ -25,7 +26,7 @@ st.set_page_config(
 
 initialize_session()
 
-st.title("🏎️ Formula 1 Intelligence Assistant")
+apply_styles()
 
 
 # ==============================
@@ -68,10 +69,16 @@ if st.session_state.redirect_to_prediction:
     st.session_state.redirect_to_prediction = False
 
 
+st.sidebar.markdown(
+    '<div class="f1-brand">🏎️ F1 Intelligence</div>',
+    unsafe_allow_html=True
+)
+
 page = st.sidebar.radio(
     "Navigation",
     ["Chat Assistant", "Podium Prediction"],
-    key="navigation"
+    key="navigation",
+    label_visibility="collapsed"
 )
 
 
@@ -81,18 +88,21 @@ page = st.sidebar.radio(
 
 if page == "Chat Assistant":
 
-    st.header("Chat Assistant")
+    hero(
+        "Formula 1 Intelligence Assistant",
+        "Ask about results, qualifying, pit stops and retirements from 1950 to 2024. "
+        "Answers come only from the knowledge graph."
+    )
 
-    col1, col2 = st.columns(2)
+    with st.sidebar:
 
-    with col1:
+        st.divider()
+        label("Compare models")
 
         model_1 = st.selectbox(
             "Model 1",
             ["Llama", "Qwen", "Gemma"]
         )
-
-    with col2:
 
         model_2 = st.selectbox(
             "Model 2",
@@ -100,6 +110,22 @@ if page == "Chat Assistant":
         )
 
     models = [model_1, model_2]
+
+    if not st.session_state.messages:
+
+        label("Try asking")
+
+        examples = st.columns(3)
+
+        for column, example in zip(examples, [
+            "How many races did Hamilton win in 2020?",
+            "Who won at Silverstone in 2020?",
+            "Predict Norris at the 2024 Miami Grand Prix"
+        ]):
+            with column:
+                if st.button(example, icon=":material/chat_bubble:", use_container_width=True):
+                    st.session_state.queued_question = example
+                    st.rerun()
 
 
     # Display conversation history
@@ -194,7 +220,7 @@ if page == "Chat Assistant":
 
     question = st.chat_input(
         "Ask a Formula 1 question"
-    )
+    ) or st.session_state.pop("queued_question", None)
 
     if question:
 
@@ -252,31 +278,9 @@ with st.sidebar:
 
     st.divider()
 
-    st.subheader("Session State")
+    label("Session cache")
 
     cache = st.session_state.cache
-
-    st.write("**Last Intent:**")
-
-    st.write(cache["intent"] or "No active intent")
-
-
-    # Readable entity names
-
-    st.write("**Recognized Entities:**")
-
-    if cache["names"]:
-
-        st.json(cache["names"])
-
-    else:
-
-        st.caption("No recognized entities")
-
-
-    # Entity IDs and years
-
-    st.write("**Entity Cache:**")
 
     active_entities = {
         key: value
@@ -284,41 +288,39 @@ with st.sidebar:
         if value is not None
     }
 
+    if cache["intent"]:
+        st.markdown(f"**{intent_label(cache['intent'])}**")
+    else:
+        st.caption("No active intent")
+
     if active_entities:
 
-        st.json(active_entities)
+        chips({
+            key: (
+                f"{cache['names'][key]} ({value})"
+                if key in cache["names"] and str(cache["names"][key]) != str(value)
+                else value
+            )
+            for key, value in active_entities.items()
+        })
+
+        with st.expander("Raw cache"):
+            st.json({"intent": cache["intent"], "entities": active_entities, "names": cache["names"]})
 
     else:
 
         st.caption("Cache is empty")
 
-
-    # Pending clarification
-
-    st.write("**Pending Clarification:**")
-
     pending = st.session_state.pending_clarification
 
-    if pending is not None:
+    if pending is not None and pending["request"]["ambiguous"]:
 
-        ambiguities = pending["request"]["ambiguous"]
-
-        if ambiguities:
-
-            ambiguity = ambiguities[0]
-
-            st.warning(ambiguity["question"])
-
-            st.json(ambiguity["candidates"])
-
-    else:
-
-        st.caption("No pending clarification")
-
+        label("Waiting for your choice")
+        st.caption(pending["request"]["ambiguous"][0]["question"])
 
     # Clear conversation
 
-    if st.button("Clear Conversation"):
+    if st.button("Clear conversation", icon=":material/restart_alt:", use_container_width=True):
 
         clear_session()
 

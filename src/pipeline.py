@@ -279,6 +279,7 @@ def _route_request(request, pre, models):
             "message": NO_DATA_MESSAGE,
             "intent": intent,
             "entities": shown_entities,
+            "cached": request.get("filled_from_cache", []),
             "retrieval": retrieval
         }
 
@@ -297,6 +298,7 @@ def _route_request(request, pre, models):
         "status": "success",
         "intent": intent,
         "entities": shown_entities,
+        "cached": request.get("filled_from_cache", []),
         "answers": answers,
         "retrieval": retrieval
     }

@@ -1,6 +1,19 @@
-
 import streamlit as st
 import graphviz
+
+from src.theme import label
+
+
+COLORS = {
+    "Driver": "#2563EB",
+    "Race": "#D97706",
+    "Result": "#7C3AED",
+    "Constructor": "#0D9488",
+    "Circuit": "#E10600",
+    "Season": "#64748B",
+    "Status": "#475569",
+    "PitStop": "#DB2777"
+}
 
 
 def render_graph(nodes, edges):
@@ -11,83 +24,98 @@ def render_graph(nodes, edges):
 
     graph = graphviz.Digraph()
 
-    graph.attr(rankdir="LR")
+    graph.attr(rankdir="LR", bgcolor="transparent", pad="0.2", nodesep="0.35", ranksep="0.6")
 
     graph.attr(
         "node",
-        shape="ellipse",
-        style="filled",
-        fontcolor="white"
+        shape="box",
+        style="rounded,filled",
+        fontname="Helvetica",
+        fontsize="10",
+        fontcolor="white",
+        color="white",
+        penwidth="1.5",
+        margin="0.15,0.07"
     )
 
-    colors = {
-        "Driver": "#2563eb",
-        "Race": "#d97706",
-        "Result": "#7c3aed",
-        "Constructor": "#0d9488",
-        "Circuit": "#dc2626",
-        "Season": "#64748b"
-    }
+    graph.attr("edge", fontname="Helvetica", fontsize="8", color="#9CA3AF", fontcolor="#6B7280", arrowsize="0.6")
 
-    # Create nodes
     for node in nodes:
 
         graph.node(
             str(node["id"]),
-            label=(
-                f"{node['name']}\n"
-                f"({node['label']})"
-            ),
-            fillcolor=colors.get(
-                node["label"],
-                "#64748b"
-            )
+            label=f"{node['name']}\n{node['label']}",
+            fillcolor=COLORS.get(node["label"], "#64748B")
         )
-
-    # Create relationships
-    for edge in edges:
-
-        graph.edge(
-            str(edge["source"]),
-            str(edge["target"]),
-            label=edge["relationship"]
-        )
-
-    # Display graph
-    st.subheader("Retrieved Subgraph")
-
-    st.graphviz_chart(graph)
-
-    # Display node table
-    st.subheader("Node Table")
-
-    st.dataframe(nodes)
-
-    # Display edge table
-    st.subheader("Edge Table")
-
-    st.dataframe(edges)
-
-    # Display relationship statements
-    st.subheader("Relationship Statements")
-
-    node_labels = {
-        node["id"]: node["label"]
-        for node in nodes
-    }
 
     for edge in edges:
 
-        source = node_labels.get(
-            edge["source"], "Unknown"
+        graph.edge(str(edge["source"]), str(edge["target"]), label=edge["relationship"])
+
+    st.graphviz_chart(graph, use_container_width=False)
+
+    # Legend
+    present = sorted({node["label"] for node in nodes})
+
+    st.markdown(
+        " ".join(
+            f'<span class="f1-chip"><span style="display:inline-block;width:9px;height:9px;'
+            f'border-radius:2px;background:{COLORS.get(name, "#64748B")}"></span>{name}</span>'
+            for name in present
+        ),
+        unsafe_allow_html=True
+    )
+
+    by_id = {node["id"]: node for node in nodes}
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        label("Nodes")
+
+        st.dataframe(
+            [
+                {"label": n["label"], "name": n["name"], "detail": "" if n.get("detail") is None else n["detail"], "id": n["id"]}
+                for n in nodes
+            ],
+            use_container_width=True,
+            hide_index=True
         )
 
-        target = node_labels.get(
-            edge["target"], "Unknown"
+    with col2:
+
+        label("Edges")
+
+        st.dataframe(
+            [
+                {
+                    "source": by_id.get(e["source"], {}).get("name", e["source"]),
+                    "relationship": e["relationship"],
+                    "target": by_id.get(e["target"], {}).get("name", e["target"])
+                }
+                for e in edges
+            ],
+            use_container_width=True,
+            hide_index=True
         )
 
-        relationship = edge["relationship"]
+    label("Relationship statements")
 
-        st.code(
-            f"({source})-[:{relationship}]->({target})"
-        )
+    schema = sorted({
+        f"({by_id.get(e['source'], {}).get('label', '?')})-[:{e['relationship']}]->"
+        f"({by_id.get(e['target'], {}).get('label', '?')})"
+        for e in edges
+    })
+
+    instances = [
+        f"({by_id.get(e['source'], {}).get('label', '?')} {by_id.get(e['source'], {}).get('name', '?')})"
+        f"-[:{e['relationship']}]->"
+        f"({by_id.get(e['target'], {}).get('label', '?')} {by_id.get(e['target'], {}).get('name', '?')})"
+        for e in edges
+    ]
+
+    st.code("\n".join(schema), language="cypher")
+
+    with st.popover(f"All {len(instances)} statements"):
+        st.code("\n".join(instances), language="cypher")

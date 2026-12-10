@@ -2,60 +2,86 @@
 import streamlit as st
 
 from src.graph_renderer import render_graph
+from src.theme import chips, label
+
+
+def _value_summary(results):
+    """A single aggregated value (e.g. a count or an average) is shown as metrics."""
+
+    if len(results) != 1:
+        return False
+
+    row = results[0]
+    numbers = {k: v for k, v in row.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+
+    if not numbers or len(numbers) > 6:
+        return False
+
+    labels = {k: v for k, v in row.items() if k not in numbers}
+
+    if labels:
+        st.caption(" · ".join(f"{k.replace('_', ' ')}: {v}" for k, v in labels.items()))
+
+    columns = st.columns(len(numbers))
+
+    for column, (key, value) in zip(columns, numbers.items()):
+        with column:
+            st.metric(key.replace("_", " ").capitalize(), f"{value:g}" if isinstance(value, float) else value)
+
+    return True
 
 
 def render_retrieval_trace(response):
 
     retrieval = response["retrieval"]
 
-    with st.expander("Retrieval Trace"):
+    with st.expander("Retrieval trace", icon=":material/account_tree:"):
 
-        if retrieval.get("is_mock"):
-            st.caption("Mock retrieval — not connected to Neo4j")
+        tabs = ["Context", "Cypher", "Results"]
 
-        st.write("**Detected Intent:**")
-        st.write(response["intent"])
+        if retrieval["nodes"]:
+            tabs.append("Subgraph")
 
-        st.write("**Extracted Entities:**")
-        st.json(response["entities"])
+        tab_objects = st.tabs(tabs)
 
-        st.divider()
+        with tab_objects[0]:
 
-        if retrieval.get("template"):
+            label("Detected intent and entities")
+            chips(response["entities"], response["intent"], response.get("cached", ()))
 
-            st.write(f"**Template:** `{retrieval['template']}`")
-            st.write(retrieval.get("description", ""))
+            if retrieval.get("template"):
 
-            if retrieval.get("scope"):
-                st.caption(retrieval["scope"])
+                label("Template")
+                st.markdown(f"`{retrieval['template']}` — {retrieval.get('description', '')}")
 
-        st.subheader("Cypher Query")
+                if retrieval.get("scope"):
+                    st.caption(retrieval["scope"])
 
-        st.code(
-            retrieval["cypher"],
-            language="cypher"
-        )
+        with tab_objects[1]:
 
-        st.subheader("Query Parameters")
-        st.json(retrieval["parameters"])
+            st.code(retrieval["cypher"], language="cypher")
 
-        st.subheader("Raw Results")
-        st.json(retrieval["results"])
+            label("Parameters")
+            st.json(retrieval["parameters"], expanded=True)
 
-        # Display graph only when nodes exist
+        with tab_objects[2]:
+
+            if not retrieval["results"]:
+
+                st.caption("The query returned no rows.")
+
+            elif not _value_summary(retrieval["results"]):
+
+                st.dataframe(retrieval["results"], use_container_width=True, hide_index=True)
+
+            with st.popover("Raw JSON"):
+                st.json(retrieval["results"])
+
         if retrieval["nodes"]:
 
-            st.divider()
+            with tab_objects[3]:
 
-            render_graph(
-                retrieval["nodes"],
-                retrieval["edges"]
-            )
-
-        elif retrieval["results"]:
-
-            st.subheader("Retrieved Values")
-            st.dataframe(retrieval["results"])
+                render_graph(retrieval["nodes"], retrieval["edges"])
 
 
 def render_preprocessing_trace(response):
@@ -135,98 +161,102 @@ def render_preprocessing_trace(response):
 
 
 
+def _answer_card(result):
+
+    with st.container(border=True):
+
+        st.markdown(
+            f'<div class="f1-model"><span class="dot"></span>{result["model"]}</div>',
+            unsafe_allow_html=True
+        )
+
+        if result.get("status") == "error":
+
+            st.error(result["answer"])
+
+            return
+
+        st.write(result["answer"])
+
+        latency = result.get("latency")
+        input_tokens = result.get("input_tokens")
+        output_tokens = result.get("output_tokens")
+
+        stats = [
+            f"⏱ {latency:.2f}s" if latency is not None else "⏱ n/a",
+            f"{input_tokens if input_tokens is not None else 'n/a'} in",
+            f"{output_tokens if output_tokens is not None else 'n/a'} out tokens"
+        ]
+
+        st.markdown(f'<div class="f1-stats">{" · ".join(stats)}</div>', unsafe_allow_html=True)
+
+
 def render_response(response):
 
     status = response["status"]
 
-    # Preprocessing trace
     if status == "preprocessing_test":
 
         st.success(response["message"])
-
         render_preprocessing_trace(response)
 
         return
 
-    # General error
     if status == "error":
 
-        st.error(response["message"])
+        st.error(response["message"], icon=":material/error:")
 
         return
 
-    # Clarification, refusal or prediction
+    if status == "clarification":
+
+        st.info(response["message"], icon=":material/help:")
+
+        return
+
+    if status == "rephrase":
+
+        st.info(response["message"], icon=":material/edit_note:")
+
+        return
+
+    if status == "out_of_scope":
+
+        st.warning(response["message"], icon=":material/block:")
+
+        return
+
+    if status == "prediction":
+
+        st.success(response["message"], icon=":material/sports_score:")
+
+        return
+
+    if status == "empty_results":
+
+        chips(response["entities"], response["intent"], response.get("cached", ()))
+        st.warning(response["message"], icon=":material/search_off:")
+        render_retrieval_trace(response)
+
+        return
+
     if status != "success":
 
-        st.write(response["message"])
-
-        if status == "empty_results":
-            render_retrieval_trace(response)
+        st.write(response.get("message", ""))
 
         return
 
-    # Side-by-side model responses
-    columns = st.columns(2)
+    chips(response["entities"], response["intent"], response.get("cached", ()))
 
-    for column, result in zip(
-        columns,
-        response["answers"]
-    ):
+    columns = st.columns(len(response["answers"]) or 1)
+
+    for column, result in zip(columns, response["answers"]):
 
         with column:
+            _answer_card(result)
 
-            st.subheader(result["model"])
+    if all(result.get("status") == "error" for result in response["answers"]):
 
-            if result.get("status") == "error":
-
-                st.error(result["answer"])
-
-            else:
-
-                st.write(result["answer"])
-
-                latency = result.get("latency")
-                input_tokens = result.get("input_tokens")
-                output_tokens = result.get("output_tokens")
-
-                st.divider()
-
-                metric1, metric2, metric3 = st.columns(3)
-
-                with metric1:
-
-                    st.metric(
-                        "Latency",
-                        f"{latency:.3f}s"
-                        if latency is not None
-                        else "N/A"
-                    )
-
-                with metric2:
-
-                    st.metric(
-                        "Input Tokens",
-                        input_tokens
-                        if input_tokens is not None
-                        else "N/A"
-                    )
-
-                with metric3:
-
-                    st.metric(
-                        "Output Tokens",
-                        output_tokens
-                        if output_tokens is not None
-                        else "N/A"
-                    )
-
-    if all(
-        result.get("status") == "error"
-        for result in response["answers"]
-    ):
-
-        st.warning(
-            "All selected models are currently unavailable."
-        )
+        st.warning("All selected models are currently unavailable.")
 
     render_retrieval_trace(response)
