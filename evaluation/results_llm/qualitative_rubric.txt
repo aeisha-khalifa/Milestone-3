@@ -1,0 +1,9 @@
+FLUENCY (1-5), one score per answer, per rater:
+  1  hard to read: broken grammar or garbled text
+  2  awkward: understandable, but clumsy or confusing
+  3  acceptable: clear, but stilted, repetitive or cluttered (markdown, odd symbols)
+  4  fluent: reads naturally, small blemishes only
+  5  excellent: natural, concise and well organised, like a good human answer
+CAUSAL LANGUAGE (causal_flag, fill Y or N): Y if the answer presents a fact or a model feature as the CAUSE of a
+result ('because', 'due to', 'led to', 'caused', 'thanks to', 'that is why ...'). 'The model relies on X' is N.
+Score what the answer says, not whether the numbers are right (correctness is measured by the evaluation script).
