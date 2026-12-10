@@ -31,6 +31,8 @@ message
 
 The full architecture diagram, with the separate prediction path, is in `docs/architecture.md`.
 
+The Milestone 3 report is `docs/final_report.md` (also as `docs/final_report.docx`; rebuild it with `python docs/make_report_docx.py`).
+
 Prediction questions ("Will Verstappen finish on the podium at Monza in 2023?") open the prediction page with the
 form already filled in from the message and from the stored race data.
 
