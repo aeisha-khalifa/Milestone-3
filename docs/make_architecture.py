@@ -1,6 +1,6 @@
 """Draw the system architecture diagram (brief, section 6):  python docs/make_architecture.py
 
-Writes docs/architecture.png. Only needs matplotlib. The same pipeline is written as Mermaid in docs/architecture.md.
+Writes docs/architecture.png. Needs only matplotlib. The same pipeline is written as Mermaid in docs/architecture.md.
 """
 import os
 
@@ -8,85 +8,137 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Ellipse, FancyBboxPatch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-
-COLOURS = {"ui": "#DBEAFE", "p1": "#FEF3C7", "p2": "#DCFCE7", "p3": "#FCE7F3", "kg": "#E5E7EB", "pred": "#EDE9FE"}
-
-
-def box(ax, x, y, w, h, title, lines=(), colour="#FFFFFF", bold=True):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12", fc=colour, ec="#374151", lw=1.2))
-    top = y + h - 0.22
-    ax.text(x + w / 2, top, title, ha="center", va="top", fontsize=9.5, fontweight="bold" if bold else "normal")
-    for i, line in enumerate(lines):
-        ax.text(x + w / 2, top - 0.34 - i * 0.26, line, ha="center", va="top", fontsize=7.6, color="#111827")
+RED, BLACK, GREY, LINE = "#D70000", "#16161D", "#8A8A8A", "#222222"
 
 
-def arrow(ax, p, q, label="", rad=0.0, style="-|>", colour="#111827", ls="-", lx=0, ly=0.12):
-    ax.add_patch(FancyArrowPatch(p, q, arrowstyle=style, mutation_scale=13, lw=1.4, color=colour, linestyle=ls,
-                                 connectionstyle=f"arc3,rad={rad}"))
+def box(ax, x0, y0, x1, y1, title, lines=(), badge=None, dashed=False, fc="white", ec=LINE, tcolor="black", small=()):
+    ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=9", fc=fc, ec=ec, lw=1.1,
+                                ls=(0, (3, 3)) if dashed else "-"))
+    cx = (x0 + x1) / 2
+    ax.text(cx, y0 + 24, title, ha="center", va="center", fontsize=10.5, fontweight="bold", color=tcolor)
+    y = y0 + 48
+    for t in lines:
+        ax.text(cx, y, t, ha="center", va="center", fontsize=8.6, color=tcolor)
+        y += 21
+    for t in small:
+        ax.text(cx, y, t, ha="center", va="center", fontsize=7.8, color=GREY if tcolor == "black" else "#DDDDDD")
+        y += 20
+    if badge:
+        w = 12 + 6.2 * len(badge)
+        ax.add_patch(FancyBboxPatch((x1 - w - 12, y0 - 9), w, 19, boxstyle="round,pad=0,rounding_size=9", fc=BLACK, ec="white", lw=1))
+        ax.text(x1 - w / 2 - 12, y0 + 0.5, badge, ha="center", va="center", fontsize=7.4, color="white", fontweight="bold")
+
+
+def path(ax, pts, colour=LINE, dashed=False, both=False, label=None, lpos=None, lw=1.6):
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    ax.plot(xs[:-1], ys[:-1], color=colour, lw=lw, ls=(0, (4, 3)) if dashed else "-", solid_capstyle="butt")
+    ax.annotate("", xy=pts[-1], xytext=pts[-2], arrowprops=dict(arrowstyle="-|>", color=colour, lw=lw, shrinkA=0, shrinkB=0,
+                                                                  ls=(0, (4, 3)) if dashed else "-", mutation_scale=15))
+    if both:
+        ax.annotate("", xy=pts[0], xytext=pts[1], arrowprops=dict(arrowstyle="-|>", color=colour, lw=lw, shrinkA=0, shrinkB=0,
+                                                                    mutation_scale=15))
     if label:
-        ax.text((p[0] + q[0]) / 2 + lx, (p[1] + q[1]) / 2 + ly, label, ha="center", fontsize=7.4, color=colour,
-                bbox=dict(fc="white", ec="none", pad=0.6))
+        ax.text(lpos[0], lpos[1], label, ha="center", va="center", fontsize=8, color="#333333",
+                bbox=dict(fc="white", ec="none", pad=1.2))
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(15.4, 9))
-    ax.set_xlim(0, 15.4)
-    ax.set_ylim(0, 8.9)
+    fig = plt.figure(figsize=(16, 13.8), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 1600)
+    ax.set_ylim(1380, 0)
     ax.axis("off")
-    ax.text(7.7, 8.65, "F1 Graph-RAG assistant: question path and prediction path over one knowledge graph", ha="center",
-            fontsize=13, fontweight="bold")
 
-    # question path (top row)
-    box(ax, 0.2, 5.6, 2.0, 1.9, "User", ["Streamlit chat view", "question, follow-up,", "choice of two models"], COLOURS["ui"])
-    box(ax, 2.9, 5.6, 2.9, 1.9, "1. Preprocessing", ["route: answer / refuse / predict", "intent (rules + embeddings)", "entities (driver, race, year...)",
-                                                    "ambiguity and missing slots"], COLOURS["p1"])
-    box(ax, 6.5, 5.6, 2.8, 1.9, "2. Session cache", ["entity cache + last intent", "follow-up: 'And in 2020?'", "clarifying question when a",
-                                                    "name or race is ambiguous"], COLOURS["ui"])
-    box(ax, 10.0, 5.6, 2.2, 1.9, "3. Retrieval", ["pick 1 of 32 templates", "(10 intents)", "parameterised Cypher,", "read-only"], COLOURS["p2"])
-    box(ax, 12.9, 5.6, 1.95, 1.9, "4. LLM layer", ["grounded prompt", "2 Groq models in", "parallel, same rows", "fallback on failure"], COLOURS["p3"])
+    # user
+    ax.add_patch(FancyBboxPatch((640, 22), 320, 70, boxstyle="round,pad=0,rounding_size=34", fc=RED, ec=RED))
+    ax.text(800, 45, "User", ha="center", va="center", color="white", fontsize=12, fontweight="bold")
+    ax.text(800, 71, "Streamlit app · chat view and prediction view", ha="center", va="center", color="white", fontsize=8.8)
 
-    arrow(ax, (2.2, 6.55), (2.9, 6.55))
-    arrow(ax, (5.8, 6.55), (6.5, 6.55))
-    arrow(ax, (9.3, 6.55), (10.0, 6.55))
-    arrow(ax, (12.2, 6.55), (12.9, 6.55), "rows")
+    box(ax, 480, 128, 1120, 220, "1 · Preprocessing", ["Entity extraction (drivers, constructors, circuits, races, seasons → IDs)",
+                                                         "then intent classification (hybrid: rules first, embedding when unsure)"], "Part 1")
+    box(ax, 480, 250, 1120, 320, "Session cache", ["Follow-ups reuse the cached entities and replace only the slot the message names"], "Part 4")
+    ax.add_patch(FancyBboxPatch((640, 357), 320, 49, boxstyle="round,pad=0,rounding_size=12", fc=BLACK, ec=BLACK))
+    ax.text(800, 382, "Route by intent", ha="center", va="center", color="white", fontsize=11, fontweight="bold")
+    path(ax, [(800, 92), (800, 128)], label="question", lpos=(846, 110))
+    path(ax, [(800, 220), (800, 250)])
+    path(ax, [(800, 320), (800, 357)])
 
-    # knowledge graph (middle)
-    box(ax, 5.0, 3.25, 6.8, 1.45, "Neo4j knowledge graph (Milestone 2, schema unchanged)",
-        ["Driver, Constructor, Race, Circuit, Season, Result, Qualifying, PitStop, Status"], COLOURS["kg"])
-    arrow(ax, (10.5, 5.6), (10.5, 4.7), "Cypher + parameters", lx=-0.95, ly=0.0)
-    arrow(ax, (11.6, 4.7), (11.6, 5.6), "rows", lx=0.35, ly=0.0)
+    # replies without retrieval
+    box(ax, 40, 312, 440, 410, "Reply without retrieval", ["out of scope: outside F1 or not in the graph  →  refusal",
+                                                            "unsure intent  →  please rephrase"], dashed=True)
+    box(ax, 1160, 312, 1560, 410, "Clarifying question", ["missing entity, or a name / race with several matches"], dashed=True)
+    path(ax, [(640, 382), (440, 382)], RED, True, label="out of scope / unsure", lpos=(540, 366))
+    path(ax, [(960, 382), (1160, 382)], RED, True, label="missing / ambiguous", lpos=(1062, 366))
+    path(ax, [(240, 312), (240, 57), (640, 57)], RED, True)
+    path(ax, [(1360, 312), (1360, 57), (960, 57)], RED, True)
 
-    # prediction path (bottom row)
-    box(ax, 0.2, 0.55, 2.4, 1.9, "Prediction view", ["opened from chat with the", "fields pre-filled, or", "manual feature input", "(validated)"], COLOURS["ui"])
-    box(ax, 3.3, 0.55, 2.7, 1.9, "Pre-race features", ["14 features from stored", "qualifying, grid, form,", "circuit, age", "range checks, no guessing"], COLOURS["pred"])
-    box(ax, 6.7, 0.55, 2.6, 1.9, "Saved podium model", ["Milestone 1 pipeline", "probability, class,", "decision threshold", "(never refitted)"], COLOURS["pred"])
-    box(ax, 10.0, 0.55, 2.2, 1.9, "SHAP + LIME", ["local contributions", "top up / top down", "+ graph facts before", "the race date"], COLOURS["pred"])
-    box(ax, 12.9, 0.55, 1.95, 1.9, "LLM explanation", ["plain wording, no", "causal claims, same", "model choice and", "'API connection error'"], COLOURS["p3"])
-    for a, b in [(2.6, 3.3), (6.0, 6.7), (9.3, 10.0), (12.2, 12.9)]:
-        arrow(ax, (a, 1.5), (b, 1.5))
-    arrow(ax, (11.1, 2.45), (11.1, 3.25), "pre-race facts (Cypher)", lx=-1.15, ly=-0.05)
-    ax.text(0.2, 2.75, "Prediction path (separate from question answering, same graph)", fontsize=9, style="italic", color="#4C1D95")
-    ax.text(0.2, 7.75, "Question path", fontsize=9, style="italic", color="#92400E")
+    # containers
+    for x0, x1, lab in [(32, 628, "QUESTION ANSWERING"), (972, 1568, "PODIUM PREDICTION")]:
+        ax.add_patch(FancyBboxPatch((x0, 470), x1 - x0, 790, boxstyle="round,pad=0,rounding_size=14", fc="#F7F7F5", ec="#BBBBBB", lw=1,
+                                    ls=(0, (3, 3))))
+        ax.text(x0 + 20, 493, lab, fontsize=9, fontweight="bold", color=RED, va="center")
+    path(ax, [(720, 406), (720, 446), (331, 446), (331, 523)], label="8 question intents", lpos=(530, 434))
+    path(ax, [(880, 406), (880, 446), (1269, 446), (1269, 523)], label="podium_prediction", lpos=(1080, 434))
 
-    # chat -> prediction, results back to the interface
-    arrow(ax, (3.7, 5.6), (1.4, 2.45), "route = predict", rad=0.25, colour="#6D28D9", lx=-0.9, ly=0.35)
-    box(ax, 5.0, 7.62, 9.85, 0.62, "", [], COLOURS["ui"])
-    ax.text(9.6, 7.93, "5. Interface:  two labelled answers  |  retrieval trace (intent, entities, Cypher, rows, subgraph)  |  refusal without trace",
-            ha="center", va="center", fontsize=7.9, fontweight="bold")
-    arrow(ax, (13.9, 7.5), (13.9, 7.62), "")
-    ax.plot([14.85, 15.15, 15.15], [1.5, 1.5, 7.93], color="#6D28D9", lw=1.4, ls="--")
-    arrow(ax, (15.15, 7.93), (14.85, 7.93), "", colour="#6D28D9")
-    ax.text(15.2, 4.5, "explanation", rotation=90, ha="left", va="center", fontsize=7.6, color="#6D28D9")
+    # question path
+    box(ax, 76, 523, 586, 657, "2 · Retrieval", ["Pick 1 of 32 parameterised Cypher templates and run it with the",
+                                                   "entities as parameters"],
+        "Part 2", small=["returns named columns + the subgraph · no rows → \"no data\" message,", "no model call"])
+    box(ax, 76, 726, 586, 860, "3 · Language model", ["Grounded prompt: Persona · Context (question, intent, entities, rows) · Task",
+                                                        "Two chosen Groq models answer in parallel from the same rows"],
+        "Part 3", small=["failure → \"API connection error\" + plain reading of the rows"])
+    box(ax, 76, 960, 586, 1095, "4 · Chat view", ["Both answers side by side, labelled with the model id",
+                                                    "Retrieval trace: intent, entities, Cypher, parameters, raw results,",
+                                                    "subgraph drawing, node and edge tables, relationship statements",
+                                                    "Entity cache shown in the sidebar"], "Part 4")
+    path(ax, [(331, 657), (331, 726)], label="rows + scope", lpos=(385, 692))
+    path(ax, [(331, 860), (331, 960)], label="answers", lpos=(372, 910))
+
+    # prediction path
+    box(ax, 1014, 523, 1525, 635, "A · Prediction form", ["Pre-filled from the chat entities and stored pre-race values, or entered manually",
+                                                           "defaults in gray · missing or out-of-range values refused"], "Part 4")
+    box(ax, 1014, 667, 1525, 779, "B · Saved Milestone 1 model", ["Loaded with its preprocessing (never refitted)",
+                                                                   "Probability and class at the Milestone 1 threshold · live SHAP and LIME"], "Part 2")
+    box(ax, 1014, 811, 1525, 880, "C · Pre-race graph facts", ["Cypher templates, only races strictly before the scored race"], "Part 2")
+    box(ax, 1014, 929, 1525, 1019, "D · LLM explanation", ["What pushed the probability up and down, and by how much"],
+        "Part 3", small=["no causal wording · nothing outside the context"])
+    box(ax, 1014, 1072, 1525, 1163, "E · Prediction view", ["Probability · class · actual finish when the race is known",
+                                                             "SHAP plot beside the language-model explanation (LIME in an expander)"], "Part 4")
+    path(ax, [(1269, 635), (1269, 667)], label="one feature row", lpos=(1330, 651))
+    path(ax, [(1269, 779), (1269, 811)])
+    path(ax, [(1269, 880), (1269, 929)], label="features, SHAP, facts", lpos=(1340, 905))
+    path(ax, [(1269, 1019), (1269, 1072)])
+
+    # direct entry to the form
+    box(ax, 1215, 424, 1560, 466, "", [], fc="#FFFFFF", ec="#888888", dashed=True)
+    ax.text(1387, 445, "or the user opens the page and enters the 14 features by hand", ha="center", va="center", fontsize=7.4, color="#333333")
+    path(ax, [(1427, 466), (1427, 523)], GREY)
+
+    # knowledge graph
+    ax.add_patch(Ellipse((800, 843), 290, 210, fc=BLACK, ec=RED, lw=2.4))
+    ax.text(800, 795, "Neo4j knowledge graph", ha="center", va="center", color="white", fontsize=10.5, fontweight="bold")
+    for i, t in enumerate(["Milestone 2 schema, read-only", "queried only through", "parameterised Cypher", "shared by both paths"]):
+        ax.text(800, 822 + i * 21, t, ha="center", va="center", color="#DDDDDD", fontsize=8.4)
+    path(ax, [(586, 590), (640, 590), (640, 810), (660, 810)], both=True)
+    path(ax, [(940, 810), (960, 810), (960, 845), (1014, 845)], both=True)
 
     # turn log
-    ax.text(7.7, 0.12, "Every turn (question, intent, entities, prompt, answer, model, tokens, latency) is written to logs/turns.jsonl",
-            ha="center", fontsize=8, color="#374151")
+    box(ax, 480, 1286, 1120, 1356, "Turn log · logs/turns.jsonl", ["message, intent, entities, template, Cypher, results, prompt, answer, model, latency, tokens"],
+        fc="#EEEEEE", ec="#AAAAAA")
+    path(ax, [(331, 1095), (331, 1322), (480, 1322)], GREY, label="every turn", lpos=(405, 1322))
+    path(ax, [(1269, 1163), (1269, 1322), (1120, 1322)], GREY, label="every prediction", lpos=(1195, 1322))
+
+    # legend
+    ax.plot([32, 62], [1356, 1356], color=LINE, lw=1.6)
+    ax.text(68, 1356, "main flow", fontsize=8, va="center", color="#444444")
+    ax.plot([150, 180], [1356, 1356], color=RED, lw=1.6, ls=(0, (4, 3)))
+    ax.text(186, 1356, "reply to the user without retrieval", fontsize=8, va="center", color="#444444")
 
     out = os.path.join(HERE, "architecture.png")
-    fig.savefig(out, dpi=160, bbox_inches="tight", facecolor="white")
+    fig.savefig(out, dpi=100, facecolor="white")
     print("wrote", out)
 
 

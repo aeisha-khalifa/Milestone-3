@@ -113,6 +113,18 @@ def main():
         if not s or s == "---":
             i += 1
             continue
+        if s.startswith("```"):
+            i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                par = doc.add_paragraph()
+                par.paragraph_format.space_after = Pt(0)
+                par.paragraph_format.left_indent = Inches(0.2)
+                r = par.add_run(lines[i])
+                r.font.name = "Consolas"
+                r.font.size = Pt(7.5)
+                i += 1
+            i += 1
+            continue
         if s.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].strip().startswith("|"):
@@ -137,10 +149,10 @@ def main():
         if h:
             level = len(h.group(1))
             if level == 1 and first_h1:
-                title = doc.add_heading(h.group(2), level=0)
+                title = doc.add_heading(h.group(2).replace("`", ""), level=0)
                 first_h1 = False
             else:
-                doc.add_heading(h.group(2), level=min(level, 3))
+                doc.add_heading(h.group(2).replace("`", ""), level=min(level, 3))
             i += 1
             continue
         b = re.match(r"^([*-])\s+(.*)$", s)
