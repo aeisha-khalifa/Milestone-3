@@ -44,6 +44,7 @@ _FRAGMENTS = {
     "@YEARS@": "($year_from IS NULL OR ra.year >= $year_from) AND ($year_to IS NULL OR ra.year <= $year_to)",
     "@RACE@": ("ra.year = $year AND ($gp_name IS NULL OR toLower(ra.name) = toLower($gp_name)) "
                "AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id)"),
+    "@BEFORE@": "($before_date IS NULL OR ra.date < date($before_date))",   # strictly before a race date (ISO text)
     "@STARTED@": f"NOT st.status IN {_NON_STARTERS}",
     "@DNF@": (f"st.status <> 'Finished' AND NOT (st.status STARTS WITH '+') AND NOT st.status IN {_NON_STARTERS}"),
 }
@@ -148,12 +149,13 @@ _add(name="driver_season_summary", intent="driver_performance",
      example_question="How many podiums did Leclerc get in 2022?",
      example_params={"driver_id": 844, "year": 2022},
      entities=("driver", "season"), based_on_m2="Q1 (season points and wins, one driver)",
-     required=("driver_id", "year"), keywords=("season", "points", "wins", "podium", "score"),
+     required=("driver_id", "year"), optional=("before_date",),
+     keywords=("season", "points", "wins", "podium", "score"),
      scope="Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. " + _SHARED,
      cypher="""
 MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race {year: $year}),
       (r)-[:HAS_STATUS]->(st:Status)
-WHERE @STARTED@
+WHERE @STARTED@ AND @BEFORE@
 RETURN d.forename + ' ' + d.surname AS driver, ra.year AS season,
        sum(r.points) AS points,
        sum(CASE WHEN r.position = 1 THEN 1 ELSE 0 END) AS wins,
@@ -165,13 +167,13 @@ _add(name="driver_career_summary", intent="driver_performance",
      description="A driver's career (or year-range) races started, points, wins and podiums.",
      example_question="How many career podiums does Hamilton have?",
      example_params={"driver_id": 1},
-     entities=("driver",), required=("driver_id",), optional=("year_from", "year_to"),
-     keywords=("career", "overall", "in total", "all time", "ever", "between", "since"),
+     entities=("driver",), required=("driver_id",), optional=("year_from", "year_to", "before_date"),
+     keywords=("career", "overall", "in total", "all time", "ever"),
      scope="Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. " + _SHARED,
      cypher="""
 MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race),
       (r)-[:HAS_STATUS]->(st:Status)
-WHERE @YEARS@ AND @STARTED@
+WHERE @YEARS@ AND @STARTED@ AND @BEFORE@
 RETURN d.forename + ' ' + d.surname AS driver,
        min(ra.year) AS first_season, max(ra.year) AS last_season,
        sum(r.points) AS points,
@@ -185,13 +187,13 @@ _add(name="driver_results_at_circuit", intent="driver_performance",
      example_question="How many wins did Hamilton have at Silverstone before 2020?",
      example_params={"driver_id": 1, "circuit_id": 9, "year_to": 2019},
      entities=("driver", "circuit"), based_on_m2="Q4 (average finish at a circuit), now for any driver",
-     required=("driver_id", "circuit_id"), optional=("year_from", "year_to"),
+     required=("driver_id", "circuit_id"), optional=("year_from", "year_to", "before_date"),
      keywords=("circuit", "track", "average finish", "avg finish", "average position", "average finishing"),
-     scope="Grand Prix results only. 'Before 2020' means seasons up to 2019. Average finish uses the final classification order. " + _SHARED,
+     scope="Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. " + _SHARED,
      cypher="""
 MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(ci:Circuit {circuitId: $circuit_id}),
       (r)-[:HAS_STATUS]->(st:Status)
-WHERE @YEARS@ AND @STARTED@
+WHERE @YEARS@ AND @STARTED@ AND @BEFORE@
 RETURN d.forename + ' ' + d.surname AS driver, ci.circuit_name AS circuit,
        sum(CASE WHEN r.position = 1 THEN 1 ELSE 0 END) AS wins,
        sum(CASE WHEN r.positionOrder <= 3 THEN 1 ELSE 0 END) AS podiums,
@@ -204,7 +206,8 @@ _add(name="driver_best_circuits", intent="driver_performance",
      example_question="Where has Verstappen won the most races?",
      example_params={"driver_id": 830},
      entities=("driver",), required=("driver_id",), optional=("year_from", "year_to"),
-     keywords=("where", "which circuit", "best circuit", "most successful", "favourite", "favorite", "which track"),
+     keywords=("where", "which circuit", "which track", "best circuit", "most successful", "favourite", "favorite",
+               "won at most", "most often", "strongest track"),
      scope="Top 5 circuits by wins, then podiums, in Grand Prix results only. " + _SHARED,
      cypher="""
 MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(ci:Circuit),
@@ -241,13 +244,13 @@ _add(name="constructor_reliability", intent="constructor_performance",
      example_question="How reliable was Williams between 2014 and 2021?",
      example_params={"constructor_id": 3, "year_from": 2014, "year_to": 2021},
      entities=("constructor", "season"), based_on_m2="Q2 (reliability), now for any one constructor",
-     required=("constructor_id",), optional=("year_from", "year_to"),
+     required=("constructor_id",), optional=("year_from", "year_to", "before_date"),
      keywords=("reliab", "dependab", "finish rate", "classified", "how often did they finish"),
      scope="Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only.",
      cypher="""
 MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(r:Result)-[:FOR_RACE]->(ra:Race),
       (r)-[:HAS_STATUS]->(st:Status)
-WHERE @YEARS@
+WHERE @YEARS@ AND @BEFORE@
 WITH c, count(r) AS entries,
      sum(CASE WHEN st.status = 'Finished' OR st.status STARTS WITH '+' THEN 1 ELSE 0 END) AS classified
 RETURN c.constructor_name AS constructor, entries, classified,
