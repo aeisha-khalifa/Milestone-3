@@ -37,6 +37,11 @@ for r in results:
         show(r["answer"])
 log_answers(question, intent, entities, retrieval, results, session_id=sid)
 ```
+Follow-ups: pass a standalone question when the pipeline can rewrite one ("How many races did Hamilton win in 2020?").
+If it cannot, pass the user's latest message as `question` and the earlier question as `follow_up_of=...`; the prompt then
+tells the model that the extracted entities already include the change. Without `follow_up_of` the prompt is unchanged.
+(`src/pipeline.py` and `src/safe_backend.py` already do this.)
+
 `generate_answer` never raises. Result keys: `model, answer, status ("success" | "error" | "no_data"), error,
 error_detail, prompt, prompt_version, latency, input_tokens, output_tokens`.
 

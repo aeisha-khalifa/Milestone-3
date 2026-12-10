@@ -1,0 +1,151 @@
+# Part 3 (LLM layer): report section, DRAFT
+
+Draft for the group report. Numbers come from `evaluation/results_llm/*/summary.md` (single run, temperature 0).
+Items marked **TODO** need a decision, a re-run or hand scoring before submission.
+
+## 1. Setup
+* Provider: Groq free tier. Models (mixed families and sizes): `openai/gpt-oss-120b` (large), `openai/gpt-oss-20b` (small),
+  `qwen/qwen3.8-27b` (medium, different family). Temperature 0, low reasoning effort.
+* Same prompt and same retrieved rows for every model. Rows come from Part 2's live Cypher templates, frozen in
+  `evaluation/fixtures/` so every model and every run sees identical context.
+* Prompt: Persona (Formula 1 data analyst who uses only the given extract), Context (question, detected intent, extracted
+  entities, template, results, scope), Task (use only the context, quote numbers exactly, state the scope, say when the
+  context is insufficient, add no count or name). Few-shot adds four worked examples with invented drivers and circuits.
+* Safety behaviour: no rows means no model call and the message "The knowledge graph has no data for that question."
+  A failed call shows only "API connection error" and the answer falls back to a plain reading of the rows.
+* Test sets: 38 answerable questions, 4 out-of-scope probes, 8 podium explanations (3 predicted podium and 5 predicted non-podium,
+  including a pit-lane start, a driver with no earlier race and a borderline case; from Part 2), and a harder set of 18 questions (arithmetic, runner-up, reversed order, 3 unanswerable).
+
+## 2. Metrics
+Correctness: every gold number or name taken from the retrieved rows appears in the answer. Faithfulness: no number or
+name outside the context. Out-of-scope: the model says the context is insufficient. Explanation fidelity: share of the top
+local contributions that the explanation names. Also reported for explanations: sign errors (direction of a contribution
+reversed), converted values (a fraction written as a percentage), causal wording. Mean latency and mean input and output tokens.
+
+## 3. Model comparison (prompt v2, deployed version)
+| Model | Style | Correct % | Faithful % | Out-of-scope % | Latency s* | In tok* | Out tok* |
+|---|---|---|---|---|---|---|---|
+| gpt-oss-120b | zero | 100.0 | 97.4 | 100.0 | 0.64 | 784 | 113 |
+| gpt-oss-120b | few | 100.0 | 100.0 | 100.0 | 0.94 | 1273 | 102 |
+| gpt-oss-20b | zero | 100.0 | 100.0 | 100.0 | 0.52 | 784 | 102 |
+| gpt-oss-20b | few | 100.0 | 100.0 | 100.0 | 0.98 | 1273 | 112 |
+| qwen3.8-27b | zero | 100.0 | 100.0 | 100.0 | 0.67 | 798 | 97 |
+| qwen3.8-27b | few | 100.0 | 100.0 | 100.0 | 1.18 | 1325 | 100 |
+
+*Latency and tokens are means over all tasks of that run (question answering, out-of-scope probes and explanations
+together). Explanation calls are much longer (about 2000 to 2500 input tokens), so use the explanation table below for
+their cost, not these columns.
+
+### Explanations with the deployed prompt (Part 2's predictor prompt plus the v2 rules; 8 cases per cell)
+The explanation task was first evaluated with this layer's local prompt, then re-run (48 calls, no errors) against the
+integrated `final` code, which uses the predictor's own prompt. These are the numbers that describe the deployed system
+(`results_llm/improved_final_prompt/`).
+
+| Model | Style | Fidelity % | Faithful % | Sign errors % | Converted values % | Causal wording % | Latency s | In tok | Out tok |
+|---|---|---|---|---|---|---|---|---|---|
+| gpt-oss-120b | zero | 82.1 | 87.5 | 0 | 0 | 0 | 1.99 | 2075 | 524 |
+| gpt-oss-120b | few | 78.3 | 100 | 0 | 0 | 25 | 1.94 | 2280 | 468 |
+| gpt-oss-20b | zero | 88.3 | 100 | 0 | 0 | 0 | 0.88 | 2075 | 214 |
+| gpt-oss-20b | few | 87.1 | 100 | 0 | 0 | 25 | 0.95 | 2280 | 207 |
+| qwen3.8-27b | zero | 86.2 | 100 | 0 | 0 | 25 | 1.53 | 2328 | 331 |
+| qwen3.8-27b | few | 82.1 | 100 | 0 | 0 | 0 | 1.57 | 2541 | 353 |
+
+gpt-oss-20b zero-shot is the only cell with no flag of any kind and the highest fidelity. **TODO**: read the one
+gpt-oss-120b zero-shot answer flagged for an unsupported name (case 1141-842, flagged word "His") before calling it a
+hallucination; it may be a scorer false alarm.
+
+The main set does not separate the models (about 100 % everywhere), so it cannot rank them. The harder set does:
+
+| Model | zero-shot | few-shot |
+|---|---|---|
+| gpt-oss-120b | 83.3 % | 72.2 % |
+| gpt-oss-20b | 100 % | 100 % |
+| qwen3.8-27b | 94.4 % | 88.9 % |
+
+All three said "insufficient" on the 3 unanswerable hard questions. Model size did not predict quality: the smallest model
+scored best. The 97.4 % faithfulness cell is a real error (a garbled circuit name from gpt-oss-120b, see the error examples).
+
+**Recommendation:** gpt-oss-20b with zero-shot prompting, for both grounded answers and explanations. It scored 100 % on
+the hard set, has the highest explanation fidelity with the deployed prompt (88.3 %), no flagged answer, and the lowest
+latency. Qwen is a close second; gpt-oss-120b is the weakest here. The differences between models are small and come from
+single runs, so this is the best-scoring model on our sets, not a general ranking.
+
+## 4. Zero-shot versus few-shot
+* Input tokens: zero-shot about 780, few-shot about 1270 to 1325 (roughly 38 % fewer for zero-shot). Latency is 0.5 to 0.7 s
+  versus 0.9 to 1.2 s.
+* Quality on the main set is equal (100 % correct). On the hard set few-shot was worse for two models (120b 83.3 to 72.2,
+  Qwen 94.4 to 88.9) and equal for the third. Explanation fidelity with the deployed prompt: zero-shot is higher for all three models (120b 82.1 vs 78.3, 20b 88.3 vs 87.1, Qwen 86.2 vs 82.1), though the gaps are small.
+* Choice: **zero-shot with prompt v2** is deployed (cheaper, faster, not worse).
+* **TODO**: one run per cell, so differences of a few points are within noise; say so.
+
+## 5. Before and after (v1 to v2)
+Weakest first-run metrics (v1 baseline): explanation sign errors (12.5 to 37.5 % of explanations), converted values
+(up to 25 %), causal wording (up to 25 %), and one few-shot model answering "The context does not contain a question".
+Changes in v2: fenced examples with a "CONTEXT TO ANSWER NOW" marker; plain text; ratios stay as given; explanation rule
+block (positive size plus a direction word, no plus or minus sign, no "because", "due to", "led to", "caused").
+
+| Metric | v1 (range over 6 cells) | v2 (range over 6 cells) |
+|---|---|---|
+| Correctness | 94.4 to 100 % | 100 % |
+| Faithfulness | 97.4 to 100 % | 97.4 to 100 % |
+| Explanation sign errors | 12.5 to 37.5 % | 0 % (also 0 % with the deployed prompt) |
+| Explanation converted values | 0 to 25 % | 0 % (also 0 % with the deployed prompt) |
+| Explanation causal wording | 0 to 25 % | 0 to 12.5 % (local prompt); 0 to 25 % with the deployed prompt |
+| Explanation fidelity | 64.2 to 88.3 % | 82.1 to 93.3 % (local prompt); 78.3 to 88.3 % with the deployed prompt |
+
+Honest reading: sign errors, conversions and the few-shot confusion improved clearly, and that held when the prompt was
+swapped for the deployed one. Fidelity improved on average with the local prompt but not in every cell (gpt-oss-120b
+few-shot 86.2 to 82.1), and it is a little lower with the deployed prompt. Causal wording is not solved: the rule
+"do not use because, due to, led to, caused" cut it with the local prompt, but with the deployed prompt "because", "is why"
+and "due to" came back in 3 of 6 cells (2 of 8 answers in each). Faithfulness did not change (one flagged answer
+remains in each version). Samples are small: 8 explanations per cell.
+
+## 6. Improvements and issues met
+1. Few-shot confusion: with v1, gpt-oss-120b answered "The context does not contain a question to answer" (QA03, QA13),
+   because the examples looked like the real question. Fixed in v2 by fencing the examples and relabelling the real question.
+2. Starved context: Part 2's saved results kept only 2 rows per result, so top-N questions looked wrong (correct 65.8 to
+   78.9 %). Rebuilt full rows from the live templates (`make_fixtures.py`); the 2-row run is kept as an archive.
+3. Hidden latency: the SDK retried silently, so some calls looked like 5 to 20 s. Fixed with `max_retries=0` and our own
+   rate-limit handling that times only the successful attempt.
+4. Quota: Groq's free tier allows about 200k tokens per day per model. The harness now fails fast on a daily-quota error and
+   resumes on rerun.
+5. Scorer: it missed invented names at the start of a sentence (42 % caught) and was checked by injecting known errors into
+   456 real answers (number change 98.7 %, invented name 92.1 %, swapped numbers 91.0 %, number word 94.7 %; a false claim in
+   lowercase words 0.9 %, a known blind spot). Four clean-looking answers were flagged and all four were real errors.
+6. Prompt swap at integration: the first explanation evaluation used this layer's local prompt because Part 2's predictor
+   was not merged yet. After integration the deployed prompt is the predictor's, so the explanation task was re-run
+   against it (section 3). Result: the sign and unit fixes held, causal wording partly returned (3 of 6 cells), and
+   gpt-oss-120b answers became about twice as long (about 470 to 520 output tokens, latency about 2.0 s versus 1.1 s).
+   Possible next step, not done: strengthen the "no because" rule or move the rules before the context, then re-run.
+7. Refusal finding (hard set): the v2 rule "do not round, convert, recompute or add" made gpt-oss-120b decline simple
+   differences. Replacing that one rule at run time with permission to compute from the rows gave 100 % in both styles.
+   Decision: v2 stays as deployed (it protects against invented numbers) and the trade-off is reported.
+   **TODO**: not yet tested whether the arithmetic rule raises derived (unsupported) numbers on the main set.
+
+## 7. Error analysis (LLM side)
+See `docs/llm_error_examples.md`. Failures by stage: model ignored the rows (2 answers, v1), model added a fact not in the
+rows (1979, Interlagos), garbled name (1), incomplete answer (1), refused to compute (hard set), and in explanations
+direction errors, unit conversion and causal wording. No failure came from intent, entity or query stages in this
+evaluation, because the questions carry gold intents and entities; those stages belong to Parts 1 and 2.
+
+## 8. Qualitative evaluation
+**TODO** (hand scoring): 40 items x 3 models, fluency 1 to 5 from two raters and a causal-language flag
+(`evaluation/results_llm/qualitative_sheet.csv`). Report the mean per model, the share of Y flags, and the agreement
+between the raters. Note that the 4 out-of-scope items are a refusal probe: in the app these questions are refused before
+any model call.
+
+## 9. Remaining limitations
+* Single run per cell; 8 explanations per cell; differences of a few points are not proof.
+* The main set is saturated; the hard set has 18 items and its gold patterns were loosened three times after seeing answers
+  (every remaining miss was read by hand).
+* The scorer cannot see a false claim in lowercase words, wrong reasoning, or a confused answer (a gpt-oss-120b answer with
+  visible scratch work was scored correct). Hand check: 10 of 10 sampled answers agreed with the scorer.
+* The explanations were evaluated twice: with this layer's local prompt, and with the deployed predictor prompt (the
+  second set describes the running system). The two differ in causal wording and fidelity, so conclusions about the
+  explanation prompt depend on which one is read; both are reported.
+* The explanation cases are 8 fixed driver-and-race cases from Part 2's snapshot, so a result such as "25 %" is two
+  answers.
+* The latency and token columns of the main summaries average all tasks together, so they are not the cost of one
+  explanation; the explanation table gives that.
+* Free-tier quotas and one provider (Groq); fixtures are a snapshot of Part 2's templates.
+* Models can still produce an occasional garbled token; the scorer catches names, not every typo.

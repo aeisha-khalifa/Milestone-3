@@ -106,7 +106,7 @@ def _llm_context(retrieval):
     }
 
 
-def safe_generate_answers(question, intent, entities, retrieval, models):
+def safe_generate_answers(question, intent, entities, retrieval, models, follow_up_of=None):
     """Grounded answers from every selected model, in parallel (Member 3: llm.generate_answers).
 
     On an API failure a result has error == "API connection error" and answer == plain reading of the rows.
@@ -118,7 +118,7 @@ def safe_generate_answers(question, intent, entities, retrieval, models):
     try:
 
         results = llm.generate_answers(
-            question, intent, entities, _llm_context(retrieval), models, style="zero"
+            question, intent, entities, _llm_context(retrieval), models, style="zero", follow_up_of=follow_up_of
         )
 
     except Exception as exc:

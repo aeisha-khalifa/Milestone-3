@@ -63,21 +63,45 @@ def race_ambiguity(intent, text, entities):
     }
 
 
+# Words that are part of an official name but rarely typed by the user
+# ("Silverstone Circuit" -> "Silverstone", "Red Bull Racing" -> "Red Bull").
+_GENERIC_WORDS = {"circuit", "grand", "prix", "gp", "autodromo", "autódromo", "international", "racing", "team",
+                  "scuderia", "formula", "f1", "de", "di", "da", "del", "the", "of"}
+
+
+def _label_variants(label):
+    """Ways the user may have written a stored name, longest first.
+
+    'Silverstone Circuit' -> ['Silverstone Circuit', 'Silverstone']
+    'Red Bull Racing'     -> ['Red Bull Racing', 'Red Bull', 'Bull']
+    'Lewis Hamilton'      -> ['Lewis Hamilton', 'Hamilton', 'Lewis']"""
+
+    label = str(label)
+    words = re.findall(r"[\w'-]+", label)
+    core = [w for w in words if w.lower() not in _GENERIC_WORDS]
+    variants = [label, " ".join(core)]
+    variants += sorted((w for w in core if len(w) > 3), key=len, reverse=True)
+
+    return [v for v in dict.fromkeys(variants) if v]
+
+
 def _replace_word(text, old, new):
     """Replace a whole word or phrase, case-insensitive. Returns (text, replaced?)."""
 
     pattern = re.compile(r"\b" + re.escape(str(old)) + r"\b", re.IGNORECASE)
-    result, count = pattern.subn(str(new), text, count=1)
+    result, count = pattern.subn(lambda _: str(new), text, count=1)
     return result, count > 0
 
 
-def rewrite_follow_up(previous, request):
+def _rewrite_follow_up(previous, request):
     """'How many races did Hamilton win in 2021?' + 'and in 2020'
-    -> 'How many races did Hamilton win in 2020?'
+    -> ('How many races did Hamilton win in 2020?', False)
 
-    Each value that changed is swapped into the earlier question. When a
-    value cannot be placed (e.g. a slot the earlier question did not have),
-    the follow-up is appended so no information is lost."""
+    Each value that changed is swapped into the earlier question, trying the
+    full stored name first, then the shorter ways a user writes it
+    ("Silverstone" for "Silverstone Circuit"). Returns (text, unplaced):
+    unplaced is True when some changed value could not be put into the
+    earlier wording (e.g. a slot the earlier question did not have)."""
 
     text = previous["text"]
     old_entities = previous["entities"]
@@ -98,13 +122,23 @@ def rewrite_follow_up(previous, request):
         new_label = request["names"].get(slot, value)
         old_label = old_names.get(slot, old_value)
 
-        # Full name first ("Lewis Hamilton"), then the last word ("Hamilton")
-        text, done = _replace_word(text, old_label, new_label)
+        done = False
 
-        if not done and isinstance(old_label, str) and " " in old_label:
-            text, done = _replace_word(text, old_label.split()[-1], new_label)
+        for variant in _label_variants(old_label):
+            text, done = _replace_word(text, variant, new_label)
+            if done:
+                break
 
         unplaced = unplaced or not done
+
+    return text, unplaced
+
+
+def rewrite_follow_up(previous, request):
+    """Same as _rewrite_follow_up, but when a value cannot be placed the
+    follow-up is appended so no information is lost (used for retrieval)."""
+
+    text, unplaced = _rewrite_follow_up(previous, request)
 
     if unplaced:
         text = f"{text} Follow-up: {request['message']}"
@@ -249,11 +283,24 @@ def _route_request(request, pre, models):
     text = request["message"]
     previous = st.session_state.get("last_question")
 
+    stored_text = text         # what the next follow-up will be rewritten from
+    model_question = None      # None = the models get `text`
+    follow_up_of = None
+
     if pre["route"] == "follow_up" and isinstance(previous, dict):
-        text = rewrite_follow_up(previous, request)
+        text, unplaced = _rewrite_follow_up(previous, request)
+        stored_text = text
+
+        if unplaced:
+            # A new value could not be folded into the earlier wording. Retrieval still gets both
+            # sentences, but the models get only the latest message plus the earlier question,
+            # so they do not see two conflicting questions at once.
+            text = f"{text} Follow-up: {request['message']}"
+            model_question = request["message"]
+            follow_up_of = previous["text"]
 
     st.session_state.last_question = {
-        "text": text,
+        "text": stored_text,
         "entities": dict(entities),
         "names": dict(request["names"])
     }
@@ -340,11 +387,12 @@ def _route_request(request, pre, models):
         }
 
     answers = safe_generate_answers(
-        text,
+        model_question or text,
         intent,
         shown_entities,
         retrieval,
-        models
+        models,
+        follow_up_of=follow_up_of
     )
 
     return {

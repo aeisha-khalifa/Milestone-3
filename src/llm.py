@@ -134,7 +134,12 @@ _EXAMPLES_V2 = [  # invented drivers, circuits and numbers; none appear in the e
 ]
 
 
-def _build_answer_prompt_v2(question, intent, entities, context, style) -> str:
+FOLLOW_UP_NOTE = ("NOTE: the user's message continues the earlier question above. The EXTRACTED ENTITIES below already "
+                  "include the change the user asked for and replace the earlier values. Answer the earlier question for "
+                  "those entities, and do not say the context is insufficient because of the earlier values.")
+
+
+def _build_answer_prompt_v2(question, intent, entities, context, style, follow_up_of=None) -> str:
     ctx = context if isinstance(context, dict) else {}
     rows = _rows_of(context)
     shown = rows[:MAX_ROWS_IN_PROMPT]
@@ -149,7 +154,8 @@ def _build_answer_prompt_v2(question, intent, entities, context, style) -> str:
     parts.append(
         "=== CONTEXT TO ANSWER NOW ===\n"
         f"QUESTION: {question}\n"
-        f"DETECTED INTENT: {intent}\n"
+        + (f"FOLLOW-UP OF: {follow_up_of}\n{FOLLOW_UP_NOTE}\n" if follow_up_of else "")
+        + f"DETECTED INTENT: {intent}\n"
         f"EXTRACTED ENTITIES: {json.dumps(entities or {}, ensure_ascii=False, default=str)}\n"
         f"QUERY TEMPLATE: {ctx.get('template', '')} {('- ' + ctx['description']) if ctx.get('description') else ''}\n"
         f"RESULTS: {json.dumps(shown, ensure_ascii=False, default=str)}\n"
@@ -169,11 +175,12 @@ EXPLANATION_RULES_V2 = """ADDITIONAL RULES (these override anything above)
 
 
 def build_answer_prompt(question: str, intent: str, entities: dict, context, style: str = "zero",
-                        version: str | None = None) -> str:
+                        version: str | None = None, follow_up_of: str | None = None) -> str:
     """Persona / Context / Task, optionally with worked examples (few-shot). version 'v1' is the baseline layout,
-    'v2' the improved one (default; see PROMPT_VERSION)."""
+    'v2' the improved one (default; see PROMPT_VERSION). `follow_up_of` (v2 only): the earlier question when the
+    user's message is a follow-up that could not be rewritten into a standalone question; unset = prompt unchanged."""
     if (version or PROMPT_VERSION) == "v2":
-        return _build_answer_prompt_v2(question, intent, entities, context, style)
+        return _build_answer_prompt_v2(question, intent, entities, context, style, follow_up_of)
     ctx = context if isinstance(context, dict) else {}
     rows = _rows_of(context)
     shown = rows[:MAX_ROWS_IN_PROMPT]
@@ -312,14 +319,15 @@ def _detail(exc: Exception) -> str:
 
 
 def generate_answer(question: str, intent: str, entities: dict, context, model: str, style: str = "zero",
-                    version: str | None = None, retries: int = 5) -> dict:
+                    version: str | None = None, retries: int = 5, follow_up_of: str | None = None) -> dict:
     """Grounded answer for one model. No rows -> the no-data message and NO model call. Never raises.
-    `retries`: rate-limit retries (evaluation keeps 5; the app should pass 1 or 2 so a failure shows fast)."""
+    `retries`: rate-limit retries (evaluation keeps 5; the app should pass 1 or 2 so a failure shows fast).
+    `follow_up_of`: the earlier question, when `question` is only the user's follow-up message (see build_answer_prompt)."""
     rows = _rows_of(context)
     if not rows:
         msg = context.get("message") if isinstance(context, dict) and context.get("message") else NO_DATA_MESSAGE
         return _result(model, "", "no_data", msg, version=version)
-    prompt = build_answer_prompt(question, intent, entities, context, style, version)
+    prompt = build_answer_prompt(question, intent, entities, context, style, version, follow_up_of)
     try:
         call = _call(prompt, model, retries=retries)
         return _result(model, prompt, "success", call["text"], call, version=version)
@@ -338,7 +346,7 @@ def _safe_explanation_fallback(fallback, ctx) -> str:
 
 
 def generate_answers(question: str, intent: str, entities: dict, context, models: list[str], style: str = "zero",
-                     version: str | None = None, retries: int = 2) -> list[dict]:
+                     version: str | None = None, retries: int = 2, follow_up_of: str | None = None) -> list[dict]:
     """Answer the same question with several models IN PARALLEL (same prompt, same context). Results keep the order
     of `models`. Never raises. Default retries=2 so the app reports a failure quickly."""
     from concurrent.futures import ThreadPoolExecutor
@@ -347,7 +355,7 @@ def generate_answers(question: str, intent: str, entities: dict, context, models
         return []
     def one(m):
         try:
-            return generate_answer(question, intent, entities, context, m, style, version, retries)
+            return generate_answer(question, intent, entities, context, m, style, version, retries, follow_up_of)
         except Exception as exc:                                  # noqa: BLE001  belt and braces
             return _result(m, "", "error", fallback_answer(context), error=API_ERROR, detail=_detail(exc), version=version)
     with ThreadPoolExecutor(max_workers=len(models)) as pool:
