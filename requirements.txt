@@ -11,3 +11,4 @@ joblib
 sentence-transformers
 networkx
 matplotlib
+graphviz

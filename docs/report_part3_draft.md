@@ -67,7 +67,9 @@ scored best. The 97.4 % faithfulness cell is a real error (a garbled circuit nam
 
 **Recommendation:** gpt-oss-20b with zero-shot prompting, for both grounded answers and explanations. It scored 100 % on
 the hard set, has the highest explanation fidelity with the deployed prompt (88.3 %), no flagged answer, and the lowest
-latency. Qwen is a close second; gpt-oss-120b is the weakest here. The differences between models are small and come from
+latency. Qwen is a close second; gpt-oss-120b is the weakest here. The one exception is fluency: the two raters scored gpt-oss-20b
+lowest (3.38 against 3.96 for Qwen and 3.86 for gpt-oss-120b) because it tends to paste the scope text verbatim, so it is
+the most accurate model here but not the best-written one (section 8). The differences between models are small and come from
 single runs, so this is the best-scoring model on our sets, not a general ranking.
 
 ## 4. Zero-shot versus few-shot
@@ -129,10 +131,36 @@ direction errors, unit conversion and causal wording. No failure came from inten
 evaluation, because the questions carry gold intents and entities; those stages belong to Parts 1 and 2.
 
 ## 8. Qualitative evaluation
-**TODO** (hand scoring): 40 items x 3 models, fluency 1 to 5 from two raters and a causal-language flag
-(`evaluation/results_llm/qualitative_sheet.csv`). Report the mean per model, the share of Y flags, and the agreement
-between the raters. Note that the 4 out-of-scope items are a refusal probe: in the app these questions are refused before
-any model call.
+40 items (4 per intent, 10 intents) x 3 models = 120 answers, zero-shot, prompt v2. Two people scored every answer
+separately: fluency 1 to 5 each, plus one causal-language flag (Y or N) for the whole sheet. Scores are in
+`evaluation/results_llm/qualitative_sheet_scored.csv`; the numbers below come from `qualitative_report.py`
+(`qualitative_summary.md`).
+
+| Model | Mean fluency, rater 1 | Rater 2 | Both | Answers flagged causal |
+|---|---|---|---|---|
+| gpt-oss-120b | 3.92 | 3.80 | 3.86 | 0 of 40 |
+| gpt-oss-20b | 3.48 | 3.27 | 3.38 | 1 of 40 |
+| qwen3.8-27b | 4.03 | 3.90 | 3.96 | 4 of 40 |
+
+Agreement between the two raters: exact 83.3 %, within one point 100 %, mean absolute difference 0.17, weighted kappa
+0.85 (quadratic) and 0.78 (linear), correlation 0.87. No answer differs by 2 points or more. Most scores are 3 to 5, which
+makes the agreement figures look high; the short, similar answers also make them easy to rate alike.
+
+Findings:
+* gpt-oss-20b scored lowest on fluency even though it scored best on correctness, the hard set and explanation fidelity.
+  The raters' notes give the reason: it often pastes the template's scope text word for word ("Scope: Grand Prix results
+  only. A 'before' cut-off leaves out that year ...") or answers in fragments. Qwen and gpt-oss-120b write a single
+  sentence about scope. This is a real trade-off between accuracy and readability and a candidate for a further prompt
+  change (ask for the scope in the model's own words, one short sentence), not tried yet.
+* The weakest scores in every model are answers that quote raw field names, put quotation marks around numbers, or contain
+  a garbled name ("Hungarowski", score 2 from both raters).
+* Four of the five causal flags are Qwen's out-of-scope probe answers ("The context is insufficient to answer ... because
+  ..."): the word explains the refusal, but the rubric counts it. The fifth is a gpt-oss-20b answer that presents a counting
+  rule as the reason a rate is probably an underestimate.
+* The 4 out-of-scope items are a refusal probe: in the app these questions are refused before any model call, so users do
+  not see these answers.
+* **Note for the report:** state which written rubric the raters used (the sheet's `qualitative_rubric.txt`), because a
+  few of the raters' notes refer to a rubric example that is not in that file.
 
 ## 9. Remaining limitations
 * Single run per cell; 8 explanations per cell; differences of a few points are not proof.

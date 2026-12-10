@@ -62,6 +62,7 @@ python evaluation/hard_eval.py --selftest                        # free
 python evaluation/hard_eval.py --run --tag hard
 python evaluation/validate_scorer.py                             # free
 python evaluation/qualitative_sheet.py --style zero --tags improved
+python evaluation/qualitative_report.py --sheet evaluation/results_llm/qualitative_sheet_scored.csv --out evaluation/results_llm/qualitative_summary.md   # summarise the scored sheet
 ```
 Groq's free tier allows about 200k tokens per day per model (per organisation); the harness stops and tells you when a
 model's quota is used up, and a rerun resumes where it stopped.
