@@ -24,7 +24,18 @@ Intent classification, entity extraction and the language model were not part of
 
 ## 2. Language-model answers: misreads and hallucinations
 
-No language-model answers were provided. Save them as evaluation/llm_answers.json (`[{"id": "QA01", "model": "...", "answer": "..."}]`) and run this script again.
+The language-model answers were scored by the LLM layer's own evaluation (`evaluation/run_llm_eval.py`), which compares every answer with the rows the template returned, and the flagged answers were then read by hand (`evaluation/hand_check.md`). Detailed examples are in `docs/llm_error_examples.md`.
+
+Main question set, 38 questions x 3 models, zero-shot and few-shot:
+
+| Prompt | Answers | Model ignored the rows or left values out | Added a fact not in the rows |
+|---|---|---|---|
+| v1 (first prompt) | 228 | 3 (gpt-oss-120b: two few-shot answers said "the context does not contain a question"; one zero-shot answer listed only one of five circuits) | 1 (an invented year, "1979") |
+| v2 (deployed prompt) | 228 | 0 | 1 (a garbled circuit name, "Hungarowski") |
+
+Podium explanations (8 cases per model and style): with the first prompt, 12.5 to 37.5 % had a contribution with the wrong sign and up to 25 % converted a fraction to a percentage. With the deployed prompt neither occurred, but causal wording ("because", "due to") appeared in 3 of 6 model/style cells.
+
+`check_answer` in this file was tried on these answers and not used: it flags correct short answers as misreads and treats a curly apostrophe or a narrow space in a name as an invented name, so most of its flags were false alarms.
 
 ## 3. Failures found and fixed during development
 
