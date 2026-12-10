@@ -29,6 +29,8 @@ message
   -> Part 4  show both answers side by side, the retrieval trace (Cypher, rows, subgraph), and log the turn
 ```
 
+The full architecture diagram, with the separate prediction path, is in `docs/architecture.md`.
+
 Prediction questions ("Will Verstappen finish on the podium at Monza in 2023?") open the prediction page with the
 form already filled in from the message and from the stored race data.
 

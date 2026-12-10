@@ -1,7 +1,7 @@
 # Part 3 (LLM layer): report section, DRAFT
 
 Draft for the group report. Numbers come from `evaluation/results_llm/*/summary.md` (single run, temperature 0).
-Items marked **TODO** need a decision, a re-run or hand scoring before submission.
+All open items from the first draft have been resolved.
 
 ## 1. Setup
 * Provider: Groq free tier. Models (mixed families and sizes): `openai/gpt-oss-120b` (large), `openai/gpt-oss-20b` (small),
@@ -50,9 +50,10 @@ integrated `final` code, which uses the predictor's own prompt. These are the nu
 | qwen3.8-27b | zero | 86.2 | 100 | 0 | 0 | 25 | 1.53 | 2328 | 331 |
 | qwen3.8-27b | few | 82.1 | 100 | 0 | 0 | 0 | 1.57 | 2541 | 353 |
 
-gpt-oss-20b zero-shot is the only cell with no flag of any kind and the highest fidelity. **TODO**: read the one
-gpt-oss-120b zero-shot answer flagged for an unsupported name (case 1141-842, flagged word "His") before calling it a
-hallucination; it may be a scorer false alarm.
+gpt-oss-20b zero-shot is the only cell with no flag of any kind and the highest fidelity. The one gpt-oss-120b zero-shot
+answer flagged for an unsupported name (case 1141-842, flagged word "His") was read by hand: "His" starts a sentence
+("His Alpine team had a reliability of 0.8281 ...") and the scorer takes a capitalised word for a name. It is a scorer
+false alarm, not a hallucination; the answer's figures all match the context.
 
 The main set does not separate the models (about 100 % everywhere), so it cannot rank them. The harder set does:
 
@@ -78,7 +79,8 @@ single runs, so this is the best-scoring model on our sets, not a general rankin
 * Quality on the main set is equal (100 % correct). On the hard set few-shot was worse for two models (120b 83.3 to 72.2,
   Qwen 94.4 to 88.9) and equal for the third. Explanation fidelity with the deployed prompt: zero-shot is higher for all three models (120b 82.1 vs 78.3, 20b 88.3 vs 87.1, Qwen 86.2 vs 82.1), though the gaps are small.
 * Choice: **zero-shot with prompt v2** is deployed (cheaper, faster, not worse).
-* **TODO**: one run per cell, so differences of a few points are within noise; say so.
+* Each cell is one run (temperature 0) on a small set (38 questions, 8 explanations), so differences of a few points are within
+  noise and should not be read as a ranking.
 
 ## 5. Before and after (v1 to v2)
 Weakest first-run metrics (v1 baseline): explanation sign errors (12.5 to 37.5 % of explanations), converted values
@@ -122,7 +124,12 @@ remains in each version). Samples are small: 8 explanations per cell.
 7. Refusal finding (hard set): the v2 rule "do not round, convert, recompute or add" made gpt-oss-120b decline simple
    differences. Replacing that one rule at run time with permission to compute from the rows gave 100 % in both styles.
    Decision: v2 stays as deployed (it protects against invented numbers) and the trade-off is reported.
-   **TODO**: not yet tested whether the arithmetic rule raises derived (unsupported) numbers on the main set.
+   Checked afterwards: the main set (38 questions, 3 models, zero-shot) re-run with the arithmetic rule
+   (`evaluation/results_llm/main_arith/`). Faithfulness stayed at 100 % for all three models and no derived or unsupported
+   number was flagged. Correctness was 100 % for gpt-oss-20b and qwen3.8-27b and 97.2 % for gpt-oss-120b (one answer to
+   QA04 left out three of six items, the same kind of omission as in the first prompt; one run, so within noise). The
+   rule therefore does not make the models invent numbers on the main set, and the choice to keep the stricter rule as
+   deployed rests on the hard-set refusals only.
 
 ## 7. Error analysis (LLM side)
 See `docs/llm_error_examples.md`. Failures by stage: model ignored the rows (2 answers, v1), model added a fact not in the

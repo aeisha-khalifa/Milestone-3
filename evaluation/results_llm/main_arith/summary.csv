@@ -1,0 +1,4 @@
+model,style,qa_items,qa_with_gold,api_errors,correct_%,correct_fraction_%,faithful_%,oos_insufficient_%,expl_items,expl_fidelity_recall_%,expl_faithful_%,expl_sign_error_%,expl_derived_%,qa_derived_%,qa_misattributed_%,expl_causal_%,qa_causal_%,mean_latency_s,mean_input_tokens,mean_output_tokens
+openai/gpt-oss-120b,zero,38,36,0,97.22222222222223,98.61111111111111,100.0,,0,,,,,0.0,0.0,,5.2631578947368425,0.7127368421052631,615.1052631578947,86.97368421052632
+openai/gpt-oss-20b,zero,38,36,0,100.0,100.0,100.0,,0,,,,,0.0,0.0,,13.157894736842104,0.4113421052631579,615.1052631578947,98.65789473684211
+qwen/qwen3.8-27b,zero,38,36,0,100.0,100.0,100.0,,0,,,,,0.0,0.0,,2.6315789473684212,0.5769999999999998,587.6052631578947,58.3421052631579

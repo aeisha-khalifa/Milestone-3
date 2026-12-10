@@ -76,7 +76,7 @@ def render_graph(nodes, edges):
 
         st.dataframe(
             [
-                {"label": n["label"], "name": n["name"], "detail": "" if n.get("detail") is None else n["detail"], "id": n["id"]}
+                {"label": n["label"], "name": n["name"], "detail": "" if n.get("detail") is None else str(n["detail"]), "id": n["id"]}
                 for n in nodes
             ],
             use_container_width=True,
