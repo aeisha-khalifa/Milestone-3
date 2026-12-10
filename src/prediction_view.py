@@ -9,10 +9,11 @@ Values nobody supplied are training-season defaults and are marked as such.
 import streamlit as st
 
 from src import predictor
-from src.logger import log_turn
+from src import llm
+from src.turn_log import log_turn
 from src.theme import hero, label
 from src.theme import label as label_
-from src.safe_backend import safe_prefill, safe_run_prediction
+from src.safe_backend import safe_explain_prediction, safe_prefill, safe_run_prediction
 
 
 FEATURE_GROUPS = [
@@ -141,6 +142,7 @@ def _load_from_chat():
 
     _apply_prefill(result, names)
     st.session_state.prediction_result = None
+    st.session_state.prediction_explanation = None
 
     st.info("Prediction fields loaded from your chat request.")
 
@@ -206,6 +208,7 @@ def _race_loader():
 
             _apply_prefill(result, {"driver_id": drivers[driver_id]})
             st.session_state.prediction_result = None
+            st.session_state.prediction_explanation = None
 
             st.rerun()
 
@@ -375,22 +378,37 @@ def _render_form():
 
     st.session_state.prediction_result = result
 
+    explanation = None
+
+    if result:
+
+        model = (st.session_state.get("models") or ["openai/gpt-oss-20b"])[0]
+
+        with st.spinner(f"Explaining the estimate with {model}..."):
+            explanation = safe_explain_prediction(result, model)
+
+    st.session_state.prediction_explanation = explanation
+
     log_turn({
-        "kind": "prediction",
+        "session_id": st.session_state.get("session_id"),
+        "turn_type": "prediction",
+        "message": "podium prediction form",
         "intent": "podium_prediction",
-        "status": "refused" if errors else "success",
-        "features": values,
-        "sources": st.session_state.prediction_sources,
-        "context": st.session_state.prediction_context,
-        "errors": errors,
-        "probability": result["prediction"]["probability"] if result else None,
-        "predicted_class": result["prediction"]["label"] if result else None,
-        "top_positive": result["shap"]["top_positive"] if result else None,
-        "top_negative": result["shap"]["top_negative"] if result else None,
-        "facts": [
+        "entities": values,
+        "rows": [
             {"template": f["template"], "params": f.get("params"), "rows": f["rows"]}
             for f in result["facts"]
-        ] if result else None
+        ] if result else None,
+        "prompt": explanation.get("prompt") if explanation else None,
+        "prompt_version": explanation.get("prompt_version") if explanation else None,
+        "answer": explanation.get("answer") if explanation else "; ".join(errors),
+        "model": explanation.get("model") if explanation else None,
+        "status": explanation.get("status") if explanation else "refused",
+        "error": explanation.get("error") if explanation else None,
+        "error_detail": explanation.get("error_detail") if explanation else None,
+        "latency_s": explanation.get("latency") if explanation else None,
+        "input_tokens": explanation.get("input_tokens") if explanation else None,
+        "output_tokens": explanation.get("output_tokens") if explanation else None
     })
 
     if errors:
@@ -455,8 +473,30 @@ def _render_result(result):
         label_("Explanation")
 
         with st.container(border=True):
-            st.caption("Plain reading of the model output (LLM explanation not connected yet).")
-            st.write(predictor.fallback_explanation(explanation))
+
+            llm_result = st.session_state.get("prediction_explanation")
+
+            if not llm_result:
+                st.write(predictor.fallback_explanation(explanation))
+
+            elif llm_result.get("status") == "error":
+                # Brief: show only this text, then the plain reading
+                st.error(llm_result.get("error") or "API connection error", icon=":material/cloud_off:")
+                st.write(llm_result["answer"])
+
+            else:
+                st.markdown(
+                    f'<div class="f1-model"><span class="dot"></span>{llm_result["model"]}</div>',
+                    unsafe_allow_html=True
+                )
+                st.write(llm_result["answer"])
+                latency = llm_result.get("latency")
+                if latency is not None:
+                    st.markdown(
+                        f'<div class="f1-stats">⏱ {latency:.2f}s · {llm_result.get("input_tokens")} in · '
+                        f'{llm_result.get("output_tokens")} out tokens</div>',
+                        unsafe_allow_html=True
+                    )
 
     with right:
         label_("SHAP: what moved this estimate")

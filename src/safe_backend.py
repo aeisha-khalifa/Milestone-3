@@ -2,12 +2,12 @@
 
 Retrieval  -> src.retrieval (Cypher templates over Neo4j)
 Prediction -> src.predictor (saved Milestone 1 model, SHAP, LIME, graph facts)
-Answers    -> src.mock_backend.generate_answer  (placeholder until the LLM layer exists)
+Answers    -> src.llm (Groq models; grounded answers and prediction explanations)
 """
 from time import perf_counter
 
 from src.logger import logger
-from src.mock_backend import generate_answer
+from src import llm
 from src.retrieval import MissingParameter, NoTemplate, retrieve
 from src import predictor
 
@@ -93,75 +93,77 @@ def safe_retrieve_context(intent, question, entities):
         return None
 
 
-def safe_generate_answer(
-    question,
-    intent,
-    entities,
-    context,
-    model
-):
+def _llm_context(retrieval):
+    """Renderer trace -> the retrieval dict shape Member 3's llm module expects."""
+
+    return {
+        "template": retrieval.get("template"),
+        "description": retrieval.get("description"),
+        "scope": retrieval.get("scope"),
+        "cypher": retrieval.get("cypher"),
+        "params": retrieval.get("parameters"),
+        "rows": retrieval.get("results") or []
+    }
+
+
+def safe_generate_answers(question, intent, entities, retrieval, models):
+    """Grounded answers from every selected model, in parallel (Member 3: llm.generate_answers).
+
+    On an API failure a result has error == "API connection error" and answer == plain reading of the rows.
+    Never raises.
+    """
 
     start = perf_counter()
 
     try:
 
-        logger.info(
-            "Generating answer | Model: %s",
-            model
+        results = llm.generate_answers(
+            question, intent, entities, _llm_context(retrieval), models, style="zero"
         )
 
-        result = generate_answer(
-            question,
-            intent,
-            entities,
-            context,
-            model
-        )
+    except Exception as exc:
 
-        if not isinstance(result, dict):
-            raise ValueError(
-                "Invalid model response"
-            )
+        logger.exception("LLM layer failed")
 
-        if not isinstance(result.get("answer"), str):
-            raise ValueError(
-                "Missing or invalid model answer"
-            )
+        results = [
+            {
+                "model": model, "status": "error", "error": llm.API_ERROR,
+                "error_detail": f"{type(exc).__name__}: {exc}",
+                "answer": llm.fallback_answer(_llm_context(retrieval)),
+                "prompt": None, "latency": None, "input_tokens": None, "output_tokens": None
+            }
+            for model in models
+        ]
 
-        elapsed = perf_counter() - start
+    for r in results:
+        if r.get("status") == "error":
+            logger.warning("%s failed: %s", r.get("model"), r.get("error_detail"))
 
-        result["model"] = model
-        result["latency"] = round(elapsed, 3)
-        result["status"] = "success"
+    logger.info("Answers from %s in %.3f seconds", ", ".join(models), perf_counter() - start)
 
-        result.setdefault("input_tokens", None)
-        result.setdefault("output_tokens", None)
+    return results
 
-        logger.info(
-            "%s completed in %.3f seconds",
-            model,
-            elapsed
-        )
 
-        return result
+def safe_explain_prediction(result, model):
+    """LLM explanation of a podium prediction. Same result shape as an answer. Never raises."""
 
-    except Exception:
+    try:
 
-        logger.exception(
-            "Model generation failed | Model: %s",
-            model
-        )
+        return llm.explain_prediction(predictor.explanation_context(result), model, style="zero", retries=2)
+
+    except Exception as exc:
+
+        logger.exception("Prediction explanation failed")
+
+        try:
+            fallback = predictor.fallback_explanation(predictor.explanation_context(result))
+        except Exception:
+            fallback = "The model's estimate could not be explained from the data available."
 
         return {
-            "model": model,
-            "status": "error",
-            "answer": (
-                "This model is temporarily unavailable. "
-                "Please try again."
-            ),
-            "latency": None,
-            "input_tokens": None,
-            "output_tokens": None
+            "model": model, "status": "error", "error": llm.API_ERROR,
+            "error_detail": f"{type(exc).__name__}: {exc}", "answer": fallback,
+            "prompt": None, "latency": None, "input_tokens": None, "output_tokens": None
         }
 
 

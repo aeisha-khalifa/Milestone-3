@@ -172,7 +172,10 @@ def _answer_card(result):
 
         if result.get("status") == "error":
 
-            st.error(result["answer"])
+            # Brief: show only this text, then the plain reading of the results
+            st.error(result.get("error") or "API connection error", icon=":material/cloud_off:")
+            st.caption("Retrieved results:")
+            st.write(result["answer"])
 
             return
 
@@ -257,6 +260,6 @@ def render_response(response):
 
     if all(result.get("status") == "error" for result in response["answers"]):
 
-        st.warning("All selected models are currently unavailable.")
+        st.warning("No model could be reached. The retrieved results are shown above.")
 
     render_retrieval_trace(response)

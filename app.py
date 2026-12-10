@@ -1,6 +1,8 @@
 
 import streamlit as st
 
+from src import llm
+
 from src.session_manager import (
     initialize_session,
     clear_session,
@@ -99,17 +101,13 @@ if page == "Chat Assistant":
         st.divider()
         label("Compare models")
 
-        model_1 = st.selectbox(
-            "Model 1",
-            ["Llama", "Qwen", "Gemma"]
-        )
+        model_1 = st.selectbox("Model 1", llm.MODELS, index=llm.MODELS.index("openai/gpt-oss-20b"))
 
-        model_2 = st.selectbox(
-            "Model 2",
-            ["Qwen", "Llama", "Gemma"]
-        )
+        model_2 = st.selectbox("Model 2", llm.MODELS, index=2)
 
-    models = [model_1, model_2]
+    # The same model twice would make the same call twice
+    models = list(dict.fromkeys([model_1, model_2]))
+    st.session_state.models = models
 
     if not st.session_state.messages:
 

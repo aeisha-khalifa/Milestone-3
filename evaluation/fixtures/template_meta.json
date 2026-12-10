@@ -1,0 +1,162 @@
+{
+ "driver_season_summary": {
+  "intent": "driver_performance",
+  "description": "A driver's races started, points, wins and podiums in one season.",
+  "scope": "Grand Prix results only (no sprints). Podium = finishing position 1-3; win = position 1. Shared drives (1950-1978) can give one driver more than one result in a race. "
+ },
+ "driver_career_summary": {
+  "intent": "driver_performance",
+  "description": "A driver's career (or year-range) races started, points, wins and podiums.",
+  "scope": "Grand Prix results in the graph only (1950-2024, no sprints). Podium = position 1-3. Shared drives (1950-1978) can give one driver more than one result in a race. "
+ },
+ "driver_results_at_circuit": {
+  "intent": "driver_performance",
+  "description": "A driver's starts, wins, podiums and average finishing position at one circuit.",
+  "scope": "Grand Prix results only. A 'before' cut-off leaves out that year (or date) and everything after it. Average finish uses the final classification order. Shared drives (1950-1978) can give one driver more than one result in a race. "
+ },
+ "driver_best_circuits": {
+  "intent": "driver_performance",
+  "description": "The circuits where a driver won most often (top 5).",
+  "scope": "Top 5 circuits by wins, then podiums, in Grand Prix results only. Shared drives (1950-1978) can give one driver more than one result in a race. "
+ },
+ "constructor_season_summary": {
+  "intent": "constructor_performance",
+  "description": "A constructor's points, wins and podiums in one season.",
+  "scope": "Grand Prix results only (no sprints). Counts both cars; wins and podiums are per car result, so a 1-2 finish is 2 podiums."
+ },
+ "constructor_reliability": {
+  "intent": "constructor_performance",
+  "description": "Share of a constructor's race entries that ended with a classified finish.",
+  "scope": "Entry = a car in a race. Classified = status 'Finished' or a lapped finish ('+N Laps'). Reliability = classified / entries (0 to 1). Grand Prix results only."
+ },
+ "constructor_best_seasons": {
+  "intent": "constructor_performance",
+  "description": "A constructor's five highest-scoring seasons.",
+  "scope": "Ranked by Grand Prix points (no sprints), then wins. Points systems changed over the years, so totals from different eras are not directly comparable."
+ },
+ "constructor_top_drivers": {
+  "intent": "constructor_performance",
+  "description": "The five drivers who scored the most points for a constructor.",
+  "scope": "Points scored for that constructor only (a driver's points for other teams are not counted). Grand Prix results only."
+ },
+ "head_to_head_all_races": {
+  "intent": "head_to_head",
+  "description": "How often one driver finished ahead of another in races both entered (any team).",
+  "scope": "Only races where both drivers have a result. 'Ahead' compares the final classification order (positionOrder), so a retirement counts as behind a finisher. Shared drives (1950-1978) can give one driver more than one result in a race. "
+ },
+ "teammate_head_to_head": {
+  "intent": "head_to_head",
+  "description": "Teammate comparison: shared races for the same constructor and who finished ahead.",
+  "scope": "Only races where both drove for the same constructor. 'Ahead' compares the final classification order (positionOrder). Shared drives (1950-1978) can give one driver more than one result in a race. "
+ },
+ "season_driver_comparison": {
+  "intent": "head_to_head",
+  "description": "Two drivers' points, wins and podiums in one season, side by side.",
+  "scope": "Grand Prix results only (no sprints). One row per driver, ordered by points."
+ },
+ "career_comparison": {
+  "intent": "head_to_head",
+  "description": "Two drivers' career (or year-range) wins, podiums and points, side by side.",
+  "scope": "Grand Prix results in the graph only (1950-2024, no sprints). One row per driver, ordered by wins. Shared drives (1950-1978) can give one driver more than one result in a race. "
+ },
+ "race_podium": {
+  "intent": "race_circuit_facts",
+  "description": "The podium (and so the winner) of one race.",
+  "scope": "A race is chosen by year plus Grand Prix name or circuit; if a circuit hosted two races that year (e.g. 2020), both are returned and labelled by race name. Podium = finishing position 1-3 in the final classification."
+ },
+ "circuit_race_history": {
+  "intent": "race_circuit_facts",
+  "description": "How many Grands Prix were held at a circuit, and in which years.",
+  "scope": "Races recorded in the graph (1950-2024) under that circuit; the same circuit can host different Grand Prix names."
+ },
+ "circuit_location": {
+  "intent": "race_circuit_facts",
+  "description": "Where a circuit is: city, country, coordinates and altitude.",
+  "scope": "Circuit properties stored in the graph (latitude, longitude in degrees, altitude in metres)."
+ },
+ "circuit_top_winners": {
+  "intent": "race_circuit_facts",
+  "description": "The drivers with the most race wins at a circuit (top 5).",
+  "scope": "Counts races won (position 1) in Grand Prix results at that circuit; top 5 by wins."
+ },
+ "race_biggest_gainers": {
+  "intent": "qualifying_grid",
+  "description": "Drivers who gained the most places from their grid slot to the finish in one race (top 5).",
+  "scope": "A race is chosen by year plus Grand Prix name or circuit; if a circuit hosted two races that year (e.g. 2020), both are returned and labelled by race name. Places gained = grid slot minus final classification order. Pit-lane starters (grid 0) and non-starters are excluded."
+ },
+ "driver_pole_positions": {
+  "intent": "qualifying_grid",
+  "description": "How many times a driver started a race from pole position (grid slot 1).",
+  "scope": "Pole = starting a Grand Prix from grid slot 1 (all seasons 1950-2024). If a grid penalty moved the fastest qualifier back, the pole is credited to whoever started first. Counts race starts only."
+ },
+ "circuit_front_row_conversion": {
+  "intent": "qualifying_grid",
+  "description": "How often a front-row starter (grid 1 or 2) finished on the podium at a circuit.",
+  "scope": "Front row = grid slot 1 or 2 (the slot actually used on the grid). Podium = classified 1-3. The 1950-1960 Indianapolis 500 is excluded, as in Milestone 1."
+ },
+ "driver_q3_appearances": {
+  "intent": "qualifying_grid",
+  "description": "How many times a driver reached the Q3 session.",
+  "scope": "Based on Qualifying records only (from 1994). A driver reached Q3 when a Q3 time is recorded; the three-part knockout format only exists from 2006, so earlier seasons have no Q3."
+ },
+ "race_fastest_pit_stops": {
+  "intent": "pit_stops_strategy",
+  "description": "The five fastest pit stops of one race.",
+  "scope": "A race is chosen by year plus Grand Prix name or circuit; if a circuit hosted two races that year (e.g. 2020), both are returned and labelled by race name. Pit-stop data exists from 2011 only. 'duration' is the time in the pit lane as stored (seconds, or minutes:seconds for very long stops); ranking uses milliseconds."
+ },
+ "race_pit_stop_summary": {
+  "intent": "pit_stops_strategy",
+  "description": "Total pit stops, drivers who stopped and average stops per driver in one race.",
+  "scope": "A race is chosen by year plus Grand Prix name or circuit; if a circuit hosted two races that year (e.g. 2020), both are returned and labelled by race name. Pit-stop data exists from 2011 only. Counts recorded stops; drivers with no recorded stop are not in the average."
+ },
+ "driver_pit_stop_average": {
+  "intent": "pit_stops_strategy",
+  "description": "A driver's number of stops and average stop duration in one season.",
+  "scope": "Pit-stop data exists from 2011 only. The average covers stops shorter than 60 seconds; stops of 60 seconds or longer (stored in minutes:seconds format, e.g. during red flags) are counted in total_stops but left out of the average and listed in stops_60s_or_longer."
+ },
+ "season_fastest_pit_stops": {
+  "intent": "pit_stops_strategy",
+  "description": "The five fastest pit stops of a season.",
+  "scope": "Pit-stop data exists from 2011 only. Ranked by milliseconds across all races of the season."
+ },
+ "season_points_leaders": {
+  "intent": "season_history",
+  "description": "The three drivers with the most points in a season.",
+  "scope": "Sum of Grand Prix points only (no sprints), so it is not always the official champion; e.g. seasons with a best-results-only rule or sprint points can differ."
+ },
+ "season_drivers": {
+  "intent": "season_history",
+  "description": "How many drivers started a race in a season, and who they were.",
+  "scope": "Drivers with at least one race start in that season (non-qualifiers and withdrawals excluded); includes drivers who only drove part of the season."
+ },
+ "team_changes_between_seasons": {
+  "intent": "season_history",
+  "description": "Drivers whose main constructor differs between two seasons.",
+  "scope": "Main constructor = the one with most race entries for that driver in that season (ties: lower constructorId). Only drivers with entries in both seasons; a renamed team counts as a change."
+ },
+ "driver_team_history": {
+  "intent": "season_history",
+  "description": "The constructors a driver raced for, with first and last season and races started.",
+  "scope": "Race starts only. Constructors are listed by their name at the time, so a renamed team appears under each name."
+ },
+ "driver_retirement_reasons": {
+  "intent": "retirements_status",
+  "description": "The most common reasons a driver did not finish (top 5).",
+  "scope": "A did-not-finish is any status other than 'Finished' or a lapped finish ('+N Laps'); non-starters (did not qualify / prequalify, withdrew) are excluded. Disqualification and exclusion statuses are included as reasons."
+ },
+ "constructor_mechanical_rate": {
+  "intent": "retirements_status",
+  "description": "Share of a constructor's race starts that ended with a mechanical failure.",
+  "scope": "Start = a race entry whose status is not did-not-qualify / prequalify / withdrew. Mechanical = a status from the fixed component-failure list built in Milestone 1 (Engine, Gearbox, Hydraulics, ...); crashes, tyres, damage and ambiguous reasons are not counted, so the rate is probably an underestimate."
+ },
+ "season_retirement_reasons": {
+  "intent": "retirements_status",
+  "description": "The most common reasons for not finishing in a season (top 5).",
+  "scope": "A did-not-finish is any status other than 'Finished' or a lapped finish ('+N Laps'); non-starters (did not qualify / prequalify, withdrew) are excluded. Counts car results, not drivers."
+ },
+ "race_retirements": {
+  "intent": "retirements_status",
+  "description": "Who did not finish a race, and why.",
+  "scope": "A race is chosen by year plus Grand Prix name or circuit; if a circuit hosted two races that year (e.g. 2020), both are returned and labelled by race name. A did-not-finish is any status other than 'Finished' or a lapped finish ('+N Laps'); non-starters (did not qualify / prequalify, withdrew) are excluded. 'laps_completed' is the lap count stored for the car."
+ }
+}

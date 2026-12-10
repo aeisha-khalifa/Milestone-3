@@ -1,4 +1,6 @@
 
+import uuid
+
 import streamlit as st
 
 from src.preprocess import empty_cache
@@ -14,9 +16,12 @@ def initialize_session():
         "last_question": None,
         "pending_clarification": None,
         "prediction_result": None,
+        "prediction_explanation": None,
         "prediction_prefill": {},
         "navigation": "Chat Assistant",
-        "redirect_to_prediction": False
+        "redirect_to_prediction": False,
+        "session_id": uuid.uuid4().hex[:12],
+        "models": None
     }
 
     for key, value in defaults.items():
@@ -35,6 +40,7 @@ def clear_session():
     st.session_state.last_question = None
     st.session_state.pending_clarification = None
     st.session_state.prediction_result = None
+    st.session_state.prediction_explanation = None
     st.session_state.prediction_prefill = {}
     st.session_state.redirect_to_prediction = False
 

@@ -9,10 +9,11 @@ from src.catalog import find_races
 
 from src.safe_backend import (
     safe_retrieve_context,
-    safe_generate_answer
+    safe_generate_answers
 )
 
-from src.logger import logger, log_turn
+from src.logger import logger
+from src.turn_log import log_answers, log_turn
 
 
 def race_ambiguity(intent, text, entities):
@@ -94,42 +95,40 @@ def route_request(request, pre, models):
 
     response = _route_request(request, pre, models)
 
-    retrieval = response.get("retrieval") or {}
-
-    log_turn({
-        "kind": "chat",
-        "message": request["message"],
-        "route": request["route"],
-        "intent": request["intent"],
-        "entities": {
-            key: value
-            for key, value in request["entities"].items()
-            if value is not None
-        },
-        "names": request["names"],
-        "filled_from_cache": request.get("filled_from_cache", []),
-        "status": response["status"],
-        "response_message": response.get("message"),
-        "template": retrieval.get("template"),
-        "cypher": retrieval.get("cypher"),
-        "parameters": retrieval.get("parameters"),
-        "results": retrieval.get("results"),
-        "answers": [
-            {
-                "model": a.get("model"),
-                "prompt": a.get("prompt"),
-                "answer": a.get("answer"),
-                "status": a.get("status"),
-                "latency": a.get("latency"),
-                "input_tokens": a.get("input_tokens"),
-                "output_tokens": a.get("output_tokens")
-            }
-            for a in response.get("answers", [])
-        ],
-        "preprocessing_ms": request.get("timing_ms")
-    })
+    _log(request, response)
 
     return response
+
+
+def _log(request, response):
+    """Member 3's turn log (logs/turns.jsonl): one line per model answer, one line for other turns."""
+
+    entities = {key: value for key, value in request["entities"].items() if value is not None}
+    retrieval = response.get("retrieval") or {}
+    retrieval = {
+        "template": retrieval.get("template"),
+        "cypher": retrieval.get("cypher"),
+        "params": retrieval.get("parameters"),
+        "rows": retrieval.get("results")
+    }
+    session_id = st.session_state.get("session_id")
+
+    if response.get("answers"):
+        log_answers(request["message"], request["intent"], entities, retrieval,
+                    response["answers"], session_id=session_id, turn_type="qa")
+        return
+
+    log_turn({
+        "session_id": session_id,
+        # refusal | rephrase | clarification | no_data | error
+        "turn_type": {"out_of_scope": "refusal", "empty_results": "no_data"}.get(response["status"], response["status"]),
+        "message": request["message"],
+        "intent": request["intent"],
+        "entities": entities,
+        **retrieval,
+        "answer": response.get("message"),
+        "status": response["status"]
+    })
 
 
 def _route_request(request, pre, models):
@@ -283,16 +282,13 @@ def _route_request(request, pre, models):
             "retrieval": retrieval
         }
 
-    answers = [
-        safe_generate_answer(
-            text,
-            intent,
-            shown_entities,
-            retrieval["results"],
-            model
-        )
-        for model in models
-    ]
+    answers = safe_generate_answers(
+        text,
+        intent,
+        shown_entities,
+        retrieval,
+        models
+    )
 
     return {
         "status": "success",
