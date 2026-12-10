@@ -325,8 +325,10 @@ def _find_mentions(lex: Lexicon, words: list[str], cased: list[str]) -> list[dic
                 w = key[0]
                 if w in NEVER_SINGLE or w.isdigit():
                     continue
-                if (w in COMMON_WORD_SURNAMES or w in _STOP) and "gp" not in kinds and not cased[i][:1].isupper():
-                    continue      # "which driver", "uphill", "in march": ordinary words, not names
+                if w in _STOP and "gp" not in kinds:
+                    continue      # F1 / question words ("Driver standings ...") are never a name on their own
+                if w in COMMON_WORD_SURNAMES and "gp" not in kinds and not cased[i][:1].isupper():
+                    continue      # "uphill", "in march": ordinary words, not names (unless Capitalised)
             for j in range(i, i + n):
                 used[j] = True
             mentions.append({"pos": i, "text": " ".join(cased[i:i + n]), "kinds": kinds, "fuzzy": False})

@@ -78,7 +78,7 @@ The report section is written from this file.
 |---|---|
 | Member 2's 32 template example questions (rules, with entities) | 32/32 |
 | Member 2's 39 paraphrases (`evaluation/test_selection.py`), extract → classify | 39/39 |
-| `evaluation/test_member1.py`: 59 hand-checked cases (entities + rule intent) | 59/59 |
+| `evaluation/test_member1.py`: 66 hand-checked cases (entities + rule intent; 7 added after the team QA run) | 66/66 |
 | Manual runs against the real graph (Hamilton, Schumacher, redbull, …) | all correct |
 
 ## 7. Issues found during development and how they were fixed
@@ -96,6 +96,11 @@ The report section is written from this file.
 | 10 | The `python -m src.intents` test tool classified without entities, unlike the app | the tool now extracts entities first |
 | 11 | Answering a clarification by typing "Max Verstappen (2015-2024)" re-parsed the years as a range | integration rule for Member 4: candidates as buttons that fill the ID; never re-parse the answer |
 | 12 | Embedding thresholds 0.45 / 0.04 too strict (asked to rephrase too often) | tuned on the DEV set (see §8) |
+| 13 | Team QA run (QA10): "Vettel or Kimi Räikkönen at Ferrari" got no intent: two drivers but no comparison word | two named drivers with no other cue = head-to-head (unless it opens like a follow-up: "What about Norris and Piastri?") |
+| 14 | Team QA run (QA46): "laps led" was answered (matched "led the championship") but the graph has no lap-by-lap data | explicit out-of-scope cues: laps led, fastest lap, lap times / records |
+| 15 | Team QA run (QA49): "standings after round 5" was answered with the season total; the graph has no round-by-round standings | explicit out-of-scope cues: after round / race N, mid-season |
+| 16 | "**Driver** standings…" at the start of a sentence matched the driver Paddy Driver (capitalised) | F1 / question words are never a name on their own, capitalised or not |
+| 17 | App test: "Who is the best driver ever?" (rules unsure, no entity) → the embedding guessed an intent → the template asked "which circuit?" | hybrid uses the embedding only when the message names at least one entity (every template needs one); otherwise "please rephrase". None of the questions the hybrid fixed in the evaluation is affected (all name an entity) |
 
 ## 8. Threshold tuning (DEV set, 22 questions, never the test set)
 | Setting | Dev accuracy |

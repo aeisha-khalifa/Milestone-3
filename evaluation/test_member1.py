@@ -79,6 +79,14 @@ CASES = [
     ("Which driver won the most titles?", {}, None, "season_history"),
     ("Is the track uphill at Spa?", {"circuit_id": 13}, None, None),   # intent not checked
     ("Who was the better driver, Vettel or Alonso?", {"driver_id": 20, "driver_id_2": 4}, None, "head_to_head"),
+    # --- found by the team's QA run through the full pipeline (QA10, QA46, QA49)
+    ("Vettel or Kimi Räikkönen at Ferrari", {"driver_id": 20, "driver_id_2": 8, "constructor_id": 6}, None, "head_to_head"),
+    ("How many laps did Hamilton lead in 2020?", {"driver_id": 1, "year": 2020}, None, "out_of_scope"),
+    ("Who led the most laps in 2021?", {"year": 2021}, None, "out_of_scope"),
+    ("What were the standings after round 5 in 2021?", {"year": 2021}, None, "out_of_scope"),
+    ("Driver standings after race 3 of 2022", {"year": 2022}, None, "out_of_scope"),
+    ("Who led the championship in 2008?", {"year": 2008}, None, "season_history"),
+    ("What about Norris and Piastri?", {"driver_id": 846, "driver_id_2": 857}, None, "follow_up"),
     # --- out of scope
     ("What's the weather in Cairo?", {}, None, "out_of_scope"),
     ("How much does Hamilton earn?", {"driver_id": 1}, None, "out_of_scope"),

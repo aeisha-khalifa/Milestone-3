@@ -14,7 +14,7 @@ Name Red Bull's most successful years,constructor_performance,constructor_perfor
 Which driver brought Ferrari the most points?,constructor_performance,constructor_performance,constructor_performance,constructor_performance,{'constructor_id': 6},,0.7758,How many points did Ferrari score in 2022?
 How did Aston Martin get on in 2023?,constructor_performance,constructor_performance,unsure,constructor_performance,"{'constructor_id': 117, 'year': 2023}",,0.5461,How many technical failures did Ferrari have in 2022?
 Was Button or Hamilton stronger when they were McLaren teammates?,head_to_head,head_to_head,head_to_head,head_to_head,"{'driver_id': 18, 'driver_id_2': 1}",,0.6192,Did Bottas ever beat Hamilton?
-"Leclerc against Sainz, who came out on top more often?",head_to_head,unsure,head_to_head,head_to_head,"{'driver_id': 844, 'driver_id_2': 832}",,0.7354,Compare Leclerc and Sainz at Ferrari
+"Leclerc against Sainz, who came out on top more often?",head_to_head,head_to_head,head_to_head,head_to_head,"{'driver_id': 844, 'driver_id_2': 832}",,0.7354,Compare Leclerc and Sainz at Ferrari
 "Russell or Hamilton in 2022, who had more points?",head_to_head,head_to_head,head_to_head,head_to_head,"{'driver_id': 847, 'driver_id_2': 1, 'year': 2022}",,0.6389,"Who scored more points in 2016, Hamilton or Rosberg?"
 Prost and Lauda: whose career numbers are better?,head_to_head,head_to_head,head_to_head,head_to_head,"{'driver_id': 117, 'driver_id_2': 182}",,0.6049,"Who has more career wins, Senna or Prost?"
 Did Webber finish in front of Vettel very often?,head_to_head,head_to_head,head_to_head,head_to_head,"{'driver_id': 17, 'driver_id_2': 20}",,0.9624,How often did Vettel finish in front of Webber?

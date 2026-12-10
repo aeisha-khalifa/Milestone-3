@@ -1,12 +1,12 @@
 == rules ==
-accuracy (all 74 rows)              : 52/74 = 70.3%
-accuracy (10 intents, 70 rows)       : 48/70 = 68.6%
-asked to rephrase ('unsure')         : 16/74 = 21.6%
+accuracy (all 74 rows)              : 53/74 = 71.6%
+accuracy (10 intents, 70 rows)       : 49/70 = 70.0%
+asked to rephrase ('unsure')         : 15/74 = 20.3%
 follow-ups detected                  : 4/4
 per intent (correct / total):
    driver_performance       2/7
    constructor_performance  6/7
-   head_to_head             6/7
+   head_to_head             7/7
    race_circuit_facts       6/7
    qualifying_grid          6/7
    pit_stops_strategy       7/7
@@ -34,7 +34,7 @@ per intent (correct / total):
    podium_prediction        5/6
    out_of_scope             2/8
    follow_up                3/4
-mean time per question: 7.4 ms
+mean time per question: 8.6 ms
 
 == hybrid ==
 accuracy (all 74 rows)              : 60/74 = 81.1%
@@ -62,7 +62,6 @@ Errors (gold -> predicted):
    [rules] How well does Alonso usually finish in Monaco?   driver_performance -> unsure
    [rules] How many top-three finishes did Michael Schumacher collect in 2004?   driver_performance -> unsure
    [rules] What proportion of races did Haas cars finish between 2016 and 2020?   constructor_performance -> unsure
-   [rules] Leclerc against Sainz, who came out on top more often?   head_to_head -> unsure
    [rules] Top three finishers of the 2023 Las Vegas Grand Prix   race_circuit_facts -> unsure
    [rules] Which driver gained the most spots at Interlagos in 2016?   qualifying_grid -> unsure
    [rules] Who topped the points table in 2009?   season_history -> driver_performance

@@ -26,7 +26,7 @@ from src.templates import INTENTS   # the shared label set, owned by Member 2
 
 LABELS = list(INTENTS)
 OOS = "out_of_scope"
-DEPLOYED_METHOD = "hybrid"   # chosen from evaluation/results (test set): rules 70.3% vs embedding 62.2%
+DEPLOYED_METHOD = "hybrid"  # rules first, embedding when unsure: test 81.1% (rules 70.3%, embedding 62.2%)
 
 REPHRASE_MESSAGE = ("I'm not sure what you're asking. Could you rephrase it? "
                     "For example: \"How many wins did Hamilton have in 2019?\"")
@@ -258,6 +258,13 @@ RULES: dict[str, list[tuple[str, int]]] = {
         (r"\bgirlfriend\b|\bwife\b|\bmarried\b|\bchildren\b|\bheight\b|\binstagram\b", 4),
         (r"\btyres?\b|\btires?\b|\bcompounds?\b|\bsprints?\b|\bhorsepower\b|\btop speed\b|\bkm/?h\b|\bmph\b", 4),
         (r"\bwho will win\b|\bwill \w+ win the (championship|title)\b", 4),
+        # Lap-level data and in-season standings are not in the graph (it has race results, not lap charts
+        # or round-by-round standings), so these must be refused, not answered with a season total.
+        (r"\blaps? led\b|\bled (the most |any |most |\d+ )?laps?\b|\blead(s|ing)? (the most |most )?laps?\b"
+         r"|\blaps? (in the lead|leading)\b|\blaps? (did|has|have|had|was|were) .{0,40}\b(lead|led)\b"
+         r"|\bfastest laps?\b|\blap (times?|records?)\b", 5),
+        (r"\b(after|by|at|through|as of|following) (round|race) \d+\b|\bround \d+\b|\bmid[- ]?season\b"
+         r"|\bhalfway (through|point)\b", 5),
     ],
 }
 _COMPILED = {intent: [(re.compile(p), w) for p, w in cues] for intent, cues in RULES.items()}
@@ -333,7 +340,12 @@ class RuleClassifier:
         # 1. Explicit out-of-scope cue that outweighs every in-domain cue
         if oos and oos >= best_kw:
             return _result(OOS, "ok", self.method, {**kw, OOS: oos}, [OOS])
-        # 2. No intent cue at all: follow-up, clearly not F1, or unsure
+        # 2. No intent cue at all. Two drivers named together ("Vettel or Raikkonen at Ferrari") is itself a
+        #    comparison; otherwise follow-up, clearly not F1, or unsure
+        if best_kw == 0 and "driver_id_2" in _present(entities) and not _FOLLOW_UP_START.search(text):
+            scores = {**kw, "head_to_head": 2}
+            ranked = sorted(PRIORITY, key=lambda i: (-scores[i], PRIORITY.index(i)))
+            return _result("head_to_head", "ok", self.method, {**scores, OOS: oos}, ranked)
         if best_kw == 0:
             if is_follow_up(text, False, entities):
                 return _result(None, "follow_up", self.method, {**kw, OOS: oos})
@@ -431,6 +443,11 @@ class HybridClassifier:
         r = self.rules.classify(message, entities)
         if r["status"] != "unsure":
             return {**r, "method": "hybrid", "decided_by": "rules"}
+        # Every Cypher template needs at least one entity. With none named (and no pronoun / follow-up, which
+        # count as entities via hint_entities), an embedding guess can only end in a pointless clarifying
+        # question ("Who is the best driver ever?" -> "which circuit?"), so stay unsure: ask to rephrase.
+        if entities is not None and not _present(entities):
+            return {**r, "method": "hybrid", "decided_by": "rules (no entity: embedding not used)"}
         e = self.embedding.classify(message, entities)
         return {**e, "method": "hybrid", "decided_by": "embedding", "rule_scores": r["scores"]}
 
