@@ -11,6 +11,7 @@ def initialize_session():
         "cache": empty_cache(),
         "entity_cache": {},
         "last_intent": None,
+        "last_question": None,
         "pending_clarification": None,
         "prediction_result": None,
         "prediction_prefill": {},
@@ -31,6 +32,7 @@ def clear_session():
     st.session_state.cache = empty_cache()
     st.session_state.entity_cache = {}
     st.session_state.last_intent = None
+    st.session_state.last_question = None
     st.session_state.pending_clarification = None
     st.session_state.prediction_result = None
     st.session_state.prediction_prefill = {}

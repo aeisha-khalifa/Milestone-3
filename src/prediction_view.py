@@ -1,40 +1,458 @@
+"""Podium Prediction page: Rahma's predictor (saved Milestone 1 model + SHAP/LIME + graph facts).
 
+The form has the model's 14 pre-race features (FEATURE_SPEC). It is filled
+  * from the chat ("Will Verstappen get a podium at Monza 2023?"), or
+  * from "Load a real race" (driver + circuit + season), or
+  * by hand.
+Values nobody supplied are training-season defaults and are marked as such.
+"""
 import streamlit as st
 
-from src.safe_backend import safe_predict_podium
+from src import predictor
+from src.logger import log_turn
+from src.safe_backend import safe_prefill, safe_run_prediction
 
 
-DRIVERS = [
-    "Hamilton",
-    "Norris",
-    "Leclerc",
-    "Verstappen",
-    "Michael Schumacher",
-    "Mick Schumacher"
-]
-
-CIRCUITS = [
-    "Silverstone",
-    "Monza",
-    "Miami"
-]
-
-MIN_YEAR = 1950
-MAX_YEAR = 2100
-
-
-DRIVER_ALIASES = {
-    "Lewis Hamilton": "Hamilton",
-    "Lando Norris": "Norris",
-    "Charles Leclerc": "Leclerc",
-    "Max Verstappen": "Verstappen"
+SOURCE_TAGS = {
+    "user": "from your question",
+    "dataset": "stored pre-race value",
+    "rule": "derived (Milestone 1 rule)",
+    "default": "default, please check"
 }
 
-CIRCUIT_ALIASES = {
-    "Silverstone Circuit": "Silverstone",
-    "Autodromo Nazionale di Monza": "Monza",
-    "Miami International Autodrome": "Miami"
-}
+
+def _key(feature):
+
+    return f"feat_{feature}"
+
+
+def _cast(spec, value):
+
+    if value is None:
+        return None
+
+    if spec.kind in ("int", "choice"):
+        return int(value)
+
+    return float(value)
+
+
+def _apply_prefill(result, names):
+    """Write prefill() output into the form widgets and remember the race context."""
+
+    for feature, field in result["fields"].items():
+
+        spec = predictor.FEATURE_SPEC[feature]
+        st.session_state[_key(feature)] = _cast(spec, field["value"])
+
+    st.session_state.prediction_sources = {
+        feature: field["source"]
+        for feature, field in result["fields"].items()
+    }
+
+    st.session_state.prediction_filled = {
+        feature: st.session_state[_key(feature)]
+        for feature in result["fields"]
+    }
+
+    st.session_state.prediction_notes = result["notes"]
+
+    race = result.get("race") or {}
+    row = result.get("row") or {}
+
+    st.session_state.prediction_context = {
+        "driver_id": result.get("driver_id"),
+        "driver_name": names.get("driver_id"),
+        "race_id": race.get("race_id"),
+        "race_name": race.get("name"),
+        "race_date": race.get("race_date"),
+        "year": row.get("year"),
+        "constructor_id": row.get("constructor_id"),
+        "actual_position": row.get("actual_position"),
+        "actual_podium": row.get("actual_podium"),
+        "did_start": row.get("did_start")
+    }
+
+    if race and not st.session_state.prediction_context["year"]:
+        st.session_state.prediction_context["year"] = int(race["race_date"][:4])
+
+
+def _init_form():
+    """First visit: fill every widget with the model defaults."""
+
+    if st.session_state.get("prediction_form_ready"):
+        return
+
+    defaults = predictor.default_values()
+
+    for feature, spec in predictor.FEATURE_SPEC.items():
+        st.session_state[_key(feature)] = _cast(spec, defaults[feature])
+
+    st.session_state.prediction_sources = {f: "default" for f in defaults}
+    st.session_state.prediction_filled = {
+        f: st.session_state[_key(f)] for f in defaults
+    }
+    st.session_state.prediction_notes = []
+    st.session_state.prediction_context = {}
+    st.session_state.prediction_form_ready = True
+
+
+def _load_from_chat():
+
+    prefill = st.session_state.get("prediction_prefill") or {}
+
+    if not prefill:
+        return
+
+    st.session_state.prediction_prefill = {}
+
+    names = {
+        "driver_id": prefill.get("driver"),
+        "circuit_id": prefill.get("circuit")
+    }
+
+    entities = {
+        key: value
+        for key, value in prefill.items()
+        if key not in ("driver", "circuit") and value is not None
+    }
+
+    with st.spinner("Loading the race from your question..."):
+        result = safe_prefill(entities)
+
+    if result is None:
+
+        st.error(
+            "Could not load the race from your question. "
+            "Please fill in the form."
+        )
+
+        return
+
+    _apply_prefill(result, names)
+    st.session_state.prediction_result = None
+
+    st.info("Prediction fields loaded from your chat request.")
+
+
+def _race_loader():
+
+    with st.expander("Load a real race (driver, circuit, season)"):
+
+        drivers = _driver_choices()
+        circuits = predictor.circuit_choices()
+
+        col1, col2, col3 = st.columns([2, 2, 1])
+
+        with col1:
+            driver_id = st.selectbox(
+                "Driver",
+                list(drivers),
+                index=None,
+                format_func=drivers.get,
+                placeholder="Select a driver",
+                key="loader_driver"
+            )
+
+        with col2:
+            circuit_id = st.selectbox(
+                "Circuit",
+                list(circuits),
+                index=None,
+                format_func=circuits.get,
+                placeholder="Select a circuit",
+                key="loader_circuit"
+            )
+
+        with col3:
+            year = st.number_input(
+                "Season",
+                min_value=1950,
+                max_value=2024,
+                value=None,
+                step=1,
+                key="loader_year"
+            )
+
+        if st.button("Load stored pre-race values"):
+
+            if not (driver_id and circuit_id and year):
+
+                st.error("Choose a driver, a circuit and a season.")
+
+                return
+
+            result = safe_prefill({
+                "driver_id": driver_id,
+                "circuit_id": circuit_id,
+                "year": int(year)
+            })
+
+            if result is None:
+
+                st.error("Could not load that race. Please try again.")
+
+                return
+
+            _apply_prefill(result, {"driver_id": drivers[driver_id]})
+            st.session_state.prediction_result = None
+
+            st.rerun()
+
+
+@st.cache_data(show_spinner=False)
+def _driver_choices():
+
+    try:
+
+        from src.catalog import load_catalog
+
+        rows = load_catalog()["drivers"]
+
+        return {r["driver_id"]: r["full_name"] for r in rows}
+
+    except Exception:
+
+        return {}
+
+
+def _feature_widget(feature, spec):
+
+    source = st.session_state.prediction_sources.get(feature, "default")
+
+    label = f"{spec.label}  ·  {SOURCE_TAGS[source]}"
+    help_text = f"{spec.help} {spec.why}"
+    key = _key(feature)
+
+    if spec.kind == "choice":
+
+        options = (
+            predictor.circuit_choices()
+            if feature == "circuitId"
+            else spec.choices
+        )
+
+        st.selectbox(
+            label,
+            list(options),
+            format_func=lambda v: options.get(v, str(v)),
+            help=help_text,
+            key=key
+        )
+
+        return
+
+    if spec.kind == "int":
+
+        st.number_input(
+            label,
+            min_value=int(spec.minimum),
+            max_value=int(spec.maximum),
+            step=int(spec.step),
+            help=help_text,
+            key=key
+        )
+
+        return
+
+    placeholder = spec.null_label if spec.nullable else None
+
+    st.number_input(
+        label,
+        min_value=float(spec.minimum),
+        max_value=float(spec.maximum),
+        step=float(spec.step),
+        format="%.2f",
+        placeholder=placeholder,
+        help=help_text,
+        key=key
+    )
+
+
+def _gray_defaults():
+    """Fields still holding a default nobody supplied are shown in gray (brief, Section 4.a)."""
+
+    sources = st.session_state.prediction_sources
+    filled = st.session_state.prediction_filled
+
+    keys = [
+        _key(f) for f, source in sources.items()
+        if source == "default"
+        and st.session_state.get(_key(f)) == filled.get(f)
+    ]
+
+    if not keys:
+        return
+
+    selectors = []
+
+    for key in keys:
+        selectors.append(f".st-key-{key} input")
+        selectors.append(f'.st-key-{key} div[data-baseweb="select"] > div')
+
+    st.markdown(
+        "<style>"
+        + ", ".join(selectors)
+        + " { color: #9ca3af !important; background-color: #f3f4f6 !important; }"
+        + "</style>",
+        unsafe_allow_html=True
+    )
+
+
+def _render_form():
+
+    context = st.session_state.prediction_context
+
+    if context.get("race_name"):
+
+        who = context.get("driver_name") or "Driver"
+
+        st.write(f"**{who}** · {context['race_name']} ({context.get('race_date')})")
+
+    for note in st.session_state.prediction_notes:
+        st.warning(note)
+
+    _gray_defaults()
+    st.caption("Gray fields hold default values nobody supplied: check them before predicting.")
+
+    with st.form("prediction_form"):
+
+        features = list(predictor.FEATURE_SPEC.items())
+        columns = st.columns(2)
+
+        for i, (feature, spec) in enumerate(features):
+
+            with columns[i % 2]:
+                _feature_widget(feature, spec)
+
+        st.caption(
+            "Lap-time gaps and form values may be left empty when "
+            "they do not apply (hover the ? for the meaning of each field)."
+        )
+
+        submitted = st.form_submit_button(
+            "Predict Podium Finish",
+            use_container_width=True
+        )
+
+    if not submitted:
+        return
+
+    values = {
+        feature: st.session_state[_key(feature)]
+        for feature in predictor.FEATURE_SPEC
+    }
+
+    with st.spinner("Running the model and explanations..."):
+
+        result, errors = safe_run_prediction(
+            values,
+            dict(st.session_state.prediction_context)
+        )
+
+    st.session_state.prediction_result = result
+
+    log_turn({
+        "kind": "prediction",
+        "intent": "podium_prediction",
+        "status": "refused" if errors else "success",
+        "features": values,
+        "sources": st.session_state.prediction_sources,
+        "context": st.session_state.prediction_context,
+        "errors": errors,
+        "probability": result["prediction"]["probability"] if result else None,
+        "predicted_class": result["prediction"]["label"] if result else None,
+        "top_positive": result["shap"]["top_positive"] if result else None,
+        "top_negative": result["shap"]["top_negative"] if result else None,
+        "facts": [
+            {"template": f["template"], "params": f.get("params"), "rows": f["rows"]}
+            for f in result["facts"]
+        ] if result else None
+    })
+
+    if errors:
+
+        st.error("No prediction was made:")
+
+        for error in errors:
+            st.write(f"- {error}")
+
+
+def _render_result(result):
+
+    prediction = result["prediction"]
+    probability = prediction["probability"]
+
+    st.divider()
+    st.subheader("Prediction Results")
+
+    context = result.get("context") or {}
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    with col4:
+
+        if context.get("actual_position") is not None:
+            st.metric(
+                "Actual Finish",
+                f"P{context['actual_position']}",
+                "Podium" if context.get("actual_podium") else "No podium",
+                delta_color="normal" if context.get("actual_podium") else "inverse"
+            )
+        elif context.get("did_start") is False:
+            st.metric("Actual Finish", "Did not start")
+        else:
+            st.metric("Actual Finish", "Unknown")
+            st.caption("Not a stored race")
+
+    with col1:
+        st.metric(
+            "Predicted Outcome",
+            "Podium" if prediction["predicted_podium"] else "Non-Podium"
+        )
+
+    with col2:
+        st.metric("Podium Probability", f"{probability:.1%}")
+
+    with col3:
+        st.metric("Decision Threshold", f"{prediction['threshold']:.1%}")
+
+    st.progress(min(max(probability, 0.0), 1.0))
+
+    explanation = predictor.explanation_context(result)
+
+    left, right = st.columns(2)
+
+    with left:
+        st.subheader("Explanation")
+        st.caption("Plain reading of the model output (LLM explanation not connected yet).")
+        st.write(predictor.fallback_explanation(explanation))
+
+    with right:
+        st.subheader("SHAP: what moved this estimate")
+        st.pyplot(predictor.shap_figure(result["shap"], prediction))
+
+    if result.get("lime"):
+
+        with st.expander("LIME explanation"):
+            st.pyplot(predictor.lime_figure(result["lime"]))
+
+    with st.expander("Knowledge-graph facts (races before this one only)"):
+
+        if result.get("facts_note"):
+            st.caption(result["facts_note"])
+
+        for fact in result.get("facts", []):
+
+            st.write(f"**{fact['title']}**")
+
+            if fact["has_data"]:
+                st.dataframe(fact["rows"])
+            else:
+                st.caption("No data.")
+
+            if fact.get("cypher"):
+                st.code(fact["cypher"].strip(), language="cypher")
 
 
 def render_prediction_view():
@@ -42,210 +460,24 @@ def render_prediction_view():
     st.header("🏆 Podium Prediction")
 
     st.write(
-        "Predict whether a driver will finish "
-        "in the top three."
+        "Estimate whether a driver finishes in the top three, "
+        "from the 14 pre-race features of the Milestone 1 model."
     )
 
-    prefill = st.session_state.get(
-        "prediction_prefill", {}
-    )
-
-    default_driver = prefill.get("driver")
-    default_circuit = prefill.get("circuit")
-    default_year = prefill.get("year")
-
-    # Normalize names from Member 1
-
-    default_driver = DRIVER_ALIASES.get(
-        default_driver,
-        default_driver
-    )
-
-    default_circuit = CIRCUIT_ALIASES.get(
-        default_circuit,
-        default_circuit
-    )
-
-    # Validate extracted entities
-
-    if default_driver not in DRIVERS:
-        default_driver = None
-
-    if default_circuit not in CIRCUITS:
-        default_circuit = None
-
-    if (
-        not isinstance(default_year, int)
-        or not MIN_YEAR <= default_year <= MAX_YEAR
-    ):
-        default_year = None
-
-    # Apply extracted values before creating widgets
-
-    if prefill:
-
-        st.session_state.prediction_driver = default_driver
-        st.session_state.prediction_circuit = default_circuit
-        st.session_state.prediction_year = default_year
-
-        st.session_state.prediction_prefill = {}
-
-        st.info(
-            "Prediction fields loaded from "
-            "your chat request."
+    try:
+        _init_form()
+    except Exception:
+        st.error(
+            "The prediction model could not be loaded. "
+            "Check that the files in models/ are present."
         )
+        return
 
-        if (
-            default_driver is None
-            or default_circuit is None
-            or default_year is None
-        ):
-            st.warning(
-                "Some prediction fields are missing "
-                "or unsupported. Please complete them."
-            )
+    _load_from_chat()
+    _race_loader()
+    _render_form()
 
-    # Prediction form
-
-    with st.form("prediction_form"):
-
-        driver = st.selectbox(
-            "Driver",
-            DRIVERS,
-            index=None,
-            placeholder="Select a driver",
-            key="prediction_driver"
-        )
-
-        col1, col2 = st.columns(2)
-
-        with col1:
-
-            circuit = st.selectbox(
-                "Circuit",
-                CIRCUITS,
-                index=None,
-                placeholder="Select a circuit",
-                key="prediction_circuit"
-            )
-
-        with col2:
-
-            year = st.number_input(
-                "Year",
-                min_value=MIN_YEAR,
-                max_value=MAX_YEAR,
-                value=None,
-                placeholder="Enter a year",
-                step=1,
-                key="prediction_year"
-            )
-
-        submitted = st.form_submit_button(
-            "Predict Podium Finish",
-            use_container_width=True
-        )
-
-    if submitted:
-
-        st.session_state.prediction_result = None
-
-        # Input validation
-
-        if not driver or not circuit:
-
-            st.error(
-                "Please select both a driver "
-                "and a circuit."
-            )
-
-            return
-
-        if year is None:
-
-            st.error("Please enter a year.")
-
-            return
-
-        if not MIN_YEAR <= year <= MAX_YEAR:
-
-            st.error("Please enter a valid year.")
-
-            return
-
-        with st.spinner("Generating prediction..."):
-
-            result = safe_predict_podium(
-                driver,
-                circuit,
-                int(year)
-            )
-
-        if result is None:
-
-            st.error(
-                "The prediction service is temporarily "
-                "unavailable. Please try again."
-            )
-
-            return
-
-        st.session_state.prediction_result = result
-
-    result = st.session_state.get(
-        "prediction_result"
-    )
+    result = st.session_state.get("prediction_result")
 
     if result is not None:
-
-        st.divider()
-
-        st.subheader("Prediction Results")
-
-        if result.get("is_mock"):
-
-            st.caption(
-                "Mock prediction - ML model not connected"
-            )
-
-        st.write(
-            f"**Driver:** {result['driver']}"
-        )
-
-        st.write(
-            f"**Circuit:** {result['circuit']}"
-        )
-
-        st.write(
-            f"**Year:** {result['year']}"
-        )
-
-        col1, col2 = st.columns(2)
-
-        with col1:
-
-            st.metric(
-                "Predicted Outcome",
-                result["prediction"]
-            )
-
-        with col2:
-
-            st.metric(
-                "Podium Probability",
-                f"{result['probability']:.1%}"
-            )
-
-        st.progress(result["probability"])
-
-        if result["prediction"] == "Podium":
-
-            st.success(
-                "The model predicts a podium finish."
-            )
-
-        else:
-
-            st.warning(
-                "The model predicts a non-podium finish."
-            )
+        _render_result(result)

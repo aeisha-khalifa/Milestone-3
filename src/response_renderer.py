@@ -21,6 +21,14 @@ def render_retrieval_trace(response):
 
         st.divider()
 
+        if retrieval.get("template"):
+
+            st.write(f"**Template:** `{retrieval['template']}`")
+            st.write(retrieval.get("description", ""))
+
+            if retrieval.get("scope"):
+                st.caption(retrieval["scope"])
+
         st.subheader("Cypher Query")
 
         st.code(
