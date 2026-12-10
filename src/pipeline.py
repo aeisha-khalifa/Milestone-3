@@ -1,4 +1,6 @@
 """Chat pipeline: Member 1 preprocessing -> Member 2/3 retrieval -> model answers."""
+import re
+
 import streamlit as st
 
 from src.preprocess import preprocess, apply_cache
@@ -59,6 +61,55 @@ def race_ambiguity(intent, text, entities):
             + "?"
         )
     }
+
+
+def _replace_word(text, old, new):
+    """Replace a whole word or phrase, case-insensitive. Returns (text, replaced?)."""
+
+    pattern = re.compile(r"\b" + re.escape(str(old)) + r"\b", re.IGNORECASE)
+    result, count = pattern.subn(str(new), text, count=1)
+    return result, count > 0
+
+
+def rewrite_follow_up(previous, request):
+    """'How many races did Hamilton win in 2021?' + 'and in 2020'
+    -> 'How many races did Hamilton win in 2020?'
+
+    Each value that changed is swapped into the earlier question. When a
+    value cannot be placed (e.g. a slot the earlier question did not have),
+    the follow-up is appended so no information is lost."""
+
+    text = previous["text"]
+    old_entities = previous["entities"]
+    old_names = previous["names"]
+    unplaced = False
+
+    for slot, value in request["entities"].items():
+
+        old_value = old_entities.get(slot)
+
+        if value is None or value == old_value:
+            continue
+
+        if old_value is None:
+            unplaced = True
+            continue
+
+        new_label = request["names"].get(slot, value)
+        old_label = old_names.get(slot, old_value)
+
+        # Full name first ("Lewis Hamilton"), then the last word ("Hamilton")
+        text, done = _replace_word(text, old_label, new_label)
+
+        if not done and isinstance(old_label, str) and " " in old_label:
+            text, done = _replace_word(text, old_label.split()[-1], new_label)
+
+        unplaced = unplaced or not done
+
+    if unplaced:
+        text = f"{text} Follow-up: {request['message']}"
+
+    return text
 
 
 def process_question(question, models):
@@ -192,14 +243,20 @@ def _route_request(request, pre, models):
     intent = request["intent"]
     entities = request["entities"]
 
-    # A follow-up ("And in 2019?") keeps the earlier question's
-    # wording so the same template is chosen.
+    # A follow-up ("And in 2019?") is rewritten into the earlier question
+    # with the new values, so the same template is chosen and the models
+    # are asked one clear question.
     text = request["message"]
+    previous = st.session_state.get("last_question")
 
-    if pre["route"] == "follow_up" and st.session_state.get("last_question"):
-        text = st.session_state.last_question + " " + text
+    if pre["route"] == "follow_up" and isinstance(previous, dict):
+        text = rewrite_follow_up(previous, request)
 
-    st.session_state.last_question = text
+    st.session_state.last_question = {
+        "text": text,
+        "entities": dict(entities),
+        "names": dict(request["names"])
+    }
 
     # Two races at one circuit in a season: ask which one
     ambiguity = race_ambiguity(intent, text, entities)

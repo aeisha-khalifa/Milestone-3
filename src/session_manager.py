@@ -44,6 +44,12 @@ def clear_session():
     st.session_state.prediction_prefill = {}
     st.session_state.redirect_to_prediction = False
 
+    # Prediction page: the form is rebuilt with model defaults on the next run
+    st.session_state.prediction_form_ready = False
+
+    for key in ("loader_driver", "loader_circuit", "loader_year"):
+        st.session_state.pop(key, None)
+
 
 def add_message(role, content):
 
